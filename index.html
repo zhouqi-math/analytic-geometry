@@ -86,7 +86,7 @@
       for(const p of points)for(let k=0;k<3;k++){this.lo[k]=Math.min(this.lo[k],p[k]);this.hi[k]=Math.max(this.hi[k],p[k]);}
       this.objects.push({type,points,label:String(label||''),color:color||palette[this.objects.length%palette.length],...extra});
     }
-    point(a,l,c){this.store('point',[a],l,c)}
+    point(a,l,c,options){this.store('point',[a],l,c,options)}
     tag(objectLabel,caption,anchor){
       const obj=this.objects.findLast(o=>o.label===objectLabel);
       if(obj&&caption&&(!anchor||valid(anchor)))obj.note={caption:String(caption),anchor};
@@ -392,7 +392,7 @@
       }
       if(this.labels||inspecting){
         const priority=o=>o.index===this.selected?3:o.note?2:1;
-        const candidates=inspecting?[...items,...referenceAxes].filter(o=>o.index===this.selected&&o.label):[...items,...referenceAxes].filter(o=>o.type!=='cell'&&o.label&&(o.index===this.selected||(!o.axisSymbol&&(o.note||['point','arrow'].includes(o.type)))))
+        const candidates=inspecting?[...items,...referenceAxes].filter(o=>o.index===this.selected&&o.label):[...items,...referenceAxes].filter(o=>o.type!=='cell'&&o.label&&(o.index===this.selected||(!o.axisSymbol&&!o.labelOnSelect&&(o.note||['point','arrow'].includes(o.type)))))
           .sort((a,b)=>priority(b)-priority(a));
         let shown=0;
         for(const o of candidates){
@@ -2491,6 +2491,56 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
   example.describe=(o,t)=>o.label==="给定点 M"?"它的位置由题目给定。"+(t===6?"当前候选椭球恰好通过 M。":"试着拖动上顶点，让候选椭球通过 M。"):o.label==="曲面点 Q"?"Q 与 M 有相同的 x、y 坐标，高度由当前的 c 决定。":"";
   // Keep historical item routes and saved practice keys while displaying textbook order.
   sections.push({...sec("4.4","椭球面","108–111","调节三个半轴，检验椭球的对称性，再用移动的截椭圆和参数点描述整个曲面。",[axesLesson,cuts,example,symmetry,paramsLesson]),order:[0,3,1,4,2]});
+  const twoSheet={a:1.15,b:.85,c:1,top:2.35};
+  const principalCuts=[
+    {plane:"y=0",view:"xz",fixed:1,radius:twoSheet.a,color:blue},
+    {plane:"x=0",view:"yz",fixed:0,radius:twoSheet.b,color:red}
+  ];
+  const inCut=(cut,u,z)=>cut.fixed===1?[u,0,z]:[0,u,z];
+  const cutWidth=cut=>cut.radius*sqrt((twoSheet.top/twoSheet.c)**2-1);
+  const cutGrip=(cut,h)=>inCut(cut,-cutWidth(cut)*1.08,h);
+  function drawPrincipalCut(g,cut,h,compare){
+    const {c,top}=twoSheet,width=cutWidth(cut);
+    if(!compare){
+      const bounds=[width*1.08,width*1.08,top];
+      g.poly(planeCorners(cut.fixed,0,bounds),"坐标面 "+cut.plane,cut.color);
+      g.line(cutGrip(cut,h),inCut(cut,width*1.08,h),"水平线 z=h",gold);
+      g.point(cutGrip(cut,h),"高度拖动点",gold);g.tag("高度拖动点","拖动高度",cutGrip(cut,h));
+    }
+    for(const sign of [1,-1]){
+      const branch=sign>0?"上支":"下支",label=cut.plane+" 截双曲线"+branch;
+      const point=u=>inCut(cut,u,sign*c*Math.hypot(1,u/cut.radius));
+      trace(g,point,[-width,width],label,cut.color);
+      if(!compare||sign===(cut.fixed===1?-1:1))g.tag(label,compare?cut.plane+" 截线":cut.plane+" "+branch,point(width*(cut.fixed===1?.85:-.85)));
+    }
+    if(Math.abs(h)>c){
+      const end=cut.radius*sqrt((h/c)**2-1),axis=cut.fixed===1?"x":"y";
+      for(const sign of [-1,1])g.point(inCut(cut,sign*end,h),(sign>0?"正":"负")+axis+" 端点",cut.color,{labelOnSelect:compare});
+    }
+  }
+  function twoSheetSections(g,h,step){
+    const {a,b,c,top}=twoSheet,level=Math.abs(h),horizontal=step===0||step===3;
+    hyper(g,a,b,c,true,top);
+    if(horizontal){
+      movingSlice(g,h);
+      if(level>c){
+        const r=sqrt((h/c)**2-1);
+        ellipse(g,a*r,b*r,h,"水平截椭圆",gold);
+        if(step===0)g.tag("水平截椭圆","截椭圆",[a*r,0,h]);
+      }
+    }
+    const cuts=step===3?principalCuts:step===0?[]:[principalCuts[step-1]];
+    for(const cut of cuts)drawPrincipalCut(g,cut,h,step===3);
+    for(const sign of [-1,1]){
+      const current=h===sign*c;
+      g.point([0,0,sign*c],current?"顶点":sign>0?"上叶顶点":"下叶顶点",current?gold:teal);
+      if(current)g.tag("顶点",sign>0?"上叶顶点":"下叶顶点",[0,0,h]);
+    }
+    const count=level===c?"到达顶点 (0, 0, "+fmt(h)+")。":level<c?"两叶之间，这一高度没有曲面点。":horizontal?
+      (step===3?"截椭圆的四个轴端分别落在两条主双曲线上。":"水平截线是椭圆。"):
+      "这一高度在"+(h>0?"上":"下")+"支上截出两个点。";
+    g.reading=(cuts.length===1?cuts[0].view+" 面（"+cuts[0].plane+"）　·　":"")+"h = "+fmt(h)+"　·　"+count;
+  }
   sections.push(sec("4.5","双曲面","111–115","比较正负平方项与截线，识别有腰部的一张曲面和中间留有空隙的两张曲面。",[
     lab(item("定义","定义 4.5.1 · 单叶双曲面与腰椭圆",111,"$x^2/a^2+y^2/b^2-z^2/c^2=1$ 表示单叶双曲面，a、b、c>0。它关于三坐标面、轴和原点对称。",[
       st("将截平面拖到 z=0，点击腰椭圆及其四个顶点。它们在 x、y 轴上，曲面不与 z 轴相交。"),
@@ -2504,15 +2554,16 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       st("将 h 调至 0.5 和 1.5，分别看到沿 x 轴、沿 z 轴开口的双曲线。","x^2-z^2=1-h^2"),
       st("恰在 h=±1 时，截线退化为相交的两条直线。点击其中一条，它整条属于曲面。","y=§pm1,§qquad x=§pm z")
     ],(g,t,s)=>{hyper(g,1,1,1,false,1.8);let k=1-t*t;const rr=[-1.3,1.3];for(const b of [-1,1]){if(Math.abs(k)<1e-8)trace(g,u=>[u,t,b*u],[-1.8,1.8],"直截线",red);else if(k>0)trace(g,u=>[b*sqrt(k+u*u),t,u],rr,"向 x 开口的截线");else trace(g,u=>[u,t,b*sqrt(u*u-k)],rr,"向 z 开口的截线");}if(s)g.poly([[-2,t,-2],[2,t,-2],[2,t,2],[-2,t,2]],"竖直切面",blue);},ctl("截平面 y=h",-1.7,1.7,0.5,0.1)),
-    item("定义","定义 4.5.2 · 双叶双曲面",113,"$x^2/a^2+y^2/b^2-z^2/c^2=-1$ 表示双叶双曲面。它只在 $|z|§ge c$ 处有点，顶点位于 z=±c。",[
-      st("图中 c=1。拖动圆环，把截平面从上叶降至 1，截线收缩到顶点；继续移动到 0，观察两叶间没有实点。"),
-      st("降至 −1 以下，同样得到椭圆。竖直坐标面上的主截线是双曲线，轴线通过上下顶点。","x^2/a^2+y^2/b^2=h^2/c^2-1")
-    ],(g,t,s)=>{hyper(g,1.15,0.85,1,true,2.35);movingSlice(g,t);const k=t*t-1;
-      for(const sign of [-1,1])if(t!==sign)g.point([0,0,sign],sign===1?"上叶顶点":"下叶顶点",blue);
-      if(k>1e-8){ellipse(g,1.15*sqrt(k),.85*sqrt(k),t);g.tag?.("水平截线","截椭圆",[1.15*sqrt(k),0,t]);}
-      else if(Math.abs(k)<1e-8){g.point([0,0,t],"顶点",gold);g.tag?.("顶点","截线缩为顶点",[0,0,t]);}
-      else {g.tag("上叶顶点","上叶顶点",[0,0,1]);g.tag("下叶顶点","下叶顶点",[0,0,-1]);}
-      if(s)for(const b of [-1,1])trace(g,u=>[1.15*u,0,b*sqrt(1+u*u)],[-1.9,1.9],"主双曲线",red);},ctl("截平面高度 h",-2.2,2.2,1.4,0.1),play("截过双叶曲面",8000,{from:2.2,to:-2.2}),{
+    lab(item("定义","定义 4.5.2 · 双叶双曲面",113,"$x^2/a^2+y^2/b^2-z^2/c^2=-1$（$a,b,c>0$）表示双叶双曲面。两叶分别位于 $z§ge c$ 和 $z§le -c$，顶点是 $(0,0,§pm c)$。图中取 $a=1.15,§ b=0.85,§ c=1$。",[
+      mode("水平面 z=h","拖动金色圆环，把水平面从上叶降到 $h=1$，看截椭圆收缩为顶点。继续降到 $h=0$，再越过 $h=-1$，观察下叶的截椭圆何时出现。","§frac{x^2}{a^2}+§frac{y^2}{b^2}=§frac{h^2}{c^2}-1"),
+      ...principalCuts.map(cut=>{
+        const isXZ=cut.fixed===1,axis=isXZ?"x":"y",den=isXZ?"a":"b";
+        return mode(cut.view+" 面 "+cut.plane,"令 $"+cut.plane+"$，在原方程中消去这一项。点选"+(isXZ?"蓝色":"红色")+"双曲线的上支、下支，再选「"+(isXZ?"正视 xz":"侧视 yz")+"」看它的正形。上下拖动金色圆环，观察水平线与两支依次相交的情形。",
+          cut.plane+",§qquad §frac{z^2}{c^2}-§frac{"+axis+"^2}{"+den+"^2}=1",
+          {sourcePage:114,handle:pointHandle("高度拖动点",h=>cutGrip(cut,h))});
+      }),
+      mode("两条交线对照","在空间视图中点选蓝、红两条主双曲线。它们分别位于互相垂直的坐标面内，共有上下两个顶点。拖动水平截面，观察截椭圆的四个轴端怎样分别沿这两条双曲线移动。","V_{§pm}=(0,0,§pm c)",{sourcePage:114})
+    ],twoSheetSections,ctl("取点高度 h",-2.2,2.2,1.4,0.1),play("从上叶移到下叶",8000,{from:2.2,to:-2.2}),{
       step:0,
       start:1.8,
       actions:[{"text":"将截平面拖到上叶顶点的高度 h=1。","range":[1,1]},{"text":"点选刚收缩成一点的截线。","pick":"顶点"},{"text":"继续拖到 h=0 附近。","range":[-0.1,0.1]}],
@@ -2521,7 +2572,14 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       answer:0,
       explain:"本例中 x²/a²+y²/b²=h²−1。经过 h=1 后，截线从一个顶点变为空集；降至 −1 才重新遇到下叶。",
       feedback:["","在 h=1.8 时，截平面已经切出上叶的椭圆。","上下顶点位于 z=1、−1，原点位于两叶之间。"]
-    },planeHandle),
+    },planeHandle),"截面选择",{
+      presets:[["上叶",1.8],["上顶点",1],["两叶之间",0],["下顶点",-1],["下叶",-1.8]],
+      describe:o=>{
+        if(o.label.includes("截双曲线"))return "这一支上的点同时满足双叶双曲面方程和 "+o.label.slice(0,3)+"。";
+        if(o.label.includes("顶点"))return "这个点在 z 轴上，也是两个竖直坐标面截得的双曲线的公共顶点。";
+        if(o.label.endsWith("端点"))return "这个点既在高度为 h 的截椭圆上，也在 "+(o.label.includes("x")?"y=0":"x=0")+" 的主双曲线上。";
+      }
+    }),
     item("例题","教材例 · 水平截椭圆焦点的轨迹",114,"用 z=h 截割单叶双曲面，且 a>b。求所得截椭圆两焦点的轨迹。",[
       st("拖动截面高度。当前截线的长短半轴，分别是 a、b 乘以同一比例。","k=§sqrt{1+h^2/c^2},§quad a_h=ak,§ b_h=bk"),
       st("点击截线内的两焦点。它们位于平行 x 轴的长轴上，横坐标由半轴平方差决定。","F_{§pm}=(§pm k§sqrt{a^2-b^2},0,h)"),
