@@ -744,7 +744,7 @@ function octantPoint(number){
 }
 const planePatch=(g,a,b,name,col)=>g.poly([add(a,b),sub(b,a),k(-1,add(a,b)),sub(a,b)],name,col);
 it('性质','坐标面、八个卦限与左右手标架',18,'三个坐标面把空间分成八个卦限。三个基向量的有序方向决定标架的左右手性，在右手系中交换两轴便改为左手系。',[
- mode('八个卦限','切换整数编号，点选 P 观察三个坐标的符号。Ⅰ 至 Ⅳ 在 xOy 面上方，Ⅴ 至 Ⅷ 在对应位置下方。','',{component:0,control:octantControl}),
+ mode('八个卦限','切换整数编号，点选 P 观察三个坐标的符号。Ⅰ 至 Ⅳ 在 xOy 平面上方，Ⅴ 至 Ⅷ 在对应位置下方。','',{component:0,control:octantControl}),
  mode('穿过坐标面','保留所选位置的 x、y，拖动 P 穿过 xOy。当 z=0，点落在两侧开放卦限的公共边界。','z=0',{component:1,control:boundaryControl,handle:{object:'P',path:(t,params=[1,1])=>{const [x,y]=octantPoint(params[0]);return [x,y,t];}},presets:[['在下方',-1],['坐标面上',0],['在上方',1]]}),
  mode('右手标架','参考轴 x、y、z 固定。蓝色 e₁ 沿 x，橙色 e₂ 沿 y，绿色 e₃ 沿 z。按右手定则辨认从 e₁ 转到 e₂ 的方向，读取 P 的有序坐标。','e_1\\times e_2=e_3,\\qquad\\det(e_1,e_2,e_3)=1',{component:0,control:octantControl}),
  mode('交换两轴','保持 P 和参考轴的位置，只交换第一、第二基向量。观察同一点在新标架中的前两个坐标以及行列式的符号。','e_1\\times e_2=-e_3,\\qquad\\det(e_1,e_2,e_3)=-1',{component:0,control:octantControl})
@@ -758,7 +758,7 @@ it('性质','坐标面、八个卦限与左右手标架',18,'三个坐标面把�
    const positions=s===3?[p[1],p[0],p[2]]:p;
    g.reading=(s===3?'左手标架，行列式 −1':'右手标架，行列式 +1')+'。P 在此标架中的坐标为 ('+positions.map(f).join(', ')+')。';
  }else{
-   g.reading='P = ('+p.map(f).join(', ')+')。'+(s===1?(t===0?'P 在 xOy 面上。':t>0?'P 在 xOy 面上方。':'P 在 xOy 面下方。'):'参考坐标系的第 '+n+' 卦限。');
+   g.reading='P = ('+p.map(f).join(', ')+')。'+(s===1?(t===0?'P 在 xOy 平面上。':t>0?'P 在 xOy 平面上方。':'P 在 xOy 平面下方。'):'参考坐标系的第 '+n+' 卦限。');
  }
  ar(g,p,'OP',violet);g.point(p,'P',orange);g.tag('P','P',p);
 },null,null,null,{modeTitle:'选择观察内容',initialParameters:[1,1],interactiveReading:true});
@@ -1213,7 +1213,7 @@ it('例题','例 2　距离之差与双曲线的一支',48,'A(−2,−2)、B(2,2
 it('定义','定义 2.1.2　平面曲线的参数方程',49,'参数 t 在指定集合内取值时，向径 r(t) 的端点全在曲线上，且能取到曲线上每一点，则 r(t) 是曲线的向量式参数方程。',[
  ['沿选定区间移动 t。每个参数值对应平面上的一个点，观察向径端点怎样描出整条曲线。'],['显示向径端点的两条坐标投影。去掉加粗轨迹以外的参数会删去相应图形，所以应连同参数范围说明方程。','x=x(t),\\ y=y(t),\\qquad r(t)=x(t)i+y(t)j']],angle,(g,t,s)=>{const fn=u=>[2*Math.cos(u),Math.sin(u),0],p=fn(rad(t));g.curve(trace(fn,0,tau),'完整的参数曲线',G);g.curve(trace(fn,0,rad(t)),'已走过的轨迹',R);g.arrow(O,p,'r(t)',B);g.point(p,'P');if(s){g.line(p,[p[0],0,0],'横坐标');g.line(p,[0,p[1],0],'纵坐标');}},{label:'追踪参数曲线',duration:7200},null,{object:'P',path:t=>[2*Math.cos(rad(t)),Math.sin(rad(t)),0]});
 it('例题','例 3　滚圆上的点与摆线',49,'半径 a 的圆沿直线无滑动滚动。取开始时在接触点的圆周点 P，求其轨迹。',[
- ['切换到俯视 xy，抓住轮缘点 P 沿摆线拖动，让圆沿直线向右滚。滚动 θ 弧度时，圆心向前移动 aθ。','C=(a\\theta,a)'],
+ ['切换到俯视 xOy，抓住轮缘点 P 沿摆线拖动，让圆沿直线向右滚。滚动 θ 弧度时，圆心向前移动 aθ。','C=(a\\theta,a)'],
  ['点选从圆心到 P 的半径。圆向右滚时此半径顺时针转动，把圆心平移和半径的分量相加。','P=(a(\\theta-\\sin\\theta),a(1-\\cos\\theta))'],
  ['将转角拖到 360°，P 回到轨道形成下一个尖点，相邻两尖点距离为 2πa。']],angle,(g,t,s)=>{
  g.symbolicModel=true;const u=rad(t),p=cycloidPoint(u),c=[u,1,0],q=[u,0,0];
@@ -1307,7 +1307,7 @@ it('例题','例 1　线段的垂直平分面',56,'A(1,2,3)、B(2,−1,4)。求�
  ['拖动 M 在面内移动，点击 MA、MB 对照等长。平方展开距离差，得到同一平面。','2x-6y+2z-7=0']],coef,(g,t,s)=>{const a=[1,2,3],b=[2,-1,4],h=[1.5,.5,3.5],u=[1,0,-1],v=[.45,.3,.45],p=add(h,k(t,u));flat(g,h,k(2.1,u),k(2.2,v),'垂直平分面');g.line(a,b,'AB');g.point(a,'A');g.point(b,'B');g.point(h,'H');g.point(p,'M',R);if(s){g.line(a,p,'MA='+f(Math.hypot(...sub(p,a))),B);g.line(b,p,'MB='+f(Math.hypot(...sub(p,b))),V);}},null,null,{object:'M',path:t=>[1.5+t,.5,3.5-t]});
 it('例题','例 2　坐标二面角的平分面',56,'求坐标面 xOz、yOz 所成二面角的平分面。',[
  mode('平分面 y = x','点选 M 到 xOz、yOz 的两个垂足。拖动 M 改变高度，比较两条垂线段。','d(M,xOz)=|y|,\\qquad d(M,yOz)=|x|',{handle:{object:'M',path:t=>[1,1,t]}}),
- mode('平分面 y = −x','改看另一平分面。切到俯视 xy，比较 M 与两个垂足的位置，再转回空间视图。','|y|=|x|\\iff y=x\\ \\text{或}\\ y=-x',{handle:{object:'M',path:t=>[1,-1,t]}})
+ mode('平分面 y = −x','改看另一平分面。切到俯视 xOy，比较 M 与两个垂足的位置，再转回空间视图。','|y|=|x|\\iff y=x\\ \\text{或}\\ y=-x',{handle:{object:'M',path:t=>[1,-1,t]}})
 ],height,(g,t,s)=>{
  const sign=s?-1:1,p=[1,sign,t],a=[1,0,t],b=[0,sign,t];
  flat(g,O,[1.65,1.65*sign,0],k(2.1,Z),s?'y=−x':'y=x');
@@ -1323,11 +1323,11 @@ const coordinatePlanes=[
  {name:'xOy',a:X,b:Y,fixed:'z',first:'x',second:'y'}
 ];
 it('例题','例 3　坐标面 yOz 的方程',56,'求整个坐标面 yOz 的方程，并说明另两个坐标面的相应表示。',[
- ...coordinatePlanes.map(({name,a,b,fixed,first,second})=>mode(name+' 面','在 '+name+' 面上拖动 M 改变 '+second+'。面内的 '+first+'、'+second+' 均可自由取值。',fixed+'=0',{controlLabel:'自由坐标 '+second,handle:{object:'M',path:t=>add(a,k(t,b))}}))
+ ...coordinatePlanes.map(({name,a,b,fixed,first,second})=>mode(name+' 平面','在 '+name+' 平面上拖动 M 改变 '+second+'。面内的 '+first+'、'+second+' 均可自由取值。',fixed+'=0',{controlLabel:'自由坐标 '+second,handle:{object:'M',path:t=>add(a,k(t,b))}}))
 ],height,(g,t,s)=>{
  const {name,a,b,fixed,first,second}=coordinatePlanes[s],p=add(a,k(t,b));
  flat(g,O,k(2,a),k(2,b),name);g.arrow(O,a,first+' 方向的分量',B);g.line(a,p,second+' 方向的分量',V);g.point(p,'M',R);
- g.tag(name,name+' 面 · '+fixed+'=0',add(k(-1.5,a),k(1.45,b)));g.reading='M = ('+p.map(f).join(', ')+')，'+fixed+' 坐标恒为零。';
+ g.tag(name,name+' 平面 · '+fixed+'=0',add(k(-1.5,a),k(1.45,b)));g.reading='M = ('+p.map(f).join(', ')+')，'+fixed+' 坐标恒为零。';
 },null,null,null,{...showReading,modeTitle:'选择坐标面'});
 it('例题','例 4　平行于 xOz 的平面',56,'在 y 轴正向一侧，与坐标面 xOz 距离为 k>0 的平行平面有什么方程？',[
  ['蓝色平面为 y=0。向 y 轴正方向移动规定距离 k。'],['点选新平面中不同位置的点。所有点的第二坐标均为同一个 k，第一、三坐标不受限制。','y=k,\\quad k>0']],ctl('平面间距 k',.2,2,1.2),(g,t,s)=>{flat(g,O,k(1.4,X),k(1.4,Z),'xOz',B);flat(g,[0,t,0],k(1.4,X),k(1.4,Z),'y=k',G);g.line(O,[0,t,0],'间距 '+f(t),R);if(s){g.point([1,t,.6],'平面上的 P',V,{coordinates:'(x₁, k, z₁)'});g.point([-.9,t,-.3],'平面上的 Q',R,{coordinates:'(x₂, k, z₂)'});}});
@@ -1476,7 +1476,7 @@ it('例题','例 1　同一条 z 轴的两组方程',62,'写出 z 轴的方程�
  mode('两个坐标面','先看 x=0 和 y=0 两个平面。拖动点 P=(0,0,h)，检查它对两个方程都成立。'),
  mode('两个平分面','改取 x+y=0、x−y=0 两个平面。加减法仍得 x=y=0，而 z 可任意。将模型俯视可辨认两组截线的夹角。','\\begin{cases}x=0\\\\y=0\\end{cases}\\quad\\Longleftrightarrow\\quad\\begin{cases}x+y=0\\\\x-y=0\\end{cases}')
 ],height,(g,t,s)=>{flat(g,O,s?[1.3,1.3,0]:k(1.8,X),k(2.05,Z),s?'x−y=0':'y=0',G);flat(g,O,s?[1.3,-1.3,0]:k(1.8,Y),k(2.05,Z),s?'x+y=0':'x=0',V);g.line([0,0,-2],[0,0,2],'公共 z 轴',B);g.point([0,0,t],'P',R);},null,null,{object:'P',path:t=>[0,0,t]},{modeTitle:'选择方程组'});
-it('例题','例 2　xOy 面内的圆',63,'求以 O 为圆心、在 xOy 平面内且半径为 R 的圆的空间方程。',[
+it('例题','例 2　xOy 平面内的圆',63,'求以 O 为圆心、在 xOy 平面内且半径为 R 的圆的空间方程。',[
  mode('球面与平面','选择球面与水平面 z=0，拖动 M 沿交线移动。','x^2+y^2+z^2=R^2,\\quad z=0'),
  mode('圆柱面与平面','将球面换成同半径圆柱面，交线仍是同一条圆。若删掉 z=0，则留下整个柱面。','x^2+y^2=R^2,\\quad z=0')
 ],angle,(g,t,s)=>{if(s)cyl(g,1.5,-1.6,1.6);else sphere(g,O,1.5);flat(g,O,k(1.8,X),k(1.8,Y),'z=0',V);ring(g,O,1.5,'公共圆',B);g.point(polar(1.5,rad(t)),'M',R);},null,null,{object:'M',path:t=>polar(1.5,rad(t))},{modeTitle:'选择曲面组'});
@@ -1604,9 +1604,9 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     item("性质","一般式系数为零的几何意义",69,"方程 $Ax+By+Cz+D=0$ 中，缺项可以直接读出平面相对于坐标系的位置。在各步中把 D 调到零，再与非零情形对照。",[
       {...step("先观察 x+y+z+D=0。代入原点得到 D；恰在 D=0 时原点属于平面。","O§in§pi§ §Longleftrightarrow§ D=0"),modeLabel:"三项齐全"},
       {...step("现在 C=0，竖直移动不改变 x+y+D。若 D=0，z 轴包含在面内；若 D≠0，则 z 轴与平面无公共点。","C=0:§quad F(0,0,z)=D"),modeLabel:"缺 z 项"},
-      {...step("现在 B=C=0，平面成为 x=−D。改变 D，它平行于 yz 坐标面移动；D=0 时与该坐标面重合。其余情形可轮换坐标。","x+D=0"),modeLabel:"只含 x 项"}
-    ],(g,t,s)=>{let n=s===0?[1,1,1]:s===1?[1,1,0]:X,p=mul(n,-t/dot(n,n));plane(g,p,n,"随 D 变化的平面");pt(g,O,"原点");if(s===2)plane(g,O,X,"yz 坐标面",blue,1.8);
-      g.reading=["x + y + z","x + y","x"][s]+" = "+f(-t)+"　·　"+(s===0?(t===0?"原点在平面内":"原点在平面外"):s===1?(t===0?"包含 z 轴":"平行于 z 轴"):(t===0?"与 yz 坐标面重合":"与 yz 坐标面平行"));
+      {...step("现在 B=C=0，平面成为 x=−D。改变 D，平面沿 x 轴方向移动，方向始终与 yOz 平面相同；D=0 时与该坐标面重合。其余情形可轮换坐标。","x+D=0"),modeLabel:"只含 x 项"}
+    ],(g,t,s)=>{let n=s===0?[1,1,1]:s===1?[1,1,0]:X,p=mul(n,-t/dot(n,n));plane(g,p,n,"随 D 变化的平面");pt(g,O,"原点");if(s===2)plane(g,O,X,"yOz 平面",blue,1.8);
+      g.reading=["x + y + z","x + y","x"][s]+" = "+f(-t)+"　·　"+(s===0?(t===0?"原点在平面内":"原点在平面外"):s===1?(t===0?"包含 z 轴":"平行于 z 轴"):(t===0?"与 yOz 平面重合":"与 yOz 平面平行"));
     },ctl("常数项 D",-2,2,0.75),null,null,{modeTitle:"一般式",interactiveReading:true,presets:[["D = −1",-1],["D = 0",0],["D = 1",1]]}),
     item("例题","例 2 · 过两点且平行于 z 轴",70,"求经过 $M_1(2,-1,1)$ 和 $M_2(3,-2,1)$、平行于 z 轴的平面。",[
       step("点击两个给定点。连接它们，得到面内的第一个方向。","M_2-M_1=(1,-1,0)"),
@@ -1855,7 +1855,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       choices:["任何连接两线的线段长度都相同","它垂直相交于两条直线，两端都是垂足","两个辅助面在空间中平行"],
       answer:1,
       explain:"该段从 (0,0,−1) 到 (0,0,1)，沿 z 方向，垂直于 x、y 两方向。其他连线具有同样的竖直分量，再加上水平分量，只会更长。",
-      feedback:["改变两端点的水平偏移，连接线段的长度就会增大。","","一个辅助面为 xz 面，另一个为 yz 面，它们沿 z 轴相交。"]
+      feedback:["改变两端点的水平偏移，连接线段的长度就会增大。","","一个辅助面为 xOz 平面，另一个为 yOz 平面，它们沿 z 轴相交。"]
     }),
     item("例题","例 1 · 过定点的截线",88,"过 $P=(1,1,1)$ 作直线，与 $l_1:(x,y,z)=u(1,2,3)$ 和 $l_2:(x,y,z)=(1,2,3)+v(2,1,4)$ 均相交。",[
       step("点击两条原直线，在 (1,2,3) 可看到它们的公共点。设过 P 的直线方向为 (X,Y,Z)。"),
@@ -2027,12 +2027,12 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       st("点击「生成圆柱面」，轴向母线沿准线圆走过一周。圆周点到轴的距离保持为根号 13。","§|(M-A)§times(1,-2,-2)§|^2=117"),
       st("展开左端，整理出一般方程。点击原给定点，代入可得零。","8x^2+5y^2+5z^2+4xy+4xz-8yz-18y+18z-99=0")
     ],(g,t,s)=>{const a=[0,1,-1],v=[1,-2,-2],e=unit(v),p=[1,-2,1],h=at(a,v,1/3),u=sub(p,h),w=cross(e,u),C=k=>add(h,add(mul(u,cos(k)),mul(w,sin(k))));axis(g,a,v,"已知轴",blue,5);g.point(p,"给定点 P",gold);g.point(a,"轴上点 A",blue);g.point(h,"垂足 H",gold);g.line(h,C(rad(t)),"半径 √13",red);if(s)cylinder(g,C,e,t,s,2.4,"圆柱面");else{g.circle(h,u,w,"准线圆",gold);g.tag?.("已知轴","圆柱轴",at(a,e,-2));g.tag?.("半径 √13","半径 √13",at(h,sub(C(rad(t)),h),.6));}},fromZero(),play("生成圆柱面",8000,{steps:[1,2]})),
-    lab(item("定理","定理 4.1.1 · 缺一坐标的方程",98,"方程 $F(x,y)=0$ 若在 xy 面上表示一条曲线，其空间图形是母线平行于 z 轴的柱面。拖动截线上的圆环，比较缺少不同坐标时母线的方向。",[
+    lab(item("定理","定理 4.1.1 · 缺一坐标的方程",98,"方程 $F(x,y)=0$ 若在 xOy 平面上表示一条曲线，其空间图形是母线平行于 z 轴的柱面。拖动截线上的圆环，比较缺少不同坐标时母线的方向。",[
       mode("椭圆柱面","沿 z 轴拖动截椭圆上的点，观察 x、y 坐标保持。","x^2/a^2+y^2/b^2=1"),
       mode("双曲柱面","沿母线移动截双曲线。两支同时平移，始终位于同一个 z 截面内。","x^2/a^2-y^2/b^2=1"),
       mode("抛物柱面","用侧视检查母线仍然平行，截线则变成一条抛物线。","y^2=2px"),
       mode("缺 x 坐标","拖动圆环，在不同 x 处截出相同的椭圆。哪两个坐标保持？","y^2/a^2+z^2/b^2=1"),
-      mode("缺 y 坐标","沿 y 方向移动截椭圆。切换到正视 xz，比较这些截线的投影。","x^2/a^2+z^2/b^2=1")
+      mode("缺 y 坐标","沿 y 方向移动截椭圆。切换到正视 xOz，比较这些截线的投影。","x^2/a^2+z^2/b^2=1")
     ].map((step,s)=>({...step,handle:pointHandle("截线上的动点",t=>cylinderSection(s,.65,t))})),(g,t,s)=>{
       const k=s===3?0:s===4?1:2,range=s===1?[-1.2,1.2]:s===2?[-1.8,1.8]:turn;
       for(const sign of s===1?[1,-1]:[1]){
@@ -2045,10 +2045,10 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       g.reading="截平面 "+"xyz"[k]+" = "+fmt(t)+"　·　母线平行于 "+"xyz"[k]+" 轴。";
     },ctl("截平面坐标",-1.6,1.6,.4),play("移动截线")),"截线与方向"),
     item("方法","射影柱面、射影曲线与教材图 4-4",99,"沿坐标轴作平行投影，经过空间曲线的投射直线生成射影柱面。它与目标坐标面的截线是射影曲线。教材图 4-4 由两个不同方向的射影柱面重构空间交线。",[
-      st("原曲线由下列两式决定。消去 y，可得沿 y 轴伸展的圆柱面；将曲线上点垂直到 xz 面，得到圆。","2x^2+z^2+4y=4z,§qquad x^2+3z^2-8y=12z"),
-      st("再消去 z 得到抛物柱面。拖动周向角，跟踪空间点及它在 xy 面和 xz 面上的正射影。","x^2+(z-2)^2=4,§qquad x^2+4y=0"),
-      st("同时显示两张柱面。公共点可由圆上的参数恢复 y，得到空间交线；xy 面上的实际投影满足 |x|≤2。","(x,y,z)=(2§cos u,-§cos^2u,2+2§sin u)")
-    ],(g,t,s)=>{const c=u=>[2*cos(u),-(cos(u)**2),2+2*sin(u)],p=c(rad(t));trace(g,c,turn,"空间交线",red);trace(g,u=>[2*cos(u),0,2+2*sin(u)],turn,"xz 射影");g.point(p,"空间点",gold);g.point([p[0],0,p[2]],"xz 面上的射影点",blue);g.line(p,[p[0],0,p[2]],"向 xz 面投射",blue);if(s){trace(g,x=>[x,-x*x/4,0],[-2,2],"xy 射影");g.point([p[0],p[1],0],"xy 面上的射影点",teal);g.line(p,[p[0],p[1],0],"向 xy 面投射",blue);}if(s>1){mesh(g,(u,y)=>[2*cos(u),y,2+2*sin(u)],turn,[-1.2,0.4],"圆柱面");mesh(g,(x,z)=>[x,-x*x/4,z],[-2,2],[0,4],"抛物柱面",blue);}},angle(),play("跟踪射影"),null,pointHandle("空间点",t=>[2*cos(rad(t)),-(cos(rad(t))**2),2+2*sin(rad(t))]))
+      st("原曲线由下列两式决定。消去 y，可得沿 y 轴伸展的圆柱面；将曲线上点垂直到 xOz 平面，得到圆。","2x^2+z^2+4y=4z,§qquad x^2+3z^2-8y=12z"),
+      st("再消去 z 得到抛物柱面。拖动周向角，跟踪空间点及它在 xOy 平面和 xOz 平面上的正射影。","x^2+(z-2)^2=4,§qquad x^2+4y=0"),
+      st("同时显示两张柱面。公共点可由圆上的参数恢复 y，得到空间交线；xOy 平面上的实际投影满足 |x|≤2。","(x,y,z)=(2§cos u,-§cos^2u,2+2§sin u)")
+    ],(g,t,s)=>{const c=u=>[2*cos(u),-(cos(u)**2),2+2*sin(u)],p=c(rad(t));trace(g,c,turn,"空间交线",red);trace(g,u=>[2*cos(u),0,2+2*sin(u)],turn,"xOz 平面上的射影");g.point(p,"空间点",gold);g.point([p[0],0,p[2]],"xOz 平面上的射影点",blue);g.line(p,[p[0],0,p[2]],"向 xOz 平面投射",blue);if(s){trace(g,x=>[x,-x*x/4,0],[-2,2],"xOy 平面上的射影");g.point([p[0],p[1],0],"xOy 平面上的射影点",teal);g.line(p,[p[0],p[1],0],"向 xOy 平面投射",blue);}if(s>1){mesh(g,(u,y)=>[2*cos(u),y,2+2*sin(u)],turn,[-1.2,0.4],"圆柱面");mesh(g,(x,z)=>[x,-x*x/4,z],[-2,2],[0,4],"抛物柱面",blue);}},angle(),play("跟踪射影"),null,pointHandle("空间点",t=>[2*cos(rad(t)),-(cos(rad(t))**2),2+2*sin(rad(t))]))
   ]));
 
   function cone(g,C,t,s,V=O){
@@ -2334,8 +2334,8 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     item("方法","任意旋转轴的纬圆与坐标轴代换",104,"设轴过定点 A，单位方向为 n。母线点 P 的纬圆同时落在过 P 且垂直于轴的平面，以及以 A 为心、经过 P 的球面上。",[
       st("点选斜轴和母线点 P。拖动周向角，验证动点始终处在同一纬圆上。","(M-P)§cdot n=0,§qquad |M-A|^2=|P-A|^2"),
       st("点击圆心 H。它是 P 到轴的正射影，半径等于 PH。这两个不变量适用于任意位置的旋转轴。","H=A+[(P-A)§cdot n]n,§qquad |M-H|=|P-H|"),
-      st("这一步换成 z 轴。如果母线在 yz 面内，轴向坐标 z 保持、径向距离替换 |y|。保留使点属于原母线的符号分支。","F(y,z)=0§quad§Longrightarrow§quad F(§pm§sqrt{x^2+y^2},z)=0")
-    ].map((step,s)=>({...step,handle:{object:"旋转点 M",path:t=>rot(s===2?[0,1.5,1]:[1,0,1],s===2?Z:[1,1,2],rad(t))}})),(g,t,s)=>{const n=s===2?Z:unit([1,1,2]),p=s===2?[0,1.5,1]:[1,0,1],h=mul(n,dot(n,p)),u=sub(p,h),v=cross(n,u),m=rot(p,n,rad(t));axis(g,O,n,"旋转轴");g.circle(h,u,v,"纬圆",teal);g.point(p,"母线点 P",gold);g.point(m,"旋转点 M",red);if(s){g.point(h,"圆心 H",blue);g.line(h,m,"纬圆半径",red);}if(s===2)trace(g,z=>[0,1+z*z/2,z],[-1.45,1.45],"yz 面内的母线",blue);},angle(),play("沿纬圆转动")),
+      st("这一步换成 z 轴。如果母线在 yOz 平面内，轴向坐标 z 保持、径向距离替换 |y|。保留使点属于原母线的符号分支。","F(y,z)=0§quad§Longrightarrow§quad F(§pm§sqrt{x^2+y^2},z)=0")
+    ].map((step,s)=>({...step,handle:{object:"旋转点 M",path:t=>rot(s===2?[0,1.5,1]:[1,0,1],s===2?Z:[1,1,2],rad(t))}})),(g,t,s)=>{const n=s===2?Z:unit([1,1,2]),p=s===2?[0,1.5,1]:[1,0,1],h=mul(n,dot(n,p)),u=sub(p,h),v=cross(n,u),m=rot(p,n,rad(t));axis(g,O,n,"旋转轴");g.circle(h,u,v,"纬圆",teal);g.point(p,"母线点 P",gold);g.point(m,"旋转点 M",red);if(s){g.point(h,"圆心 H",blue);g.line(h,m,"纬圆半径",red);}if(s===2)trace(g,z=>[0,1+z*z/2,z],[-1.45,1.45],"yOz 平面内的母线",blue);},angle(),play("沿纬圆转动")),
     item("例题","例 1 · 直线绕斜轴旋转",105,"将直线 $(x,y,z)=(2u,u,1)$ 绕轴 $x=y=z$ 旋转，求曲面方程。",[
       st("点击斜轴和直母线。选定母线点 (2u,u,1)，其绕轴转动时在轴向的投影保持不变。","x+y+z=3u+1"),
       st("转动过程中到原点的距离也不变。比较同一纬圆上的点。","x^2+y^2+z^2=5u^2+1"),
@@ -2345,7 +2345,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       {...st("绕长轴 $x$ 旋转，$x$ 保持不变，母线上点到轴的距离为 $§sqrt{y^2+z^2}$。把转角拖到 $90^§circ$，看轴两侧的半椭圆同时扫过两片曲面。到 $180^§circ$ 两片合拢，得到沿长轴伸展的椭球面。","§frac{x^2}{a^2}+§frac{y^2+z^2}{b^2}=1"),axisLabel:"绕长轴 x"},
       {...st("绕短轴 $y$ 旋转，$y$ 保持不变，母线上点到轴的距离为 $§sqrt{x^2+z^2}$。观察扁形椭球面：在 $180^§circ$ 时曲面已经扫全，红点 $P$ 才走过半个纬圆。继续到 $360^§circ$，它才回到起点。","§frac{x^2+z^2}{a^2}+§frac{y^2}{b^2}=1"),axisLabel:"绕短轴 y"}
     ].map((step,s)=>({...step,handle:{object:"母椭圆上的动点 P",path:t=>rot([2*cos(PI/4),sin(PI/4),0],s?Y:X,rad(t))}})),revolveEllipse,ctl("母线转角（度）",0,360,0,1),play("播放旋转")),
-    {...item("例题","例 3 · 双曲线绕虚轴和实轴",106,"双曲线位于 $yz$ 平面，方程为 $y^2/b^2-z^2/c^2=1$，其中 $b,c>0$。选择旋转轴，点击「播放旋转」观察曲面生成，或拖动转角比较两种曲面。",[
+    {...item("例题","例 3 · 双曲线绕虚轴和实轴",106,"双曲线位于 $yOz$ 平面，方程为 $y^2/b^2-z^2/c^2=1$，其中 $b,c>0$。选择旋转轴，点击「播放旋转」观察曲面生成，或拖动转角比较两种曲面。",[
       {...st("绕虚轴 $z$ 旋转时，高度 $z$ 保持不变。一整支双曲线就能扫出单叶旋转双曲面。在 $z=0$ 处，顶点转出半径为 $b$ 的腰圆；其他水平截圆更大。","§frac{x^2+y^2}{b^2}-§frac{z^2}{c^2}=1"),axisLabel:"绕虚轴 z",sourcePage:106},
       {...st("绕实轴 $y$ 旋转时，$y$ 保持不变，到轴的距离是 $§sqrt{x^2+z^2}$。两支各取 $z§ge 0$ 的一半旋转一周，各自扫出一叶，合成双叶旋转双曲面。点选两个顶点，观察它们如何固定在 $y=§pm b$；中间的 $|y|<b$ 没有曲面。","§frac{y^2}{b^2}-§frac{x^2+z^2}{c^2}=1"),axisLabel:"绕实轴 y",sourcePage:107}
     ].map((step,s)=>({...step,handle:{object:"双曲线上的动点 P",path:t=>hyperbolaPoint(t,s)}})),revolveHyperbola,ctl("母线转角（度）",0,360,360,1),play("播放旋转")),spaceAngles:[0.30,0.25]},
@@ -2353,7 +2353,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       st("拖动红点 P，观察顶点两侧的金色母抛物线同时扫面。转过 180° 时两片合拢，这时 P 只走过半个纬圆。"),
       st("继续把转角调到 360°，观察 P 回到起点。它所在的纬圆半径为 √(2pz)，选取顶点时半径为零。","x^2+y^2=2pz")
     ],revolveParabola,sweep(),play("旋转抛物线"),null,{object:"母线点 P",path:parabolaPoint}),
-    item("例题","例 5 · 偏心圆生成环面",107,"在 yz 面内，圆 $(y-b)^2+z^2=a^2$ 满足 b>a>0。将它绕 z 轴旋转得到环面。",[
+    item("例题","例 5 · 偏心圆生成环面",107,"在 yOz 平面内，圆 $(y-b)^2+z^2=a^2$ 满足 b>a>0。将它绕 z 轴旋转得到环面。",[
       st("点选离开轴线的母圆。改变转角，观察母圆圆心沿半径 b 的大圆运动。"),
       st("因为 b>a，母圆上 y 为正，径向距离可直接替换 y。环孔半径 b−a；最外圈半径 b+a。","(§sqrt{x^2+y^2}-b)^2+z^2=a^2"),
       st("移项并平方，得到环面的四次方程。拖到整周检查中间孔洞。","(x^2+y^2+z^2+b^2-a^2)^2=4b^2(x^2+y^2)")
@@ -2411,8 +2411,8 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     },ctl("半轴长度",.5,3,2.2,.05),play("伸缩所选半轴",7500)),"调节",{
       initialParameters:baseRadii,formatValue:(_value,_step,radii)=>axisOrder(radii),presets:[["三轴椭球面",baseRadii],["长形旋转椭球面",[2.2,1,1]],["扁形旋转椭球面",[1.8,1.8,.8]],["球面",[1.4,1.4,1.4]]]
     });
-  const symLabels=["关于 xy 面","关于 xz 面","关于 yz 面","关于 x 轴","关于 y 轴","关于 z 轴","关于中心","外切长方体"];
-  const planeNames=["yz","xz","xy"];
+  const symLabels=["关于 xOy 平面","关于 xOz 平面","关于 yOz 平面","关于 x 轴","关于 y 轴","关于 z 轴","关于中心","外切长方体"];
+  const planeNames=["yOz","xOz","xOy"];
   function planeCorners(k,h,r){
     const i=(k+1)%3,j=(k+2)%3;
     return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>add(axisPoint(k,h),add(axisPoint(i,r[i]*u),axisPoint(j,r[j]*v))));
@@ -2449,7 +2449,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     const {k,i,j}=cutSettings[s],r=baseRadii;
     return add(axisPoint(k,r[k]*t),add(axisPoint(i,-.86*r[i]),axisPoint(j,-.77*r[j])));
   }
-  const cutSteps=["平行 xy","平行 xz","平行 yz","截椭圆生成曲面"].map((label,s)=>{
+  const cutSteps=["平行于 xOy 平面","平行于 xOz 平面","平行于 yOz 平面","截椭圆生成曲面"].map((label,s)=>{
     const {k,i,j}=cutSettings[s];
     return mode(label,s===3?"点击「播放截割」。从下顶点向上移动的完整截椭圆先变大再变小。观察四个轴端点沿两个竖直主椭圆滑动，经过的位置逐层保留，最后合成整个椭球面。":"拖动截平面上的圆环，或点选下方位置。当截平面过中心时，点选主椭圆；再移到切点和外侧，比较截线怎样消失。图中 h 是截平面的 "+xyz[k]+" 坐标。",
       "§frac{"+xyz[i]+"^2}{"+abc[i]+"^2}+§frac{"+xyz[j]+"^2}{"+abc[j]+"^2}=1-§frac{h^2}{"+abc[k]+"^2},§quad "+xyz[k]+"=h",
@@ -2463,8 +2463,8 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     if(s!==3)ellipseSurface(g,...r);
     else{
       if(t> -1)mesh(g,(u,v)=>ellPoint(r,v,u),turn,[-PI/2,Math.asin(Math.min(1,t))],"已生成的椭球面");
-      g.circle(O,axisPoint(0,r[0]),axisPoint(2,r[2]),"xz 主椭圆",blue);
-      g.circle(O,axisPoint(1,r[1]),axisPoint(2,r[2]),"yz 主椭圆",teal);
+      g.circle(O,axisPoint(0,r[0]),axisPoint(2,r[2]),"xOz 主椭圆",blue);
+      g.circle(O,axisPoint(1,r[1]),axisPoint(2,r[2]),"yOz 主椭圆",teal);
     }
     g.poly(planeCorners(k,h,r.map(v=>v*1.08)),xyz[k]+" = h 的截平面",blue);
     const hand=cutHandle(s,t);g.point(hand,"截面拖动点",gold);g.tag("截面拖动点","拖动截面",hand);
@@ -2518,8 +2518,8 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
   sections.push({...sec("4.4","椭球面","108–111","调节三个半轴，检验椭球的对称性，再用移动的截椭圆和参数点描述整个曲面。",[axesLesson,cuts,example,symmetry,paramsLesson]),order:[0,3,1,4,2]});
   const twoSheet={a:1.15,b:.85,c:1,top:2.35};
   const principalCuts=[
-    {plane:"y=0",view:"xz",fixed:1,radius:twoSheet.a,color:blue},
-    {plane:"x=0",view:"yz",fixed:0,radius:twoSheet.b,color:red}
+    {plane:"y=0",name:"xOz",fixed:1,radius:twoSheet.a,color:blue},
+    {plane:"x=0",name:"yOz",fixed:0,radius:twoSheet.b,color:red}
   ];
   const inCut=(cut,u,z)=>cut.fixed===1?[u,0,z]:[0,u,z];
   const cutWidth=cut=>cut.radius*sqrt((twoSheet.top/twoSheet.c)**2-1);
@@ -2528,7 +2528,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     const {c,top}=twoSheet,width=cutWidth(cut);
     if(!compare){
       const bounds=[width*1.08,width*1.08,top];
-      g.poly(planeCorners(cut.fixed,0,bounds),"坐标面 "+cut.plane,cut.color);
+      g.poly(planeCorners(cut.fixed,0,bounds),cut.name+" 平面（"+cut.plane+"）",cut.color);
       g.line(cutGrip(cut,h),inCut(cut,width*1.08,h),"水平线 z=h",gold);
       g.point(cutGrip(cut,h),"高度拖动点",gold);g.tag("高度拖动点","拖动高度",cutGrip(cut,h));
     }
@@ -2567,7 +2567,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     const count=level===c?"到达顶点 "+axisCoordinates(2,Math.sign(h))+"。":level<c?"两叶之间，这一高度没有曲面点。":horizontal?
       (step===3?"截椭圆的四个轴端分别落在两条主双曲线上。":"水平截线是椭圆。"):
       "这一高度在"+(h>0?"上":"下")+"支上截出两个点。";
-    g.reading=(cuts.length===1?cuts[0].view+" 面（"+cuts[0].plane+"）　·　":"")+count;
+    g.reading=(cuts.length===1?cuts[0].name+" 平面（"+cuts[0].plane+"）　·　":"")+count;
   }
   sections.push(sec("4.5","双曲面","111–115","比较正负平方项与截线，识别有腰部的一张曲面和中间留有空隙的两张曲面。",[
     lab(item("定义","定义 4.5.1 · 单叶双曲面与腰椭圆",111,"$x^2/a^2+y^2/b^2-z^2/c^2=1$ 表示单叶双曲面，a、b、c>0。它关于三坐标面、轴和原点对称。",[
@@ -2586,7 +2586,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       mode("水平面 z=h","拖动金色圆环，把水平面从上叶降到 $h=c$，看截椭圆收缩为顶点。继续降到 $h=0$，再越过 $h=-c$，观察下叶的截椭圆何时出现。","§frac{x^2}{a^2}+§frac{y^2}{b^2}=§frac{h^2}{c^2}-1"),
       ...principalCuts.map(cut=>{
         const isXZ=cut.fixed===1,axis=isXZ?"x":"y",den=isXZ?"a":"b";
-        return mode(cut.view+" 面 "+cut.plane,"令 $"+cut.plane+"$，在原方程中消去这一项。点选"+(isXZ?"蓝色":"红色")+"双曲线的上支、下支，再选「"+(isXZ?"正视 xz":"侧视 yz")+"」看它的正形。上下拖动金色圆环，观察水平线与两支依次相交的情形。",
+        return mode(cut.name+" 平面（"+cut.plane+"）","令 $"+cut.plane+"$，在原方程中消去这一项。点选"+(isXZ?"蓝色":"红色")+"双曲线的上支、下支，再选「"+(isXZ?"正视 xOz":"侧视 yOz")+"」看它的正形。上下拖动金色圆环，观察水平线与两支依次相交的情形。",
           cut.plane+",§qquad §frac{z^2}{c^2}-§frac{"+axis+"^2}{"+den+"^2}=1",
           {sourcePage:114,handle:pointHandle("高度拖动点",h=>cutGrip(cut,h))});
       }),
@@ -2611,18 +2611,18 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
     item("例题","教材例 · 水平截椭圆焦点的轨迹",114,"用 z=h 截割单叶双曲面，且 a>b。求所得截椭圆两焦点的轨迹。",[
       st("拖动截面高度。当前截线的长短半轴，分别是 a、b 乘以同一比例。","k=§sqrt{1+h^2/c^2},§quad a_h=ak,§ b_h=bk"),
       st("点击截线内的两焦点。它们位于平行 x 轴的长轴上，横坐标由半轴平方差决定。","F_{§pm}=(§pm k§sqrt{a^2-b^2},0,h)"),
-      st("消掉 h 后，轨迹是 xz 面上的双曲线。将截面移到不同高度，观察焦点沿两支曲线滑动。","y=0,§qquad §frac{x^2}{a^2-b^2}-§frac{z^2}{c^2}=1")
+      st("消掉 h 后，轨迹是 xOz 平面上的双曲线。将截面移到不同高度，观察焦点沿两支曲线滑动。","y=0,§qquad §frac{x^2}{a^2-b^2}-§frac{z^2}{c^2}=1")
     ],(g,t,s)=>{g.symbolicModel=true;let a=1.6,b=1,c=1.4,k=sqrt(1+(t/c)**2),d=sqrt(a*a-b*b);hyper(g,a,b,c);ellipse(g,a*k,b*k,t);for(const sign of [-1,1]){g.point([sign*d*k,0,t],sign>0?"右焦点":"左焦点",gold,{coordinates:"("+(sign<0?"−":"")+"k√(a²−b²), 0, h)"});if(s)trace(g,h=>[sign*d*sqrt(1+(h/c)**2),0,h],[-2.2,2.2],sign>0?"右焦点轨迹":"左焦点轨迹",red);}if(s>1)g.line([-a*k,0,t],[a*k,0,t],"当前长轴",gold);},ctl("截面高度 h",-2,2,.6),play("移动焦点"),null,pointHandle("右焦点",h=>[sqrt(1.6**2-1)*sqrt(1+(h/1.4)**2),0,h]))
   ])); // 4.5
 
   sections.push(sec("4.6","抛物面","115–120","用两个互相垂直的主截面分辨碗形与鞍形。水平切片揭示截线何时为椭圆、双曲线或一对直线。",[
-    item("定义","定义 4.6.1 · 椭圆抛物面",115,"$x^2/a^2+y^2/b^2=2z$ 定义椭圆抛物面。顶点为原点，两条主抛物线都向 z 轴正向开口；它关于 xz、yz 面和 z 轴对称，没有对称中心。",[
+    item("定义","定义 4.6.1 · 椭圆抛物面",115,"$x^2/a^2+y^2/b^2=2z$ 定义椭圆抛物面。顶点为原点，两条主抛物线都向 z 轴正向开口；它关于 xOz、yOz 平面和 z 轴对称，没有对称中心。",[
       st("沿竖直方向移动切面。h>0 时得到椭圆，h=0 时只有顶点，h<0 时无实点。","x^2/a^2+y^2/b^2=2h"),
       st("点选两条主抛物线。它们与每条水平椭圆的交点恰是该椭圆的四个轴端。","y=0: x^2=2a^2z,§qquad x=0: y^2=2b^2z")
     ],(g,t,s)=>{const a=1.3,b=.85;para(g,a,b,false,2.1);movingSlice(g,t,2.5);g.point(O,"顶点",gold,{coordinates:"(0, 0, 0)"});
       if(t>0){const r=sqrt(2*t);ellipse(g,a*r,b*r,t);
         if(s)for(const sign of [-1,1])for(const [i,p] of [[sign*a*r,0,t],[0,sign*b*r,t]].entries())g.point(p,(sign>0?"正":"负")+"xy"[i]+" 方向截椭圆轴端",red)}
-      if(s){trace(g,u=>[a*u,0,u*u/2],[-2.1,2.1],"主抛物线（xz 面）",red);trace(g,u=>[0,b*u,u*u/2],[-2.1,2.1],"主抛物线（yz 面）",blue);}
+      if(s){trace(g,u=>[a*u,0,u*u/2],[-2.1,2.1],"主抛物线（xOz 平面）",red);trace(g,u=>[0,b*u,u*u/2],[-2.1,2.1],"主抛物线（yOz 平面）",blue);}
     },ctl("截平面高度",-.5,2,.8,.1),play("移动截平面"),null,planeHandle),
     item("定义","定义 4.6.2 · 双曲抛物面与马鞍",117,"$x^2/a^2-y^2/b^2=2z$ 定义双曲抛物面。主抛物线位于两个垂直的平面内，共顶点、共轴而开口相反。",[
       mode("竖直主截线","点选两条主抛物线和共同的顶点。沿 x 方向曲面上升，沿 y 方向下降。拖动水平截面，比较它在这两个方向上的交点。","z=§frac{x^2}{2a^2},§ y=0;§qquad z=-§frac{y^2}{2b^2},§ x=0"),
@@ -2647,7 +2647,7 @@ window.GEO.push({n:2,title:'轨迹与方程',sections});
       choices:["(t,0,t²/(2a²))","(0,t,−t²/(2b²))","(0,t,t²/(2b²))"],
       answer:1,
       explain:"固定 y=t 后，截抛物线满足 z=x²/(2a²)−t²/(2b²)。在 x=0 处达到最低点。",
-      feedback:["截面固定的是 y，不是 x；动顶点位于 yz 面上。","","正号对应椭圆抛物面。本步选择了双曲抛物面，红色的顶点路径向下开口。"]
+      feedback:["截面固定的是 y，不是 x；动顶点位于 yOz 平面上。","","正号对应椭圆抛物面。本步选择了双曲抛物面，红色的顶点路径向下开口。"]
     }),
     item("例题","例 1 · 球面与旋转抛物面的交线",118,"作 $x^2+y^2+z^2=8$ 与 $x^2+y^2=2z$ 的交线。",[
       st("用滑块移动公共水平切面。两曲面在同一高度都截得圆（在各自的实截面范围内），半径相等时才相交。","r_1^2=8-z^2,§quad r_2^2=2z"),
@@ -3367,7 +3367,7 @@ sections.at(-1).items.at(-1).practice={
 };
 item("例题","例 2　重特征根给出的主径面族","183–184","求 $2xy+2xz+2yz+9=0$ 的主方向与主径面。",angle,(g,t,s)=>{const n=unit([1,1,1]),[a,b]=basis(n),d=on(sc(a,Math.cos(rad(t))),b,Math.sin(rad(t)));surf(g,(u,v)=>world(O,[a,b,n],[3*Math.cosh(v)*Math.cos(u),3*Math.cosh(v)*Math.sin(u),3/rt(2)*Math.sinh(v)]),[0,tau],[-.6,.6],"旋转双曲面");g.arrow(O,sc(d,2.3),"重根方向",orange);if(s){plane(g,O,d,"重根给出的主径面",2.2);plane(g,O,n,"x+y+z=0",2,gray);}},"特征根为 $2,-1,-1$。单根方向为 $(1,1,1)$；重根的方向满足 $X+Y+Z=0$。","转动角度，从重根的特征平面中任取方向。它给出 $Xx+Yy+Zz=0$；另一个固定主径面为 $x+y+z=0$。");
 chapter(6,"二次曲面的方程化简与分类","185–197","建立正交坐标架，把二次项沿三个主方向拆开，再平移消去能消去的一次项。");
-item("方法","空间移轴、转轴与有向距离","186–191","新原点为 $C$，新单位基为 $R$ 的列，则 $X=C+RU$，$U=R^T(X-C)$。三个坐标分别是到三个坐标平面的有向距离。",angle,(g,t,s)=>{const a=rad(t),e=[[Math.cos(a),Math.sin(a),0],[-Math.sin(a),Math.cos(a),0],ez],c=[.4,.2,.1],P=[1.1,.7,1.3];axes(g,c,e);g.point(on(c,e[0],1.5),"转动新横轴",orange);g.point(P,"空间点 P",orange);if(s){plane(g,c,e[0],"新 yz 坐标面",1);g.line(P,on(P,e[0],-dot(add(P,sc(c,-1)),e[0])),"有向投影线段",orange);}},"转动新坐标轴。三个单位基向量两两正交，保持右手次序时 $\\det R=1$。","显示新坐标面。读出垂直于该面的有向投影就是新横坐标。¦R^TR=I");
+item("方法","空间移轴、转轴与有向距离","186–191","新原点为 $C$，新单位基为 $R$ 的列，则 $X=C+RU$，$U=R^T(X-C)$。三个坐标分别是到三个坐标平面的有向距离。",angle,(g,t,s)=>{const a=rad(t),e=[[Math.cos(a),Math.sin(a),0],[-Math.sin(a),Math.cos(a),0],ez],c=[.4,.2,.1],P=[1.1,.7,1.3];axes(g,c,e);g.point(on(c,e[0],1.5),"转动新横轴",orange);g.point(P,"空间点 P",orange);if(s){plane(g,c,e[0],"新坐标系的 y′O′z′ 平面",1);g.line(P,on(P,e[0],-dot(add(P,sc(c,-1)),e[0])),"有向投影线段",orange);}},"转动新坐标轴。三个单位基向量两两正交，保持右手次序时 $\\det R=1$。","显示新坐标面。读出垂直于该面的有向投影就是新横坐标。¦R^TR=I");
 lastItem().handle={object:"转动新横轴",path:t=>[.4+1.5*Math.cos(rad(t)),.2+1.5*Math.sin(rad(t)),.1]};
 item("例题","例 1　移轴后的二次曲面方程","186–187","对一般二次曲面 $F(X)=0$ 作移轴变换 $X=U+C$，求新方程的各项。",control("向中心平移的比例",0,1,.45),(g,t,s)=>{const C=[.7,.4,.3];ell(g,1.5,1.1,.9,C);axes(g,sc(C,t));g.point(sc(C,t),"新原点",secondary);if(s&&t<1)g.point(C,"曲面中心",orange);if(s&&t===1)g.tag("新原点","新原点与曲面中心重合",C);},"把新原点从旧原点移向曲面中心。二次齐次部分不变。","填入一次项与常数。中心曲面把比例调到 1 后，一次项同时消失。¦F(C+U)=U^TAU+2(AC+b)^TU+F(C)");
 lastItem().handle={object:"新原点",path:t=>[.7*t,.4*t,.3*t]};
@@ -3380,7 +3380,7 @@ item("例题","例 3　把给定平面变成新坐标面","191","选取适当的
  line(g,planeExampleOrigin,planeExampleBasis[0],"测试点的法向轨迹",1,gray);
  g.point(normalProbe(t),"测试点",orange);
  if(s)axes(g,planeExampleOrigin,planeExampleBasis);
-},"取给定平面为新 $y'z'$ 平面，选择它的单位法向量作新横轴。按住橙色测试点，沿法线拖到平面的另一侧，观察新横坐标怎样变号。¦x'=(2x+3y+4z+5)/\\sqrt{29}","调节有向距离到零。其余坐标可取 $(x-2y+z)/\\sqrt6$ 与 $(11x+2y-7z)/\\sqrt{174}$，形成右手正交系。");
+},"取给定平面为新坐标系的 $y'O'z'$ 平面，选择它的单位法向量作新横轴。按住橙色测试点，沿法线拖到平面的另一侧，观察新横坐标怎样变号。¦x'=(2x+3y+4z+5)/\\sqrt{29}","调节有向距离到零。其余坐标可取 $(x-2y+z)/\\sqrt6$ 与 $(11x+2y-7z)/\\sqrt{174}$，形成右手正交系。");
 sections.at(-1).items.at(-1).handle={object:"测试点",path:normalProbe};
 const E4=[unit([-1,1,2]),unit([1,-1,1]),unit([1,1,0])],E5=[unit([1,1,1]),unit([1,1,-2]),unit([-1,1,0])];
 item("例题","例 4　化简中心曲面的方程","194–195","化简 $x^2+y^2+5z^2-6xy-2xz+2yz-6x+6y-6z+10=0$。",control("选取主轴",1,3,1,1),(g,t,s)=>{const C=[1,-1,1];g.reading=["λ=6，所选主方向为 (−1,1,2)。","λ=3，所选主方向为 (1,−1,1)。","λ=−2，所选主方向 (1,1,0) 沿两叶的轴线。"][t-1];for(const h of [-1,1])surf(g,(a,v)=>world(C,E4,[Math.sinh(v)*Math.cos(a)/rt(6),Math.sinh(v)*Math.sin(a)/rt(3),h*Math.cosh(v)/rt(2)]),[0,tau],[0,1.15],h===1?"第一叶":"第二叶");g.point(C,"中心 (1,−1,1)",orange);g.arrow(C,on(C,E4[t-1],1.25),"所选主方向",orange);if(s){plane(g,C,E4[t-1],"所选主径面",1);axes(g,C,E4,1);}},"解中心方程得 $(1,-1,1)$；二次项特征根 $6,3,-2$，对应 $(-1,1,2),(1,-1,1),(1,1,0)$。","切换主轴。平移中心并以单位特征向量为基，常数为 1。沿负特征根方向出现两叶。¦6u^2+3v^2-2w^2+1=0");
@@ -3404,7 +3404,7 @@ const rows=[
  ["抛物柱面","x^2=2py","每个水平截面都是同一条抛物线，独立的竖直坐标生成平行直母线。","I_3=I_4=I_2=0,\\ K_2\\ne0"],
  ["两平行平面","x^2=a^2","横坐标分别为正负 a，另两个坐标任意；两平面之间距离为 2a。","I_3=I_4=I_2=K_2=0,\\ K_1<0"],
  ["两平行共轭虚平面","x^2=-a^2","实横坐标的平方达不到负值。图示横坐标的平方与目标高度。","I_3=I_4=I_2=K_2=0,\\ K_1>0"],
- ["两重合平面","x^2=0","横坐标只能为 0，整个 yz 平面的代数重数为二。","I_3=I_4=I_2=K_2=K_1=0"]
+ ["两重合平面","x^2=0","横坐标只能为 0，整个 yOz 平面的代数重数为二。","I_3=I_4=I_2=K_2=K_1=0"]
 ];
 function horizontalSlices(g,t,s,ellipsoid){
  const z=(ellipsoid?.8:.9)*t;
@@ -3878,7 +3878,7 @@ closing(3,'94–95','把确定几何图形的条件换算成独立的代数条�
    g.tag('P₁(1,−1,0)','固定 P₁',a);g.tag('P₂(2,t,2)','滑动 P₂',b);if(s)g.tag('在 yOz 上的投影','投影斜率 '+fmt((t+1)/2),[0,(t-1)/2,1]);
   },{label:"移动第二点确定直线",duration:7400,handle:{object:'P₂(2,t,2)',path:t=>[2,t,2]}},
   ['先观察通过 P₁(1,−1,0) 的条件。把 z=0 代入两条方程，可固定 c=1、d=−1。'],
-  ['拖动 P₂(2,t,2)。再代入 z=2 的两条条件，唯一确定两个斜率。转动模型可分别查看 xOz 与 yOz 面上的投影直线。','a=\\tfrac12,\\quad b=\\tfrac{t+1}{2},\\qquad (x,y,z)=(1+z/2,-1+(t+1)z/2,z)'])
+  ['拖动 P₂(2,t,2)。再代入 z=2 的两条条件，唯一确定两个斜率。转动模型可分别查看 xOz 与 yOz 平面上的投影直线。','a=\\tfrac12,\\quad b=\\tfrac{t+1}{2},\\qquad (x,y,z)=(1+z/2,-1+(t+1)z/2,z)'])
 ]);
 closing(4,'125–127','曲面既可由曲线运动生成，也可用一族截线逐层认识；把各水平截线投影到平面上，就得到等高线图。',[
  item('方法','从一族截线消去参数，恢复曲面',125,'给出一族曲线和它们的运动约束后，消去参数可得到生成曲面的候选方程。还应检查参数范围和退化截面。以教材的椭球截线族为例。',
@@ -4496,7 +4496,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
     active=state;const {ch,sec,index,item}=state;homeChapter=ch;const pos=sections.findIndex(x=>x.sec===sec);
     document.title=displayId(sec)+' '+sec.title+' · 解析几何交互教学平台';
     const src=item.sourcePage||item.page||item.pages||sec.pages,page=String(src||'').match(/\d+/)?.[0]||'1';sourcePage=Number(page);
-    main.innerHTML='<div class="wrap"><div class="crumb"><a href="#home">教材目录</a><span>／</span><button id="chJump">'+chapterName(ch)+' '+esc(ch.title)+'</button></div><div class="lesson-head"><h1><span class="ch-num">'+esc(displayId(sec))+'</span>'+esc(sec.title)+'</h1><p>'+rich(sec.intro)+'</p></div><div class="lab-layout"><details class="index" '+(window.innerWidth>900?'open':'')+'><summary>本节条目 <small>'+sec.items.length+' 项 ▾</small></summary><nav class="topics" aria-label="本节条目">'+itemOrder(sec).map(i=>{const it=sec.items[i];return '<a class="topic '+(i===index?'active':'')+'" '+(i===index?'aria-current="page"':'')+' href="'+url(sec,i)+'"><span class="type">'+esc(it.type)+'</span><span>'+rich(it.title)+(it.practice?' <small class="topic-practice">可练</small>':'')+'</span></a>'}).join('')+'</nav></details><article class="lab-sheet"><div class="lab-title"><div><div class="kicker">'+esc(item.type)+'　·　'+(itemOrder(sec).indexOf(index)+1)+' / '+sec.items.length+'</div><h2>'+rich(item.title)+'</h2></div><button class="source-btn" id="source">教材 p. '+esc(src)+' ↗</button></div><div class="statement">'+rich(item.text)+'</div><div class="workbench"><div class="model"><div class="action-cue" id="actionCue" hidden><span id="cueCount"></span><span id="cueText"></span><button class="mini-btn" id="cueQuestion" type="button">查看问题 ↓</button></div><div class="plot"><canvas id="modelCanvas" tabindex="0" aria-label="交互几何模型，可拖拽旋转、缩放或点选几何对象"></canvas><div class="tools"><select class="tool" id="view" aria-label="选择视图"><option value="iso">空间视图</option><option value="xy">俯视 xy</option><option value="xz">正视 xz</option><option value="yz">侧视 yz</option></select><button class="tool" id="zoomIn" aria-label="放大">＋</button><button class="tool" id="zoomOut" aria-label="缩小">−</button><button class="tool" id="reset">复位</button><button class="tool" id="axes" aria-pressed="true">隐藏轴</button><button class="tool" id="notes" aria-pressed="true" title="切换对象的文字标注">隐藏图注</button></div></div><div id="motionControls" class="motion-controls" hidden><button type="button" id="playMotion" class="motion-play"></button><button type="button" id="rewindMotion" class="motion-rewind" title="暂停并回到演示起点">回到起点</button><label class="motion-speed">速度 <select id="motionSpeed" aria-label="动画速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><div class="plot-caption"><span id="gestureHint">拖拽旋转 · 滚轮或双指缩放 · 点击选取</span><button id="focus" class="mini-btn">'+(document.body.classList.contains('focus-view')?'退出展示':'课堂展示')+'</button></div><div class="object-area"><select id="objectSelect" aria-label="选择几何对象"></select><output id="objectInfo" aria-live="polite"></output></div><div class="control"><label for="parameter"><span id="controlLabel"></span><output id="value"></output></label><input id="parameter" type="range"></div></div><div class="guide"><div class="learn-modes" id="learnModes" role="group" aria-label="学习方式"><button type="button" id="guideTab" aria-pressed="true">分步讲解</button><button type="button" id="practiceTab" aria-pressed="false">动手验证</button></div><div id="walkthrough" class="walkthrough"><div class="row-between"><h3>分步推演</h3><span id="stepCount" class="step-label"></span></div><div class="steps" id="steps"></div><div class="step-text" aria-live="polite" id="stepText"></div><div class="math-display" id="math"></div><div class="step-nav"><button class="step-btn" id="previous">← 上一步</button><button class="step-btn next" id="next">下一步 →</button></div></div><div id="practicePane" class="practice-pane" hidden></div></div></div><nav class="lab-footer" aria-label="相邻教材小节">'+(pos?'<a href="'+url(sections[pos-1].sec)+'">← '+esc(displayId(sections[pos-1].sec))+' '+esc(sections[pos-1].sec.title)+'</a>':'<a href="#home">← 教材目录</a>')+(sections[pos+1]?'<a href="'+url(sections[pos+1].sec)+'">'+esc(displayId(sections[pos+1].sec))+' '+esc(sections[pos+1].sec.title)+' →</a>':'<a href="#home">返回目录 →</a>')+'</nav></article></div></div>';
+    main.innerHTML='<div class="wrap"><div class="crumb"><a href="#home">教材目录</a><span>／</span><button id="chJump">'+chapterName(ch)+' '+esc(ch.title)+'</button></div><div class="lesson-head"><h1><span class="ch-num">'+esc(displayId(sec))+'</span>'+esc(sec.title)+'</h1><p>'+rich(sec.intro)+'</p></div><div class="lab-layout"><details class="index" '+(window.innerWidth>900?'open':'')+'><summary>本节条目 <small>'+sec.items.length+' 项 ▾</small></summary><nav class="topics" aria-label="本节条目">'+itemOrder(sec).map(i=>{const it=sec.items[i];return '<a class="topic '+(i===index?'active':'')+'" '+(i===index?'aria-current="page"':'')+' href="'+url(sec,i)+'"><span class="type">'+esc(it.type)+'</span><span>'+rich(it.title)+(it.practice?' <small class="topic-practice">可练</small>':'')+'</span></a>'}).join('')+'</nav></details><article class="lab-sheet"><div class="lab-title"><div><div class="kicker">'+esc(item.type)+'　·　'+(itemOrder(sec).indexOf(index)+1)+' / '+sec.items.length+'</div><h2>'+rich(item.title)+'</h2></div><button class="source-btn" id="source">教材 p. '+esc(src)+' ↗</button></div><div class="statement">'+rich(item.text)+'</div><div class="workbench"><div class="model"><div class="action-cue" id="actionCue" hidden><span id="cueCount"></span><span id="cueText"></span><button class="mini-btn" id="cueQuestion" type="button">查看问题 ↓</button></div><div class="plot"><canvas id="modelCanvas" tabindex="0" aria-label="交互几何模型，可拖拽旋转、缩放或点选几何对象"></canvas><div class="tools"><select class="tool" id="view" aria-label="选择视图"><option value="iso">空间视图</option><option value="xy">俯视 xOy</option><option value="xz">正视 xOz</option><option value="yz">侧视 yOz</option></select><button class="tool" id="zoomIn" aria-label="放大">＋</button><button class="tool" id="zoomOut" aria-label="缩小">−</button><button class="tool" id="reset">复位</button><button class="tool" id="axes" aria-pressed="true">隐藏轴</button><button class="tool" id="notes" aria-pressed="true" title="切换对象的文字标注">隐藏图注</button></div></div><div id="motionControls" class="motion-controls" hidden><button type="button" id="playMotion" class="motion-play"></button><button type="button" id="rewindMotion" class="motion-rewind" title="暂停并回到演示起点">回到起点</button><label class="motion-speed">速度 <select id="motionSpeed" aria-label="动画速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><div class="plot-caption"><span id="gestureHint">拖拽旋转 · 滚轮或双指缩放 · 点击选取</span><button id="focus" class="mini-btn">'+(document.body.classList.contains('focus-view')?'退出展示':'课堂展示')+'</button></div><div class="object-area"><select id="objectSelect" aria-label="选择几何对象"></select><output id="objectInfo" aria-live="polite"></output></div><div class="control"><label for="parameter"><span id="controlLabel"></span><output id="value"></output></label><input id="parameter" type="range"></div></div><div class="guide"><div class="learn-modes" id="learnModes" role="group" aria-label="学习方式"><button type="button" id="guideTab" aria-pressed="true">分步讲解</button><button type="button" id="practiceTab" aria-pressed="false">动手验证</button></div><div id="walkthrough" class="walkthrough"><div class="row-between"><h3>分步推演</h3><span id="stepCount" class="step-label"></span></div><div class="steps" id="steps"></div><div class="step-text" aria-live="polite" id="stepText"></div><div class="math-display" id="math"></div><div class="step-nav"><button class="step-btn" id="previous">← 上一步</button><button class="step-btn next" id="next">下一步 →</button></div></div><div id="practicePane" class="practice-pane" hidden></div></div></div><nav class="lab-footer" aria-label="相邻教材小节">'+(pos?'<a href="'+url(sections[pos-1].sec)+'">← '+esc(displayId(sections[pos-1].sec))+' '+esc(sections[pos-1].sec.title)+'</a>':'<a href="#home">← 教材目录</a>')+(sections[pos+1]?'<a href="'+url(sections[pos+1].sec)+'">'+esc(displayId(sections[pos+1].sec))+' '+esc(sections[pos+1].sec.title)+' →</a>':'<a href="#home">返回目录 →</a>')+'</nav></article></div></div>';
     setupTopicFilter(sec);$('source').onclick=source;$('chJump').onclick=()=>$('catalogue').click();setupModel();
   }
   function source(){
