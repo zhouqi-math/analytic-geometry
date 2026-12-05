@@ -63,6 +63,16 @@
 .catalog-modes button{border-radius:4px;padding:3px 9px;font-size:12px}
 .catalog-modes button[aria-pressed=true]{background:var(--ink);color:white}
 .section-link .go.passed{color:#28694c;font-weight:700}
+.chapter-review,.dialog-chapter a.chapter-review{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-top:12px;padding:10px 14px;border:1px solid var(--edge);border-left:3px solid var(--green);
+  border-radius:5px;background:#f0f5e8;color:var(--ink);text-decoration:none;
+}
+.chapter-review:hover,.chapter-review:focus-visible{background:#e6efdb;border-color:var(--green)}
+.review-copy{display:grid;gap:2px;min-width:0}
+.review-copy strong{font-size:15px;color:var(--green)}
+.review-copy small{font-size:13px;line-height:1.5;color:var(--muted)}
+.lesson-head .chapter-review{max-width:38rem}
 @media(max-width:650px){.directory-actions{gap:4px;flex-direction:column;align-items:flex-end}.section-heading{align-items:center}}
 .lesson-example-link{display:block;width:fit-content;margin-top:.65rem;color:var(--ink);font-size:.93rem;text-decoration:underline;text-underline-offset:.2em}
 </style>
@@ -4295,6 +4305,27 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
     if(x.startsWith('\\[')&&x.endsWith('\\]'))return math(x.slice(2,-2),true);
     return esc(x).replace(/\n/g,'<br>')}).join('');
   const $=id=>document.getElementById(id),url=(sec,i=0,s=0)=>'#s/'+sec.id+'/'+i+'/'+s;
+  const chapterReview={
+    chapter:4, title:'第四章复习课件',
+    description:'空间曲面的生成与截割 · §4.1–§4.6 · 22 页'
+  };
+  let offlineReviewURL;
+  function reviewHref(){
+    if(location.protocol!=='file:')return './chapter-4-review/';
+    const embedded=$('offline-chapter-4-review');
+    if(!embedded)return './chapter-4-review/index.html';
+    if(!offlineReviewURL){
+      const bytes=Uint8Array.from(atob(embedded.textContent.trim()),c=>c.charCodeAt(0));
+      offlineReviewURL=URL.createObjectURL(new Blob([bytes],{type:'text/html;charset=utf-8'}));
+    }
+    return offlineReviewURL;
+  }
+  function reviewLink(ch){
+    if(ch.n!==chapterReview.chapter)return '';
+    return '<a class="chapter-review" href="'+esc(reviewHref())+'" target="_blank" rel="noopener" title="在新标签页打开">'+
+      '<span class="review-copy"><strong>'+chapterReview.title+'</strong><small>'+chapterReview.description+'</small></span>'+
+      '<span aria-hidden="true">↗</span></a>';
+  }
   let topicFilter='all',filterSection='',directoryMode='guide';
   let viewer=null,active=null,homeChapter=book[0],sourceURL='',sourcePage=1,bench=null,practice=null;
   const read=key=>{try{return localStorage.getItem(key)}catch{return null}},save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
@@ -4304,7 +4335,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
   function dialog(title,body){bench?.player?.pause();$('dialogTitle').textContent=title;dialogBody.innerHTML=body;if(!modal.open)modal.showModal();modal.scrollTop=0;}
   $('closeModal').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
   $('catalogue').onclick=()=>{if(!active){$('directory')?.scrollIntoView();return}
-    dialog('教材目录',book.map(ch=>'<details class="dialog-chapter" '+(ch===active.ch?'open':'')+'><summary>'+chapterName(ch)+'　'+esc(ch.title)+'</summary>'+chapterEntries(ch).map(sec=>'<a href="'+url(sec)+'">'+esc(displayId(sec))+'　'+esc(sec.title)+'</a>').join('')+'</details>').join(''));
+    dialog('教材目录',book.map(ch=>'<details class="dialog-chapter" '+(ch===active.ch?'open':'')+'><summary>'+chapterName(ch)+'　'+esc(ch.title)+'</summary>'+chapterEntries(ch).map(sec=>'<a href="'+url(sec)+'">'+esc(displayId(sec))+'　'+esc(sec.title)+'</a>').join('')+reviewLink(ch)+'</details>').join(''));
   };
   dialogBody.addEventListener('click',e=>{if(e.target.closest('a[href^="#s/"]'))modal.close()});
   $('helpBtn').onclick=()=>dialog('操作指南','<ol class="help-list"><li>从教材目录选择一节，在「本节条目」中选择定义、定理或例题。</li><li>拖拽空白处转动视角，滚轮或双指捏合缩放。有圆环的动点可直接沿轨迹拖动，图下参数会同步变化。用视图菜单切换俯视、正视或侧视，按「复位」恢复初始视角。</li><li>单击几何对象，或从图下列表选择对象以高亮并读取标签。点与箭头还会显示坐标。</li><li>依照「分步推演」前进。有播放按钮的步骤可以暂停、调速或回到起点，拖动滑块也能直接查看中间状态。隐藏图注后，坐标轴名称和正向箭头继续显示。点击一个对象可单独查看它的图注，点空白清除。正对轴端时，圆点表示正向朝向观察者，叉号表示背向观察者。</li><li>切换「动手验证」，按提示亲自选取对象或调节参数，再选择与你观察一致的解释。完成情况保存在当前浏览器。</li><li>使用「课堂展示」放大模型和步骤。键盘聚焦绘图区后，方向键旋转，＋/－缩放，0 复位。Esc 退出展示或关闭对话框。</li></ol>');
@@ -4318,7 +4349,10 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
         if(!q||sectionHit)res.push({u:url(sec),label:displayId(sec)+'　'+sec.title,sub:chapterName(ch)+' · '+ch.title});
         if(q)sec.items.forEach((it,i)=>{if(normalize(it.title+' '+it.type+' '+it.text).includes(q))res.push({u:url(sec,i),label:it.title,sub:displayId(sec)+' '+sec.title+' · '+it.type})});
       }
-      $('results').innerHTML=res.length?res.map(x=>'<a class="search-result" href="'+x.u+'"><small>'+esc(x.sub)+'</small>'+rich(x.label)+'</a>').join(''):'<p class="empty">没有匹配结果，可尝试节号或较短的关键词。</p>';
+      if(q&&normalize(chapterReview.title+' '+chapterReview.description).includes(q)){
+        res.unshift({u:reviewHref(),label:chapterReview.title,sub:chapterReview.description,newTab:true});
+      }
+      $('results').innerHTML=res.length?res.map(x=>'<a class="search-result" href="'+esc(x.u)+'"'+(x.newTab?' target="_blank" rel="noopener" title="在新标签页打开"':'')+'><small>'+esc(x.sub)+'</small>'+rich(x.label)+'</a>').join(''):'<p class="empty">没有匹配结果，可尝试节号或较短的关键词。</p>';
     };inp.oninput=render;render();inp.focus();
   }
   $('searchBtn').onclick=search;
@@ -4351,7 +4385,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
       $('chapterList').innerHTML='<div class="panel-heading"><h2>'+esc(c.title)+'</h2><small>'+count+'</small></div><div class="section-links">'+(practiceMode?available:entries).map(({sec,exercise})=>{
         const mark=exercise?.passed?'<span class="go passed" title="本机已完成操作与解释" aria-label="已验证">✓</span>':'<span class="go">↗</span>';
         return '<a class="section-link" href="'+(practiceMode?exercise.href:url(sec))+'"><span class="snum">'+esc(displayId(sec))+'</span><span>'+esc(sec.title)+'</span>'+mark+'</a>';
-      }).join('')+'</div>';
+      }).join('')+'</div>'+(practiceMode?'':reviewLink(c));
     };
     $('browseGuide').onclick=()=>{directoryMode='guide';render()};
     $('browsePractice').onclick=()=>{directoryMode='practice';render()};
@@ -4622,6 +4656,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
     document.title=displayId(sec)+' '+sec.title+' · 解析几何交互教学平台';
     const src=item.sourcePage||item.page||item.pages||sec.pages,page=String(src||'').match(/\d+/)?.[0]||'1';sourcePage=Number(page);
     main.innerHTML='<div class="wrap"><div class="crumb"><a href="#home">教材目录</a><span>／</span><button id="chJump">'+chapterName(ch)+' '+esc(ch.title)+'</button></div><div class="lesson-head"><h1><span class="ch-num">'+esc(displayId(sec))+'</span>'+esc(sec.title)+'</h1><p>'+rich(sec.intro)+'</p></div><div class="lab-layout"><details class="index" '+(window.innerWidth>900?'open':'')+'><summary>本节条目 <small>'+sec.items.length+' 项 ▾</small></summary><nav class="topics" aria-label="本节条目">'+itemOrder(sec).map(i=>{const it=sec.items[i];return '<a class="topic '+(i===index?'active':'')+'" '+(i===index?'aria-current="page"':'')+' href="'+url(sec,i)+'"><span class="type">'+esc(it.type)+'</span><span>'+rich(it.title)+(it.practice?' <small class="topic-practice">可练</small>':'')+'</span></a>'}).join('')+'</nav></details><article class="lab-sheet"><div class="lab-title"><div><div class="kicker">'+esc(item.type)+'　·　'+(itemOrder(sec).indexOf(index)+1)+' / '+sec.items.length+'</div><h2>'+rich(item.title)+'</h2></div><button class="source-btn" id="source">教材 p. '+esc(src)+' ↗</button></div><div class="statement">'+rich(item.text)+'</div><div class="workbench"><div class="model"><div class="action-cue" id="actionCue" hidden><span id="cueCount"></span><span id="cueText"></span><button class="mini-btn" id="cueQuestion" type="button">查看问题 ↓</button></div><div class="plot"><canvas id="modelCanvas" tabindex="0" aria-label="交互几何模型，可拖拽旋转、缩放或点选几何对象"></canvas><div class="tools"><select class="tool" id="view" aria-label="选择视图"><option value="iso">空间视图</option><option value="xy">俯视 xOy</option><option value="xz">正视 xOz</option><option value="yz">侧视 yOz</option></select><button class="tool" id="zoomIn" aria-label="放大">＋</button><button class="tool" id="zoomOut" aria-label="缩小">−</button><button class="tool" id="reset">复位</button><button class="tool" id="axes" aria-pressed="true">隐藏轴</button><button class="tool" id="notes" aria-pressed="true" title="切换对象的文字标注">隐藏图注</button></div></div><div id="motionControls" class="motion-controls" hidden><button type="button" id="playMotion" class="motion-play"></button><button type="button" id="rewindMotion" class="motion-rewind" title="暂停并回到演示起点">回到起点</button><label class="motion-speed">速度 <select id="motionSpeed" aria-label="动画速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div><div class="plot-caption"><span id="gestureHint">拖拽旋转 · 滚轮或双指缩放 · 点击选取</span><button id="focus" class="mini-btn">'+(document.body.classList.contains('focus-view')?'退出展示':'课堂展示')+'</button></div><div class="object-area"><select id="objectSelect" aria-label="选择几何对象"></select><output id="objectInfo" aria-live="polite"></output></div><div class="control"><label for="parameter"><span id="controlLabel"></span><output id="value"></output></label><input id="parameter" type="range"></div></div><div class="guide"><div class="learn-modes" id="learnModes" role="group" aria-label="学习方式"><button type="button" id="guideTab" aria-pressed="true">分步讲解</button><button type="button" id="practiceTab" aria-pressed="false">动手验证</button></div><div id="walkthrough" class="walkthrough"><div class="row-between"><h3>分步推演</h3><span id="stepCount" class="step-label"></span></div><div class="steps" id="steps"></div><div class="step-text" aria-live="polite" id="stepText"></div><div class="math-display" id="math"></div><div class="step-nav"><button class="step-btn" id="previous">← 上一步</button><button class="step-btn next" id="next">下一步 →</button></div></div><div id="practicePane" class="practice-pane" hidden></div></div></div><nav class="lab-footer" aria-label="相邻教材小节">'+(pos?'<a href="'+url(sections[pos-1].sec)+'">← '+esc(displayId(sections[pos-1].sec))+' '+esc(sections[pos-1].sec.title)+'</a>':'<a href="#home">← 教材目录</a>')+(sections[pos+1]?'<a href="'+url(sections[pos+1].sec)+'">'+esc(displayId(sections[pos+1].sec))+' '+esc(sections[pos+1].sec.title)+' →</a>':'<a href="#home">返回目录 →</a>')+'</nav></article></div></div>';
+    if(sec===ch.closing&&ch.n===chapterReview.chapter)main.querySelector('.lesson-head').insertAdjacentHTML('beforeend',reviewLink(ch));
     setupTopicFilter(sec);$('source').onclick=source;$('chJump').onclick=()=>$('catalogue').click();setupModel();
   }
   function source(){
