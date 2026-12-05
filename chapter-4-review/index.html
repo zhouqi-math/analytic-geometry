@@ -6,18 +6,18 @@
 <meta name="description" content="解析几何第四章交互复习课件。通过生成、切片和直母线理解常见空间曲面。">
 <title>解析几何 · 第四章交互复习</title>
 <style>
-:root{color-scheme:dark;--base:#101d20;--ink:#f6f5ea;--muted:#b0c2bd;--line:#3a4f50;--mint:#a9ebd5;--gold:#ffd785;--blue:#7fbeff;--sans:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--math:"Cambria Math","STIX Two Text",Georgia,serif}
+:root{color-scheme:light;--base:#f8f7f1;--ink:#182f2b;--muted:#3f5853;--line:#b9cbc1;--mint:#116351;--gold:#994909;--blue:#255c97;--sans:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--math:"Cambria Math","STIX Two Text",Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--base);color:var(--ink);min-width:320px}
-body{margin:0;min-height:100dvh;font:clamp(16px,1.22vw,21px)/1.55 var(--sans);background:radial-gradient(ellipse at 76% 22%,#1d3839,transparent 59%),var(--base)}
+body{margin:0;min-height:100dvh;font:clamp(16px,1.28vw,22px)/1.55 var(--sans);background:radial-gradient(ellipse at 76% 22%,#e0eee5,transparent 59%),var(--base)}
 button,select,input{font:inherit}
-button,select{color:var(--ink);background:#203437;border:1px solid var(--line);border-radius:.58rem;min-height:38px;padding:.32em .8em}
+button,select{color:var(--ink);background:#fcfdf9;border:1px solid var(--line);border-radius:.58rem;min-height:38px;padding:.32em .8em}
 button{cursor:pointer}
-button:hover:not(:disabled),select:hover{border-color:var(--mint);background:#2a4545}
+button:hover:not(:disabled),select:hover{border-color:var(--mint);background:#e1efe7}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 button:disabled{opacity:.38;cursor:default}
-button[aria-pressed=true]{color:var(--mint);border-color:#78c5ac;background:#31564e}
+button[aria-pressed=true]{color:var(--mint);border-color:#4b8b79;background:#d5eee2}
 a{color:var(--mint);text-underline-offset:3px}
 p,figure,blockquote{margin:0}
 h1,h2,h3{margin:0;line-height:1.2}
@@ -25,19 +25,19 @@ h1,h2,h3{margin:0;line-height:1.2}
 h3{font-size:clamp(17px,1.53vw,24px)}
 strong{color:var(--mint)}
 .shell{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
-.top,.bottom{padding:10px max(4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#122326}
+.top,.bottom{padding:10px max(4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fbfcf7}
 .top{min-height:66px;border-bottom:1px solid var(--line)}
 .bottom{min-height:62px;border-top:1px solid var(--line)}
 .identity,.top-actions,.progress-wrap,.visual-bar>div{display:flex;align-items:center;gap:10px}
-.identity{text-decoration:none;color:#173033;background:#f2f4ee;border-radius:7px;padding:5px 10px;white-space:nowrap;font-size:clamp(10px,1.01vw,15px);font-weight:700}
+.identity{text-decoration:none;color:#18352d;background:#fffefa;border-radius:7px;padding:5px 10px;white-space:nowrap;font-size:clamp(10px,1.01vw,15px);font-weight:700}
 .university{width:clamp(94px,10vw,150px);height:auto;display:block}
 .college{width:clamp(23px,2.5vw,34px);height:auto;display:block}
-.identity-divider{width:1px;height:24px;background:#a2b6b0}
-.top-actions button,.bottom button,.visual-bar button,.checkpoints button,.recap-grid button,#copy-prompt,.rule-switch button{font-size:clamp(14px,1vw,17px)}
+.identity-divider{width:1px;height:24px;background:#bccdc2}
+.top-actions button,.bottom button,.visual-bar button,.checkpoints button,.recap-grid button,#copy-prompt,button[data-model]{font-size:clamp(14px,1vw,17px)}
 #page-number{font:600 15px/1 ui-monospace,Consolas,monospace;letter-spacing:.06em;white-space:nowrap;color:var(--muted)}
 #dots{display:flex;gap:2px}
 .dot{border:0;border-radius:5px;min-height:32px;width:17px;padding:0;background:transparent;display:grid;place-items:center}
-.dot::before{content:"";display:block;background:#768d89;border-radius:8px;width:6px;height:6px}
+.dot::before{content:"";display:block;background:#829e93;border-radius:8px;width:6px;height:6px}
 .dot[aria-current=page]::before{background:var(--gold);width:13px}
 #deck{width:min(100%,1600px);padding:clamp(18px,3.2vh,39px) max(4vw,18px);margin:auto;min-width:0}
 .slide{animation:enter .32s cubic-bezier(.19,1,.35,1) both}
@@ -50,12 +50,12 @@ h2{font-family:var(--serif);font-size:clamp(30px,3.65vw,62px);font-weight:700;le
 .cover h1{font-family:var(--serif);font-size:clamp(43px,6vw,104px);letter-spacing:-.055em;line-height:1.12}
 .cover h1 span{color:var(--mint);white-space:nowrap}
 .subtitle{color:var(--muted);margin:1.1em 0 1.55em;font-size:clamp(17px,1.65vw,28px)}
-.primary{background:var(--mint);color:#112c29;border-color:var(--mint);font-weight:700;padding:.55em 1.18em}
-.primary:hover:not(:disabled){color:#102722;background:#c8f8e9}
-.hero-art,.visual{min-width:0;border:1px solid #476561;border-radius:18px;background-color:#102b2d;background-image:linear-gradient(#789c9422 1px,transparent 1px),linear-gradient(90deg,#789c9422 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#274b46,transparent 70%);background-size:28px 28px,28px 28px,auto;overflow:hidden}
-.hero-rule{display:flex;justify-content:space-between;padding:13px 17px;gap:10px;color:var(--muted);font-size:clamp(14px,1.1vw,18px);border-bottom:1px solid #547a7166}
+.primary{background:var(--mint);color:#ffffff;border-color:var(--mint);font-weight:700;padding:.55em 1.18em}
+.primary:hover:not(:disabled){color:#ffffff;background:#0a5140}
+.hero-art,.visual{min-width:0;border:1px solid #9dbbb0;border-radius:18px;background-color:#f4faf5;background-image:linear-gradient(#64978726 1px,transparent 1px),linear-gradient(90deg,#64978726 1px,transparent 1px),radial-gradient(ellipse at 50% 50%,#e0f0e6,transparent 70%);background-size:28px 28px,28px 28px,auto;overflow:hidden}
+.hero-rule{display:flex;justify-content:space-between;padding:13px 17px;gap:10px;color:var(--muted);font-size:clamp(14px,1.1vw,18px);border-bottom:1px solid #83a69866}
 .hero-rule span:last-child{color:var(--gold)}
-.hero-art figcaption{padding:8px 16px;color:var(--muted);font-size:14px;border-top:1px solid #547a7166}
+.hero-art figcaption{padding:8px 16px;color:var(--muted);font-size:14px;border-top:1px solid #83a69866}
 canvas{display:block;width:100%;height:clamp(200px,38vh,420px)}
 canvas[tabindex]{cursor:grab;touch-action:none}
 canvas[tabindex]:active{cursor:grabbing}
@@ -65,61 +65,61 @@ canvas[tabindex]:active{cursor:grabbing}
 .three{grid-template-columns:repeat(3,1fr)}
 .lab{grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);align-items:start}
 .lesson{display:grid;gap:11px;min-width:0}
-.card,.prompt-card,.callout,details{min-width:0;border:1px solid var(--line);border-radius:13px;background:#172b2e}
+.card,.prompt-card,.callout,details{min-width:0;border:1px solid var(--line);border-radius:13px;background:#fffefa}
 .card{padding:clamp(15px,2vw,28px)}
 .card.compact{padding:clamp(13px,1.36vw,22px)}
-.card h3{color:#f6f5ea;margin-bottom:.45em}
+.card h3{color:#182f2b;margin-bottom:.45em}
 .card p,.prompt-card p,.callout p,details p{color:var(--muted)}
-.map-grid .card{border-top:3px solid #76cbb4}
-.map-grid .second{border-top-color:#e2b667}
-.jump{display:flex;align-items:center;text-align:left;width:100%;gap:6px 1.2em;justify-content:space-between;flex-wrap:wrap;margin-top:.52em;background:#20383a}
+.map-grid .card{border-top:3px solid #33836b}
+.map-grid .second{border-top-color:#b96a1f}
+.jump{display:flex;align-items:center;text-align:left;width:100%;gap:6px 1.2em;justify-content:space-between;flex-wrap:wrap;margin-top:.52em;background:#edf5ef}
 .jump small{color:var(--muted);font-size:.82em}
 .jump:first-of-type{margin-top:1em}
-.visual-bar{display:flex;align-items:center;justify-content:space-between;min-height:49px;gap:8px;padding:5px 13px;border-bottom:1px solid #496865;background:#153134f2;font-size:clamp(14px,1.06vw,17px);color:#d7e5de}
+.visual-bar{display:flex;align-items:center;justify-content:space-between;min-height:49px;gap:8px;padding:5px 13px;border-bottom:1px solid #bfd0c7;background:#e9f4ed;font-size:clamp(14px,1.06vw,17px);color:#2c4a42}
 .swatch{display:inline-block;width:.65em;height:.65em;vertical-align:.03em;border-radius:50%;background:var(--gold)}
 .swatch.blue{background:var(--blue)}
-.controls{display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:9px 13px;border-top:1px solid #496865;background:#173134}
-.controls label{min-width:0;flex:1;font-size:clamp(14px,1.08vw,18px);color:#e1e9e4}
+.controls{display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:9px 13px;border-top:1px solid #bfd0c7;background:#eff7f1}
+.controls label{min-width:0;flex:1;font-size:clamp(14px,1.08vw,18px);color:#243e36}
 .controls output{color:var(--gold);font:600 1em var(--math);float:right}
 .controls .play{white-space:nowrap}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .seg button{font-size:clamp(13px,.99vw,16px);padding-inline:.65em}
-input[type=range]{display:block;width:100%;min-height:21px;margin:.15em 0 0;accent-color:#94ddc4}
+input[type=range]{display:block;width:100%;min-height:21px;margin:.15em 0 0;accent-color:#217664}
 select{display:block;max-width:100%;margin-top:2px;padding:.23em .44em}
 .prompt-card,.callout{padding:.63em .9em}
-.prompt-card{background:#26352d;border-color:#5c6550}
+.prompt-card{background:#fcf0df;border-color:#e1c4a1}
 .prompt-card strong,.callout strong{color:var(--gold)}
 details{padding:.45em .8em}
 details>summary{font-weight:600;cursor:pointer;color:var(--mint)}
 details p{margin:.5em 0 .2em}
 .lesson details,.lesson .prompt-card,.small-note,.callout{font-size:clamp(14px,1.09vw,18px)}
 .math,.equation{font-family:var(--math)}
-.equation{color:var(--gold);font-size:1.28em;margin:.2em 0 .35em;line-height:1.27;overflow-wrap:anywhere}
+.equation{color:var(--gold);font-size:1.18em;margin:.2em 0 .35em;line-height:1.37;min-width:0;overflow:auto;padding:.14em 0}
 .readout{padding-top:.43em;color:var(--mint);font-family:var(--math)}
-#trace{height:clamp(127px,20vh,201px);background:#122728;border-radius:8px;border:1px solid var(--line);margin:.45em 0}
+#trace{height:clamp(127px,20vh,201px);background:#f5faf5;border-radius:8px;border:1px solid var(--line);margin:.45em 0}
 #cut-kind{font:600 .72em/1.35 var(--sans);color:var(--gold);margin-left:.3em;white-space:nowrap}
 .checkpoints{display:flex;gap:6px;flex-wrap:wrap}
 .small-note{color:var(--muted)}
 .callout{margin-top:clamp(9px,1.6vh,17px);display:flex;gap:.8em;align-items:baseline}
 .callout strong{white-space:nowrap}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#172b2e}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fffefa}
 table{width:100%;border-collapse:collapse;text-align:left;font-size:clamp(14px,1.15vw,20px)}
 caption{text-align:left;padding:.56em .85em;color:var(--muted)}
 th,td{border-top:1px solid var(--line);padding:.31em .85em}
-thead{background:#28413f;color:#ecf6f0}
-tbody tr:nth-child(even){background:#1c3335}
+thead{background:#dcece2;color:#193f34}
+tbody tr:nth-child(even){background:#f0f6ee}
 tbody th button{font:600 1em/1.3 var(--sans);border:0;min-height:30px;padding:.1em 0;color:var(--mint);background:none;text-align:left;text-decoration:underline;text-underline-offset:3px}
 td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
 .methods p{font-size:clamp(15px,1.16vw,20px)}
-.quote{border-left:3px solid #e2b667}
+.quote{border-left:3px solid #b96a1f}
 .quote blockquote{font-family:var(--serif);font-size:clamp(23px,2.3vw,38px);line-height:1.4;margin:.45em 0;color:var(--gold)}
 .quote .primary,.recap-grid button,#copy-prompt{margin-top:.75em}
 .steps{margin:.55em 0 .9em;padding-left:1.45em;color:var(--muted)}
 .steps li{margin:.32em 0}
 .ai-text,.references{margin-top:16px}
 #copy-status{font-size:.84em;margin-left:.6em;color:var(--mint)}
-#outline{color:var(--ink);background:#172e30;border:1px solid #59746d;border-radius:16px;width:min(92vw,570px);max-height:86vh;padding:clamp(14px,2.6vw,28px)}
-#outline::backdrop{background:#071313d9}
+#outline{color:var(--ink);background:#fffefa;border:1px solid #8fa99f;border-radius:16px;width:min(92vw,570px);max-height:86vh;padding:clamp(14px,2.6vw,28px)}
+#outline::backdrop{background:#233c3478}
 .dialog-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:.7em}
 .dialog-header h2{font-size:clamp(26px,3vw,38px)}
 #outline-items{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:.7em}
@@ -140,7 +140,63 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
   th,td{padding:.32em .45em}table{min-width:500px}
 }
 @media(max-width:360px){#dots{display:none}.identity{padding-inline:4px}}
-
+/* Classroom projection and longer derivations */
+.top,.bottom{background:#fcfdf8}
+.bottom{position:sticky;bottom:0;z-index:3}
+.hero-art,.visual,.concept-figure{box-shadow:0 12px 25px #2945360c}
+.cover .eyebrow,.slide-head .eyebrow{letter-spacing:.075em}
+.card,.quote{box-shadow:0 5px 16px #18352508}
+.jump{font-weight:650}
+.jump small{font-weight:400}
+.visual-bar .swatch{box-shadow:0 0 0 1px #ffffffd9}
+.card p + p,.lesson p + p{margin-top:.55em}
+.theory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(12px,1.6vw,24px)}
+.theory-grid > *{min-width:0}
+.theory-grid .card + .card{margin-top:0}
+.theory-grid .card h3,.concept-figure h3{color:var(--mint)}
+.theory-grid .card h4{color:var(--mint);margin:.68em 0 .2em;font-size:1em}
+.derive{display:grid;gap:.45em;margin:.7em 0 .1em;padding-inline-start:1.55em;color:var(--muted)}
+.derive li{padding-inline-start:.16em}
+.derive li + li{border-top:1px solid #d9e5dc;padding-top:.4em}
+.derive li::marker{color:var(--mint);font-weight:650}
+.derive dt{font-weight:650;color:var(--mint)}
+.derive dd{margin:0 0 .45em}
+.formula{min-width:0;max-width:100%;overflow-x:auto;padding:.27em .5em;margin:.38em 0;border-left:3px solid #83b5a1;border-radius:0 6px 6px 0;background:#edf6ef;color:#153d33;line-height:1.36}
+.formula math[display=block]{margin:.23em 0;font-size:clamp(18px,1.62vw,29px)}
+math{font-family:var(--math);font-size:1.08em}
+math[display=block]{max-width:100%;padding:.04em .02em}
+.equation math[display=block]{margin:.14em 0}
+td math{font-size:1em}
+.concept-figure{min-width:0;background:#edf6ef;border:1px solid #a9c5b4;border-radius:15px;overflow:hidden}
+.concept-figure canvas{height:clamp(188px,32vh,330px);background-color:#f6faf4;background-image:linear-gradient(#64978719 1px,transparent 1px),linear-gradient(90deg,#64978719 1px,transparent 1px);background-size:25px 25px}
+.concept-figure figcaption{padding:.62em .9em;background:#eff6ef;border-top:1px solid var(--line);font-size:clamp(14px,1.13vw,19px);color:var(--muted)}
+.mini-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.25em 1.0em;padding:.58em .8em;border-bottom:1px solid var(--line);color:var(--muted);font-size:clamp(13px,1.1vw,19px)}
+.learning-check,.rule-callout{padding:.6em .88em;margin-top:.7em;border:1px solid #bdcfc3;border-radius:9px;background:#ecf6ee;color:var(--muted);font-size:clamp(15px,1.14vw,19px)}
+.learning-check{border-color:#e3c7a7;background:#fcf0e1}
+.learning-check strong{color:var(--gold)}
+.learning-check details,.rule-callout details{margin-top:.35em;background:#fffdfa}
+.chapter-flow{display:flex;align-items:center;flex-wrap:wrap;gap:.4em .85em;margin:.66em 0;color:var(--muted)}
+.chapter-flow > *{padding:.18em .58em;border:1px solid #a9c5b4;border-radius:5px;background:#ecf6ee;color:var(--mint)}
+@media(max-width:850px){#dots .dot{width:14px}}
+@media(max-width:720px){
+  .theory-grid{grid-template-columns:minmax(0,1fr)}
+  .theory-grid .card{padding:16px}
+  .theory-grid .formula math[display=block]{font-size:clamp(17px,4vw,22px)}
+}
+@media(max-width:560px){#dots{display:none}}
+@media print{
+  html,body{background:#fff}
+  .shell{display:block}
+  .top,.bottom,#outline{display:none}
+  #deck{width:auto;padding:0}
+  .slide{animation:none}
+}
+.rule-callout{align-items:center;justify-content:space-between}
+.rule-callout strong{display:block;margin-bottom:.15em}
+.rule-callout button{flex:none}
+#section-eq,.dynamic-formula{font-variant-numeric:tabular-nums}
+.recap-grid details{margin-top:.65em}
+@media(max-width:665px){.rule-callout button{margin-top:.5em}}
 </style>
 </head>
 <body>
@@ -169,21 +225,31 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     </figure>
   </section>
   <section id="map" class="slide" aria-labelledby="title-map" hidden>
-    <header class="slide-head"><p class="eyebrow">§4.1–§4.6　/　知识地图</p><h2 id="title-map">两条主线串起第四章</h2></header>
+    <header class="slide-head"><p class="eyebrow">§4.1–§4.6　/　知识地图</p><h2 id="title-map">本节课怎样复习第四章</h2></header>
     <div class="grid two map-grid">
       <article class="card">
-        <h3>从生成看方程</h3><p>追踪动点和母线，找到保持不变的量。</p>
-        <button class="jump" type="button" data-go="generate" data-gen="cylinder"><span>§4.1 柱面</span><small>平行母线 · 射影柱面</small></button>
-        <button class="jump" type="button" data-go="generate" data-gen="cone"><span>§4.2 锥面</span><small>共顶点 · 比例伸缩</small></button>
-        <button class="jump" type="button" data-go="rotate"><span>§4.3 旋转曲面</span><small>轴向位置 · 到轴距离</small></button>
+        <h3>从生成看方程</h3><p>先推导方程，再用动画观察动点和母线。</p>
+        <button class="jump" type="button" data-go="cylinders"><span>§4.1 柱面</span><small>平行母线 · 射影柱面</small></button>
+        <button class="jump" type="button" data-go="cones"><span>§4.2 锥面</span><small>共顶点 · 比例伸缩</small></button>
+        <button class="jump" type="button" data-go="rotation-theory"><span>§4.3 旋转曲面</span><small>轴向位置 · 到轴距离</small></button>
       </article>
       <article class="card second">
-        <h3>从方程看形状</h3><p>先读标准式，再用截痕确认空间形状。</p>
-        <button class="jump" type="button" data-go="sections" data-shape="ellipsoid"><span>§4.4 椭球面</span><small>有界且封闭</small></button>
-        <button class="jump" type="button" data-go="sections" data-shape="one"><span>§4.5 双曲面</span><small>腰部与两叶间的空隙</small></button>
-        <button class="jump" type="button" data-go="sections" data-shape="bowl"><span>§4.6 抛物面</span><small>碗形与鞍形</small></button>
+        <h3>从方程看形状</h3><p>先预测截线，再用方程与模型核验。</p>
+        <button class="jump" type="button" data-go="ellipsoids"><span>§4.4 椭球面</span><small>有界且封闭</small></button>
+        <button class="jump" type="button" data-go="hyperboloids"><span>§4.5 双曲面</span><small>腰部与两叶间的空隙</small></button>
+        <button class="jump" type="button" data-go="paraboloids"><span>§4.6 抛物面</span><small>碗形与鞍形</small></button>
       </article>
     </div>
+  </section>
+  <section id="cylinders" class="slide theory-slide" aria-labelledby="title-cylinders" hidden>
+    <header class="slide-head"><p class="eyebrow">§4.1　/　柱面</p><h2 id="title-cylinders">沿平行母线找到准线点</h2></header>
+    <div class="grid two theory-grid"><article class="card compact"><h3>从定义写出参数关系</h3><p>柱面由一族与固定方向平行、且与同一条准线相交的直线生成。取同一条椭圆准线 <math><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>b</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>，其中 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。</p><div class="formula"><math display="block"><mrow><mi>M</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>t</mi></mrow><mover accent="true"><mrow><mi>d</mi></mrow><mo>→</mo></mover><mrow><mo>,</mo><mi>t</mi><mo>∈</mo><mo>ℝ</mo></mrow></math></div><p>取 <math><mover accent="true"><mrow><mi>d</mi></mrow><mo>→</mo></mover><mrow><mo>=</mo><mo stretchy="false">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>。由 <math><mrow><mi>z</mi><mo>=</mo><mi>c</mi><mo>+</mo><mi>t</mi></mrow></math> 求出参数，再回到准线所在的平面。</p><div class="formula"><math display="block"><mrow><mi>t</mi><mo>=</mo><mi>z</mi><mo>−</mo><mi>c</mi></mrow></math></div><p>准线点的横坐标为 <math><mrow><mi>x</mi><mo>−</mo><mi>m</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>，纵坐标为 <math><mrow><mi>y</mi><mo>−</mo><mi>n</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>。</p></article><article class="card compact second"><h3>代回椭圆，得到空间方程</h3><div class="formula"><math display="block"><mfrac><mrow><mo stretchy="false">[</mo><mi>x</mi><mo>−</mo><mi>m</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>²</mo></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>+</mo></mrow><mfrac><mrow><mo stretchy="false">[</mo><mi>y</mi><mo>−</mo><mi>n</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>²</mo></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>=</mo><mn>1</mn></mrow></math></div><p>取 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow></math>，截椭圆的中心变为 <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>,</mo><mi>n</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>,</mo><mi>h</mi><mo stretchy="false">)</mo></mrow></math>，两个半轴不变。</p><p>若 <math><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>，方程中没有 <math><mrow><mi>z</mi></mrow></math>，母线的方向平行于 <math><mrow><mi>z</mi></mrow></math> 轴。</p><details><summary>空间曲线与射影柱面</summary><p>设曲线为 <math><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>。沿 <math><mrow><mi>z</mi></mrow></math> 方向投射得到柱面 <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>，它与 <math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 的交线就是原曲线在 <i>xOy</i> 面上的正射影。</p></details></article></div>
+    <div class="callout rule-callout"><div><strong>课堂观察</strong><p>先猜测平行移动截平面会不会改变椭圆大小，再切换斜柱面和沿轴柱面。</p></div><button type="button" data-go="generate" data-gen="cylinder">演示柱面</button></div>
+  </section>
+  <section id="cones" class="slide theory-slide" aria-labelledby="title-cones" hidden>
+    <header class="slide-head"><p class="eyebrow">§4.2　/　锥面</p><h2 id="title-cones">共顶点的母线带来比例伸缩</h2></header>
+    <div class="grid two theory-grid"><article class="card compact"><h3>顶点、准线和比例系数</h3><p>取同一条椭圆准线 <math><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>b</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>，其中 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。现在把每个准线点与固定顶点 <math><mrow><mi>O</mi></mrow></math> 连成直线。</p><div class="formula"><math display="block"><mrow><mi>M</mi><mo>=</mo><mi>t</mi><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>t</mi><mi>a</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>t</mi><mi>b</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>t</mi><mi>c</mi><mo stretchy="false">)</mo></mrow></math></div><p><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math> 给出顶点，<math><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math> 回到准线，<math><mrow><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow></math> 得到另一叶。</p><p>当 <math><mrow><mi>z</mi><mo>≠</mo><mn>0</mn></mrow></math> 时，取 <math><mrow><mi>t</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>c</mi></mrow></math>，沿母线缩回原准线。消去参数后，再单独检验 <math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 的情形。</p></article><article class="card compact second"><h3>同一个比例控制两个半轴</h3><div class="formula"><math display="block"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>+</mo></mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>=</mo></mrow><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></math></div><p><math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 时，两个平方项只可能同时为零，因此截痕只有顶点。取 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>，两半轴分别为 <math><mfrac><mrow><mi>a</mi><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo></mrow><mrow><mi>c</mi></mrow></mfrac></math>、<math><mfrac><mrow><mi>b</mi><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo></mrow><mrow><mi>c</mi></mrow></mfrac></math>。</p><p>若 <math><mrow><mi>F</mi></mrow></math> 是 <math><mrow><mi>k</mi></mrow></math> 次齐次多项式，则 <math><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mi>P</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>t</mi><mi>k</mi></msup><mi>F</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo></mrow></math>，实零点沿过原点的直线伸缩。</p><details><summary>齐次方程可能有哪些退化？</summary><p><math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math> 的实零点只有原点。<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math> 的解是两个相交平面。实的非退化二次锥面要求二次型非退化且不定。</p></details></article></div>
+    <div class="callout rule-callout"><div><strong>联系柱面</strong><p>柱面各水平截椭圆同形同大。这里的两个半轴都随离顶点的高度成比例变化。</p></div><button type="button" data-go="generate" data-gen="cone">演示锥面</button></div>
   </section>
   <section id="generate" class="slide" aria-labelledby="title-generate" hidden>
     <header class="slide-head"><p class="eyebrow">§4.1–§4.2　/　生成实验</p><h2 id="title-generate">固定方向，还是固定顶点？</h2></header>
@@ -204,6 +270,11 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       </div>
     </div>
   </section>
+  <section id="rotation-theory" class="slide theory-slide" aria-labelledby="title-rotation-theory" hidden>
+    <header class="slide-head"><p class="eyebrow">§4.3　/　旋转曲面</p><h2 id="title-rotation-theory">用轴向位置和到轴距离定纬圆</h2></header>
+    <div class="grid two theory-grid"><article class="card compact"><h3>从一个母线点到一条纬圆</h3><p>母线上的点绕定轴转一周。轴向位置不变，点到轴的距离也不变。当半径为零时，点留在轴上。</p><p>以 <math><mrow><mi>z</mi></mrow></math> 轴为转轴，取半平面 <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></math> 中的点 <math><mrow><mo stretchy="false">(</mo><mi>ρ</mi><mo>,</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>。转过 <math><mrow><mi>θ</mi></mrow></math> 后，点变为</p><div class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><mi>ρ</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>ρ</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math></div><p>固定母线上的一点，转出一条纬圆。同一高度若对应多个正半径，会得到多个同心纬圆。过轴半平面与曲面的交线是经线。</p></article><article class="card compact second"><h3>从母线关系得到曲面方程</h3><p>后页动画取 <math><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math>，且 <math><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math>。转动后可消去角度。</p><div class="formula"><math display="block"><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mrow><mo>=</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math></div><p>高度仍须满足 <math><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math>。若改用斜轴，取轴上一点 <math><mrow><mi>A</mi></mrow></math> 和单位方向 <math><mover accent="true"><mrow><mi>e</mi></mrow><mo>→</mo></mover></math>，两个不变量分别为</p><div class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><mi>M</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo><mo>·</mo></mrow><mover accent="true"><mrow><mi>e</mi></mrow><mo>→</mo></mover><mrow><mo>,</mo><mo stretchy="false">‖</mo><mo stretchy="false">(</mo><mi>M</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo><mo>×</mo></mrow><mover accent="true"><mrow><mi>e</mi></mrow><mo>→</mo></mover><mrow><mo stretchy="false">‖</mo></mrow></math></div><p>可以据此检验候选点与母线上的点是否在同一纬圆上。</p></article></div>
+    <div class="callout rule-callout"><div><strong>课堂观察</strong><p>固定取点高度，只改旋转角。记录半径，再移动取点高度，比较两个读数。</p></div><button type="button" data-go="rotate" >打开旋转实验</button></div>
+  </section>
   <section id="rotate" class="slide" aria-labelledby="title-rotate" hidden>
     <header class="slide-head"><p class="eyebrow">§4.3　/　旋转实验</p><h2 id="title-rotate">旋转时，哪两个量保持不变？</h2></header>
     <div class="lab">
@@ -217,21 +288,37 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
         </div>
       </div>
       <div class="lesson">
-        <div class="card compact"><h3>纬圆由高度与半径决定</h3><div class="equation">ρ = √(x² + y²)</div><p>先固定母线上的一点，再转动它。<span class="math">z</span> 给出纬圆所在的平面，<span class="math">ρ</span> 给出半径。</p><div id="rot-read" class="readout"></div></div>
-        <div class="prompt-card"><strong>换一种表示</strong><p>图中母线的径向坐标满足 <span class="math">ρ = 0.6 + 0.28z</span>，所以旋转后有 <span class="math">√(x²+y²)=0.6+0.28z</span>（图示范围 <span class="math">0≤z≤2</span>）。</p></div>
+        <div class="card compact"><h3>纬圆由高度与半径决定</h3><div class="formula"><math display="block"><mrow><mi>ρ</mi><mo>=</mo></mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt></math></div><p>先固定母线上的一点，再转动它。<span class="math">z</span> 给出纬圆所在的平面，<span class="math">ρ</span> 给出半径。</p><div id="rot-read" class="readout"></div></div>
+        <div class="prompt-card"><strong>换一种表示</strong><p>图中母线给出 <math><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math>，适用于 <math><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math>。保持高度不变时，转过的每个位置都在同一纬圆上。</p></div>
         <details><summary>绕斜轴怎样写这两个量？</summary><p>设轴过 <span class="math">A</span>，单位方向为 <span class="math">e</span>。用 <span class="math">(M−A)·e</span> 表示轴向位置，用 <span class="math">‖(M−A)×e‖</span> 表示到轴距离。轴置为 <span class="math">z</span> 轴时，若母线方程关于横坐标是偶式，可直接以 <span class="math">x²+y²</span> 替换横向坐标的平方。</p><p>垂直于轴截得纬圆，经过轴的半平面截得经线。</p></details>
       </div>
     </div>
   </section>
+  <section id="ellipsoids" class="slide theory-slide" aria-labelledby="title-ellipsoids" hidden>
+    <header class="slide-head"><p class="eyebrow">§4.4　/　椭球面</p><h2 id="title-ellipsoids">截椭圆如何从腰部缩到端点</h2></header>
+    <div class="grid two theory-grid"><article class="card compact"><h3>标准式与三个半轴</h3><div class="formula"><math display="block"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>+</mo></mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>+</mo></mrow><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>=</mo><mn>1</mn></mrow></math></div><p><math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。把另外两个坐标置零，得到各轴上的端点 <math><mrow><mo stretchy="false">(</mo><mo>±</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math>、<math><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mo>±</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math>、<math><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mo>±</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>。</p><p>逐个改变坐标符号都保留方程，所以曲面关于三个坐标面和原点对称。三个半轴相等时，得到球面。</p></article><article class="card compact second"><h3>固定高度 z = h</h3><div class="formula"><math display="block"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>+</mo></mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>=</mo><mn>1</mn><mo>−</mo></mrow><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></math></div><p>当 <math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>&lt;</mo><mi>c</mi></mrow></math>，截椭圆的两个半轴同时乘以同一个缩放因子。</p><div class="formula"><math display="block"><mrow><mi>a</mi></mrow><msqrt><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></msqrt><mrow><mo>,</mo><mi>b</mi></mrow><msqrt><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></msqrt></math></div><p>当 <math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>=</mo><mi>c</mi></mrow></math>，截痕缩为一个点。超过这个高度后，右端为负，截痕为空。</p></article></div>
+    <div class="callout rule-callout"><div><strong>课堂预测</strong><p>从中心平面往上移动，哪一处是面积最大的截椭圆？两个端点各对应什么高度？</p></div><button type="button" data-go="sections" data-shape="ellipsoid">验证椭球截痕</button></div>
+  </section>
+  <section id="hyperboloids" class="slide theory-slide" aria-labelledby="title-hyperboloids" hidden>
+    <header class="slide-head"><p class="eyebrow">§4.5　/　双曲面</p><h2 id="title-hyperboloids">同一个二次式为何能分出两种形状</h2></header>
+    <div class="grid two theory-grid"><article class="card compact"><h3>把右端统一后比较符号</h3><p>取 <math><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mo>/</mo><mi>a</mi><mo>,</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo>/</mo><mi>b</mi><mo>,</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>c</mi></mrow></math>，其中 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。先看同一个二次式。</p><div class="formula"><math display="block"><mrow><mi>Q</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup></mrow></math></div><p><math><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow></math> 为单叶双曲面。<math><mrow><mi>Q</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> 等价于 <math><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math>，是双叶双曲面。<math><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow></math> 是二次锥面。</p><p>把右端统一为 <math><mrow><mn>1</mn></mrow></math> 后，两正一负对应单叶，一正两负对应双叶。这两式中，<math><mrow><msup><mi>Z</mi><mn>2</mn></msup></mrow></math> 的系数与另外两项的系数异号。</p></article><article class="card compact second"><h3>用水平截面解释腰部和空隙</h3><dl class="derive"><div><dt>单叶</dt><dd><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></math>，每个高度都有椭圆，腰部在 <math><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow></math>。</dd></div><div><dt>双叶</dt><dd><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></math>，只有 <math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>≥</mo><mn>1</mn></mrow></math> 才有实截痕。两个边界截面各有一个点。</dd></div><div><dt>二次锥面</dt><dd><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></math>，截椭圆在顶点处收缩为一点。</dd></div></dl><p>以上均取截平面 <math><mrow><mi>Z</mi><mo>=</mo><mi>h</mi></mrow></math>。三者的水平截面差别来自右端能否为正。</p></article></div>
+    <div class="callout rule-callout"><div><strong>课堂观察</strong><p>用同一高度比较三张曲面。再把双叶双曲面的高度移到 Z=0、1 和 1.4。</p></div><button type="button" data-go="sections" data-shape="two">验证双叶截痕</button></div>
+  </section>
+  <section id="paraboloids" class="slide theory-slide" aria-labelledby="title-paraboloids" hidden>
+    <header class="slide-head"><p class="eyebrow">§4.6　/　抛物面</p><h2 id="title-paraboloids">比较两个竖直主截面的开口</h2></header>
+    <div class="grid two theory-grid"><article class="card compact"><h3>椭圆抛物面</h3><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>在 <math><mrow><mi>Y</mi><mo>=</mo><mn>0</mn></mrow></math> 和 <math><mrow><mi>X</mi><mo>=</mo><mn>0</mn></mrow></math> 两个主截面内分别得到</p><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><mrow><mo>,</mo><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>两条抛物线都向 <math><mrow><mo>+</mo><mi>Z</mi></mrow></math> 方向开口。水平截面上，<math><mrow><mi>Z</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 有椭圆，<math><mrow><mi>Z</mi><mo>=</mo><mn>0</mn></mrow></math> 只有顶点，<math><mrow><mi>Z</mi><mo>&lt;</mo><mn>0</mn></mrow></math> 为空集。</p></article><article class="card compact second"><h3>双曲抛物面</h3><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>在 <math><mrow><mi>Y</mi><mo>=</mo><mn>0</mn></mrow></math> 与 <math><mrow><mi>X</mi><mo>=</mo><mn>0</mn></mrow></math> 两个主截面内分别得到</p><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><mrow><mo>,</mo><mn>2</mn><mi>Z</mi><mo>=</mo><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>开口方向相反，形成鞍形。<math><mrow><mi>Z</mi><mo>=</mo><mn>0</mn></mrow></math> 时可因式分解，截痕为 <math><mrow><mi>Y</mi><mo>=</mo><mi>X</mi></mrow></math> 和 <math><mrow><mi>Y</mi><mo>=</mo><mo>−</mo><mi>X</mi></mrow></math>。其他水平截面为双曲线。</p></article></div>
+    <div class="callout rule-callout"><div><strong>课堂观察</strong><p>先比较两条主截线的开口，再切回水平截面观察零高度。</p></div><button type="button" data-go="sections" data-shape="saddle" data-plane="y0">验证鞍面主截线</button></div>
+  </section>
   <section id="sections" class="slide" aria-labelledby="title-sections" hidden>
-    <header class="slide-head"><p class="eyebrow">§4.4–§4.6　/　截痕实验</p><h2 id="title-sections">同一张切平面，能看出什么？</h2></header>
+    <header class="slide-head"><p class="eyebrow">§4.4–§4.6　/　截痕实验</p><h2 id="title-sections">从水平截痕到竖直主截面</h2></header>
     <div class="lab cut-lab">
       <div class="visual">
-        <div class="visual-bar"><span><i class="swatch blue"></i> 截平面　<i class="swatch gold"></i> 截线</span><div><button type="button" data-view="cut:iso">立体</button><button type="button" data-view="cut:xz">正视 xOz</button></div></div>
+        <div class="visual-bar"><span><i class="swatch blue"></i> 截平面　<i class="swatch gold"></i> 截线</span><div><button type="button" data-view="cut:iso">立体</button><button id="cut-face-view" type="button" data-view="cut:xz">正视 xOz</button></div></div>
         <canvas id="cut" tabindex="0" aria-label="空间曲面与随高度移动的水平截平面，可拖动旋转"></canvas>
         <div class="controls">
           <label>曲面 <select id="shape"><option value="ellipsoid">椭球面</option><option value="one" selected>单叶双曲面</option><option value="two">双叶双曲面</option><option value="cone">二次锥面</option><option value="bowl">椭圆抛物面</option><option value="saddle">双曲抛物面</option></select></label>
-          <label>截面高度 <output id="height-out"></output><input type="range" min="-2" max="2" step=".05" value=".55" id="height"></label>
+          <label>截平面 <select id="cut-plane"><option value="horizontal">水平 Z = h</option><option value="x0">主截面 X = 0</option><option value="y0">主截面 Y = 0</option></select></label>
+          <label id="cut-height-control">截面高度 <output id="height-out"></output><input type="range" min="-2" max="2" step=".05" value=".55" id="height"></label>
           <button type="button" class="play" data-play="cut" aria-pressed="false">扫掠</button>
         </div>
       </div>
@@ -241,8 +328,8 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
           <canvas id="trace" aria-label="截线在平面 x、y 坐标中的图形"></canvas>
           <div id="section-eq" class="equation"></div><p id="cut-note"></p>
         </div>
-        <div class="checkpoints" aria-label="高度预设"><button type="button" data-height="-1">Z = −1</button><button type="button" data-height="0">Z = 0</button><button type="button" data-height="1">Z = 1</button></div>
-        <p class="small-note">图中 <span class="math">X=x/a，Y=y/b，Z=z/c</span>，且 <span class="math">a,b,c&gt;0</span>。写空间截线时保留截平面 <span class="math">Z=h</span>。</p>
+        <div id="height-presets" class="checkpoints" aria-label="高度预设"><button type="button" data-height="-1">Z = −1</button><button type="button" data-height="0">Z = 0</button><button type="button" data-height="1">Z = 1</button></div>
+        <p class="small-note">立体图与平面图按坐标轴方向分别缩放。方程用 <math><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mo>/</mo><mi>a</mi><mo>,</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo>/</mo><mi>b</mi><mo>,</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>c</mi></mrow></math>。写空间截线时，保留当前的截平面方程。</p>
       </div>
     </div>
   </section>
@@ -252,13 +339,13 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       <caption>以 <span class="math">X=x/a，Y=y/b，Z=z/c</span> 表示，<span class="math">a,b,c&gt;0</span>。点击曲面名称可查看截线。</caption>
       <thead><tr><th scope="col">曲面</th><th scope="col">标准式</th><th scope="col">水平截痕</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><button type="button" data-go="generate" data-gen="axis-cylinder">沿 z 轴方向的柱面</button></th><td class="math">F(X,Y) = 0</td><td>每个水平截面重现同形同大的准线</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="ellipsoid">椭球面</button></th><td class="math">X² + Y² + Z² = 1</td><td>随 <span class="math">|Z|</span> 增大，椭圆 → 点 → 空集</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="one">单叶双曲面</button></th><td class="math">X² + Y² − Z² = 1</td><td>总有椭圆，在 <span class="math">Z=0</span> 处最小</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="two">双叶双曲面</button></th><td class="math">Z² − X² − Y² = 1</td><td><span class="math">|Z|&lt;1</span> 为空，边界为点，外侧为椭圆</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="cone">二次锥面</button></th><td class="math">X² + Y² − Z² = 0</td><td>过顶点处为点，其余为椭圆</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="bowl">椭圆抛物面</button></th><td class="math">X² + Y² = 2Z</td><td><span class="math">Z</span> 由负到正，空集 → 点 → 椭圆</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="saddle">双曲抛物面</button></th><td class="math">X² − Y² = 2Z</td><td>零高度是相交直线，其余是双曲线</td></tr>
+        <tr><th scope="row"><button type="button" data-go="generate" data-gen="axis-cylinder">沿 z 轴方向的柱面</button></th><td class="math"><math><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math></td><td>每个水平截面重现同形同大的准线</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="ellipsoid">椭球面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math></td><td>随 <span class="math">|Z|</span> 增大，椭圆 → 点 → 空集</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="one">单叶双曲面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math></td><td>总有椭圆，在 <span class="math">Z=0</span> 处最小</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="two">双叶双曲面</button></th><td class="math"><math><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math></td><td><span class="math">|Z|&lt;1</span> 为空，边界为点，外侧为椭圆</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="cone">二次锥面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math></td><td>过顶点处为点，其余为椭圆</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="bowl">椭圆抛物面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>Z</mi></mrow></math></td><td><span class="math">Z</span> 由负到正，空集 → 点 → 椭圆</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="saddle">双曲抛物面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>Z</mi></mrow></math></td><td>零高度是相交直线，其余是双曲线</td></tr>
       </tbody>
     </table></div>
     <div class="callout"><strong>截痕判读</strong><p>以 <span class="math">Z=h</span> 看截线大小和空隙，再用 <span class="math">X=0</span> 与 <span class="math">Y=0</span> 看开口。两种抛物面的主截线都是抛物线，鞍形的两个主截面开口相反。</p></div>
@@ -267,7 +354,7 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     <header class="slide-head"><p class="eyebrow">建模归纳　/　从几何条件到方程</p><h2 id="title-models">设点、列不变量、消元、检验</h2></header>
     <div class="grid two methods">
       <article class="card compact"><h3>柱面与射影</h3><p>过 <span class="math">M</span> 沿母线方向回到准线。若准线位于一个平面，且母线与该平面横交，可先求交点，再代入准线方程。沿坐标轴投射所得的射影柱面与对应坐标面相交，得到射影曲线。</p></article>
-      <article class="card compact"><h3>锥面与圆锥</h3><p>过 <span class="math">M</span> 和顶点 <span class="math">V</span> 找准线上的点，按共线关系消参。若给定圆锥的轴和半顶角，令 <span class="math">q=M−V</span>，单位轴向量为 <span class="math">e</span>，用 <span class="math">(q·e)²=‖q‖²cos²α</span>。</p></article>
+      <article class="card compact"><h3>锥面与圆锥</h3><p>过 <span class="math">M</span> 和顶点 <span class="math">V</span> 找准线上的点，按共线关系消参。若给定圆锥的轴和半顶角，令 <span class="math">q=M−V</span>，单位轴向量为 <span class="math">e</span>，用 <math><mrow><mo stretchy="false">(</mo><mi>q</mi><mo>·</mo><mi>e</mi><mo stretchy="false">)</mo><mo>²</mo><mo>=</mo><mo stretchy="false">‖</mo><mi>q</mi><mo stretchy="false">‖</mo><mo>²</mo><mspace width=".15em"/><msup><mi mathvariant="normal">cos</mi><mn>2</mn></msup><mo>&#x2061;</mo><mi>α</mi></mrow></math>。</p></article>
       <article class="card compact"><h3>旋转曲面与圆柱</h3><p>用轴向位置和到轴距离配对。平行于转轴且与轴有正距离的直线旋转后，径向距离固定，轴向位置遍历实数。</p></article>
       <article class="card compact"><h3>截痕与回代</h3><p>联立曲面和截平面。平方、除以变量或参数后，回查符号条件、零值和退化情形。若方程不在标准位置，先做适当的坐标整理。</p></article>
     </div>
@@ -298,6 +385,7 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       <article class="card"><h3>它的标准式有什么特征？</h3><p>看缺元、二次项符号、一次项和右端常数。</p><button type="button" data-go="compare">回看对照</button></article>
       <article class="card"><h3>截痕如何支持判断？</h3><p>比较截线随位置的变化，补充点、空集和相交直线等情形。</p><button type="button" data-go="sections">回看截痕</button></article>
     </div>
+    <details class="learning-check"><summary>离开课堂前，口头复述一次方程检验</summary><p>先说明曲面上的点满足式子，再检查满足式子的点能否按构造回到准线、顶点关系或旋转母线。遇到除法和平方，单独检查零值与符号。</p></details>
     <details class="references"><summary>教材与教学设计参考</summary><p>吕林根、许子道《解析几何》（第五版），第四章 §4.1–§4.6，第 96–119 页。</p><p>动态截面联动参考 <a href="https://help.geogebra.org/hc/en-us/articles/35724148115869-Explore-3D-math-with-GeoGebra" target="_blank" rel="noopener">GeoGebra 3D 教学示例</a>。AI 讨论参考 <a href="https://link.springer.com/article/10.1007/s10649-026-10528-y" target="_blank" rel="noopener">数学学习中核验 AI 生成解释的课堂研究</a>。</p></details>
   </section>
 </main>
@@ -401,9 +489,9 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     return tip?{tip,ux:dx/length,uy:dy/length,endOn:0}:null;
   }
   class Viewer {
-    constructor(canvas,{dark=false,onPick=()=>{},onReset=null,labels=true,spaceAngles=[.76,.42]}={}){
+    constructor(canvas,{dark=false,onPick=()=>{},onReset=null,labels=true,spaceAngles=[.76,.42],fixedFrame=false}={}){
       this.canvas=canvas;this.ctx=canvas.getContext('2d');this.dark=dark;this.onPick=onPick;this.labels=labels;
-      this.onReset=onReset;
+      this.onReset=onReset;this.fixedFrame=fixedFrame;
       this.captionSlots=new Map();
       this.spaceAngles=spaceAngles;[this.az,this.el]=spaceAngles;this.zoom=1;this.axes=true;this.selected=-1;this.geometry=new Geometry();this.center=O;this.span=4;
       this.events=new AbortController();const on=(ev,fn,opts={})=>canvas.addEventListener(ev,fn,{signal:this.events.signal,...opts});
@@ -491,7 +579,7 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       if(!this.bounds)return;
       const [lo,hi]=this.bounds;
       this.center=lo.map((v,k)=>(v+hi[k])/2);this.span=Math.max(.3,Math.hypot(...hi.map((v,k)=>v-lo[k]))/2);
-      if(this.dark)return;
+      if(this.dark||this.fixedFrame)return;
       const [az,el]=this.fitAngles,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
       // Fit the actual projected models. A sphere around the world bounding box makes
       // wide matrices unnecessarily small and leaves substantial empty space in front views.
@@ -510,7 +598,7 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       this.geometry=g;if(this.selected>=g.objects.length)this.selected=-1;
       // Sliders can enlarge a matrix or create a previously absent branch. Retain only
       // the six models attaining coordinate extrema, irrespective of slider event count.
-      if(this.bounds&&g.objects.length&&!this.dark){
+      if(this.bounds&&g.objects.length&&!this.dark&&!this.fixedFrame){
         let grew=false;
         for(let k=0;k<3;k++){
           if(g.lo[k]<this.bounds[0][k]-1e-8){this.bounds[0][k]=g.lo[k];this.extremeModels[k]=g;grew=true;}
@@ -534,7 +622,7 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       const ca=Math.cos(this.az),sa=Math.sin(this.az),ce=Math.cos(this.el),se=Math.sin(this.el);
       const fittedScale=this.fitSize?Math.min(w*.44/this.fitSize[0],Math.max(16,(h-68)/2)/this.fitSize[1]):Math.min(w*.44,h*.43)/this.span;
       const sc=fittedScale*this.zoom;
-      const centerY=this.dark?h/2:h/2+12;
+      const centerY=(this.dark||this.fixedFrame)?h/2:h/2+12;
       const project=p=>{const x=p[0]-this.center[0],y=p[1]-this.center[1],z=p[2]-this.center[2],a=x*ca+y*sa;return[w/2+sc*(-x*sa+y*ca),centerY-sc*(z*ce-a*se),a*ce+z*se]};
       this.project=project;
       const stroke=(ps,col,lw=1,close=false,alpha=1)=>{if(!ps.length)return;ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);if(close)ctx.closePath();ctx.stroke();ctx.globalAlpha=1};
@@ -550,7 +638,7 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       }
       const occupied=toolbar?[toolbar]:[],referenceAxes=[],axisMarks=[];
       if(this.axes){
-        const axisColor=this.dark?'#a4c6bc':'#78928f',reach=this.span*1.17;
+        const axisColor=this.dark?'#a4c6bc':'#596e65',reach=this.span*1.17;
         let ctr=this.center,origin=O;
         // Draw axes through the real origin, keeping their visible extent local to the model.
         for(let k=0;k<3;k++){
@@ -699,7 +787,8 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
   const $ = id => document.getElementById(id);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const carousel = [
-    ["intro","封面"],["map","知识地图"],["generate","柱面与锥面"],["rotate","旋转曲面"],
+    ["intro","封面"],["map","知识地图"],["cylinders","§4.1 柱面"],["cones","§4.2 锥面"],["generate","母线生成实验"],
+    ["rotation-theory","§4.3 旋转曲面"],["rotate","旋转实验"],["ellipsoids","§4.4 椭球面"],["hyperboloids","§4.5 双曲面"],["paraboloids","§4.6 抛物面"],
     ["sections","截痕实验"],["compare","标准式对照"],["models","建模归纳"],["ai","AI 核验"],["recap","复习总结"]
   ];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -710,11 +799,11 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
   let playing = null;
   const degree = Math.PI / 180;
   const full = 2 * Math.PI;
-  const colors = {mesh:"#65cfb6", plane:"#65aefe", blue:"#85bbff", gold:"#ffda86", faint:"#8dc8bb"};
+  const colors = {mesh:"#237b68", plane:"#2b629f", blue:"#255c97", gold:"#a5500b", faint:"#587963"};
   const fmt = (number,digits=2) => Number(number.toFixed(digits)).toString().replace("-", "−");
   const numeric = id => Number($(id).value);
   const activeViewer = name => {
-    if (!viewers[name]) viewers[name] = new GeometryViewer($(name), {dark:true, labels:true, spaceAngles:[.91,.43]});
+    if (!viewers[name]) viewers[name] = new GeometryViewer($(name), {dark:false, labels:true, spaceAngles:[.91,.43], fixedFrame:true});
     return viewers[name];
   };
   function paint(name, geometry, bounds) {
@@ -842,7 +931,39 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     if (r2===0) return {kind:"一个点",eq,note:"两个平方项同时为零。",paths:[],point:[0,0,h]};
     return {kind:"椭圆",eq,note,paths:[t=>ring(Math.sqrt(r2),h,t)],range:[0,full]};
   }
-  function drawPlanar(section) {
+
+  function getPrincipalSection(key,plane) {
+    const inXZ=plane==="y0", name=inXZ?"X":"Y";
+    const along=(u,z)=>inXZ?[u,0,z]:[0,u,z];
+    const paired=(fn)=>[-1,1].map(sign=>t=>fn(t,sign));
+    switch(key) {
+      case "ellipsoid":
+        return {kind:"椭圆",eq:name+"² + Z² = 1",paths:[t=>along(Math.cos(t),Math.sin(t))],range:[0,full],
+          note:"这是经过中心和两条主轴的主截面。"};
+      case "one":
+        return {kind:"双曲线",eq:name+"² − Z² = 1",paths:paired((t,s)=>along(s*Math.cosh(t),Math.sinh(t))),range:[-Math.asinh(2),Math.asinh(2)],
+          note:"双曲线沿 "+name+" 方向张开，与水平腰部相交。"};
+      case "two":
+        return {kind:"双曲线",eq:"Z² − "+name+"² = 1",paths:paired((t,s)=>along(Math.sinh(t),s*Math.cosh(t))),range:[-Math.acosh(2),Math.acosh(2)],
+          note:"双曲线沿 Z 方向张开，−1 < Z < 1 内无截痕。"};
+      case "cone":
+        return {kind:"两条相交直线",eq:name+"² − Z² = 0",paths:paired((t,s)=>along(t,s*t)),range:[-2,2],
+          note:"两条截线都是通过顶点的母线。"};
+      default: {
+        const sign=key==="saddle"&&!inXZ?-1:1;
+        return {kind:"抛物线",eq:"2Z = "+(sign<0?"−":"")+name+"²",paths:[t=>along(t,sign*t*t/2)],range:[-2,2],
+          note:sign<0?"这条主截线向 −Z 方向开口。":"这条主截线向 +Z 方向开口。"};
+      }
+    }
+  }
+
+  function makeCutPlane(plane,h,extent) {
+    const square=[[-extent,-extent],[extent,-extent],[extent,extent],[-extent,extent]];
+    return square.map(([u,v])=>cutScale(plane==="horizontal"?[u,v,h]:plane==="x0"?[0,u,v]:[u,0,v]));
+  }
+
+
+  function drawPlanar(section,plane) {
     const c=$("trace"), w=c.clientWidth, h=c.clientHeight, dpr=Math.min(devicePixelRatio||1,2);
     if (!w||!h) return;
     if (c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)) {
@@ -856,13 +977,13 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
     };
     const x0=w/2, y0=h/2;
-    ctx.strokeStyle="#2b4748";ctx.lineWidth=1;
+    ctx.strokeStyle="#d6e5dc";ctx.lineWidth=1;
     for(let i=-8;i<=8;i++) draw(x0+i*unit,8,x0+i*unit,h-8);
     for(let i=-2;i<=2;i++) draw(8,y0+i*unit,w-8,y0+i*unit);
-    ctx.strokeStyle="#739692";
+    ctx.strokeStyle="#708980";
     draw(9,y0,w-10,y0);draw(x0,9,x0,h-9);
-    ctx.fillStyle="#d4e1dc";ctx.font="italic 14px Cambria Math, Georgia, serif";
-    ctx.fillText("x",w-16,y0-6);ctx.fillText("y",x0+6,16);
+    ctx.fillStyle="#304d43";ctx.font="italic 14px Cambria Math, Georgia, serif";
+    ctx.fillText(plane==="x0"?"y":"x",w-16,y0-6);ctx.fillText(plane==="horizontal"?"y":"z",x0+6,16);
     ctx.save();ctx.beginPath();ctx.rect(8,8,w-16,h-16);ctx.clip();
     ctx.strokeStyle=colors.gold;ctx.fillStyle=colors.gold;ctx.lineWidth=2.5;
     if (section.point) {
@@ -872,7 +993,8 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
       const [a,b]=section.range;
       ctx.beginPath();
       for (let i=0;i<=90;i++) {
-        const [x,y]=cutScale(path(a+(b-a)*i/90));
+        const world=cutScale(path(a+(b-a)*i/90));
+        const x=world[plane==="x0"?1:0],y=world[plane==="horizontal"?1:2];
         if (i===0) ctx.moveTo(x0+x*unit,y0-y*unit);
         else ctx.lineTo(x0+x*unit,y0-y*unit);
       }
@@ -881,26 +1003,36 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     ctx.restore();
   }
   let lastSection;
+  let cutOrthographic=false;
   function drawCut() {
-    const key=$("shape").value,h=numeric("height");
+    const key=$("shape").value,h=numeric("height"),plane=$("cut-plane").value;
+    const horizontal=plane==="horizontal";
     const g=new Geometry();
     shapeSurface(g,key);
     const extent=key==="ellipsoid"?1.6:2.46;
-    g.poly([[-extent,-extent,h],[extent,-extent,h],[extent,extent,h],[-extent,extent,h]].map(cutScale),"水平截平面",colors.plane);
-    const section=getSection(key,h);
+    g.poly(makeCutPlane(plane,h,extent),horizontal?"水平截平面":"竖直主截面",colors.plane);
+    const section=horizontal?getSection(key,h):getPrincipalSection(key,plane);
     for(const path of section.paths) trace(g,t=>cutScale(path(t)),...section.range,"截线",colors.gold);
     if(section.point) g.point(cutScale(section.point),"交点",colors.gold);
     paint("cut",g,[[-3.05,-2.05,-2.62],[3.05,2.05,2.62]]);
+    $("cut-height-control").hidden=!horizontal;
+    $("height-presets").hidden=!horizontal;
+    document.querySelector('[data-play="cut"]').hidden=!horizontal;
     $("height-out").textContent="Z = "+fmt(h);
+    const faceMode=plane==="x0"?"yz":"xz";
+    $("cut-face-view").dataset.view="cut:"+faceMode;
+    $("cut-face-view").textContent=plane==="x0"?"正视 yOz":"正视 xOz";
+    if (cutOrthographic&&lastSection?.plane!==plane) setView("cut",faceMode);
     $("cut-kind").textContent=section.kind;
     $("section-eq").textContent=section.eq;
     $("cut-note").textContent=section.note;
-    $("cut").setAttribute("aria-label",names[key]+"与水平截面 Z="+fmt(h)+"，截线为"+section.kind);
-    $("trace").setAttribute("aria-label","截线在平面 x、y 坐标中的图形："+section.kind);
-    lastSection=section;
-    drawPlanar(section);
+    const planeName=horizontal?"Z="+fmt(h):plane==="x0"?"X=0":"Y=0";
+    $("cut").setAttribute("aria-label",names[key]+"与截平面 "+planeName+"，截线为"+section.kind);
+    $("trace").setAttribute("aria-label",planeName+" 内的平面图形："+section.kind);
+    lastSection={section,plane};
+    drawPlanar(section,plane);
   }
-  new ResizeObserver(()=>{if(lastSection) drawPlanar(lastSection)}).observe($("trace"));
+  new ResizeObserver(()=>{if(lastSection) drawPlanar(lastSection.section,lastSection.plane)}).observe($("trace"));
   Object.assign(actions,{intro:drawHero,generate:drawGen,rotate:drawRot,sections:drawCut});
 
   const outline=$("outline");
@@ -946,8 +1078,8 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     function tick(now) {
       const mix=Math.min(1,(now-first)/span);
       const step=Number(input.step);
-      input.value=Math.min(hi,Math.round((from+(hi-from)*mix)/step)*step);
-      draw();
+      const next=String(Number(Math.min(hi,Math.round((from+(hi-from)*mix)/step)*step).toFixed(2)));
+      if (input.value!==next) {input.value=next;draw();}
       if(mix<1) animation=requestAnimationFrame(tick);
       else stop();
     }
@@ -976,11 +1108,19 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     const index=current+delta;
     if(index>=0&&index<steps.length) show(carousel[index][0],{focus:true});
   }
+  function setView(name,mode) {
+    const viewer=activeViewer(name);
+    viewer.view(mode);
+    viewer.zoom=mode==="iso"?defaultZoom(name):1.09;
+    viewer.draw();
+  }
   document.addEventListener("click",event=>{
     const target=event.target.closest("button[data-go]");
     if(target){
       if(target.dataset.shape) {
+        stop();
         $("shape").value=target.dataset.shape;
+        $("cut-plane").value=target.dataset.plane||"horizontal";
         $("height").value=target.dataset.shape==="ellipsoid"?".55":target.dataset.shape==="two"?"1.4":".55";
       }
       if(outline.open) outline.close();
@@ -989,10 +1129,8 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
     const view=event.target.closest("button[data-view]");
     if(view){
       const [name,mode]=view.dataset.view.split(":");
-      const viewer=activeViewer(name);
-      viewer.view(mode);
-      viewer.zoom=mode==="iso"?defaultZoom(name):1.09;
-      viewer.draw();
+      if (name==="cut") cutOrthographic=mode!=="iso";
+      setView(name,mode);
     }
     const playButton=event.target.closest("button[data-play]");
     if(playButton) play(playButton.dataset.play);
@@ -1007,7 +1145,7 @@ td.math{color:var(--gold);white-space:nowrap;font-size:1.16em}
   });
   for(const [field,draw] of [["g-angle",drawGen],["r-angle",drawRot],["r-height",drawRot],["height",drawCut]])
     $(field).addEventListener("input",()=>{stop();draw();});
-  $("shape").addEventListener("change",()=>{stop();drawCut();});
+  for(const field of ["shape","cut-plane"]) $(field).addEventListener("change",()=>{stop();drawCut();});
   $("previous").addEventListener("click",()=>navigate(-1));
   $("next").addEventListener("click",()=>navigate(1));
   $("toc").addEventListener("click",()=>outline.showModal());
