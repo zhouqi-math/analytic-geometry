@@ -197,6 +197,11 @@ td math{font-size:1em}
 #section-eq,.dynamic-formula{font-variant-numeric:tabular-nums}
 .recap-grid details{margin-top:.65em}
 @media(max-width:665px){.rule-callout button{margin-top:.5em}}
+.visual .formula,.lesson .formula{margin-block:.34em}
+.lesson .formula math[display=block]{font-size:clamp(16px,1.48vw,25px)}
+#models .formula math[display=block]{font-size:clamp(16px,1.48vw,24px)}
+.cut-lab .lesson{gap:8px}
+#trace{height:clamp(112px,18vh,182px)}
 </style>
 </head>
 <body>
@@ -243,12 +248,12 @@ td math{font-size:1em}
   </section>
   <section id="cylinders" class="slide theory-slide" aria-labelledby="title-cylinders" hidden>
     <header class="slide-head"><p class="eyebrow">§4.1　/　柱面</p><h2 id="title-cylinders">沿平行母线找到准线点</h2></header>
-    <div class="grid two theory-grid"><article class="card compact"><h3>从定义写出参数关系</h3><p>柱面由一族与固定方向平行、且与同一条准线相交的直线生成。取同一条椭圆准线 <math><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>b</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>，其中 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。</p><div class="formula"><math display="block"><mrow><mi>M</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>t</mi></mrow><mover accent="true"><mrow><mi>d</mi></mrow><mo>→</mo></mover><mrow><mo>,</mo><mi>t</mi><mo>∈</mo><mo>ℝ</mo></mrow></math></div><p>取 <math><mover accent="true"><mrow><mi>d</mi></mrow><mo>→</mo></mover><mrow><mo>=</mo><mo stretchy="false">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>。由 <math><mrow><mi>z</mi><mo>=</mo><mi>c</mi><mo>+</mo><mi>t</mi></mrow></math> 求出参数，再回到准线所在的平面。</p><div class="formula"><math display="block"><mrow><mi>t</mi><mo>=</mo><mi>z</mi><mo>−</mo><mi>c</mi></mrow></math></div><p>准线点的横坐标为 <math><mrow><mi>x</mi><mo>−</mo><mi>m</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>，纵坐标为 <math><mrow><mi>y</mi><mo>−</mo><mi>n</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>。</p></article><article class="card compact second"><h3>代回椭圆，得到空间方程</h3><div class="formula"><math display="block"><mfrac><mrow><mo stretchy="false">[</mo><mi>x</mi><mo>−</mo><mi>m</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>²</mo></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>+</mo></mrow><mfrac><mrow><mo stretchy="false">[</mo><mi>y</mi><mo>−</mo><mi>n</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>²</mo></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>=</mo><mn>1</mn></mrow></math></div><p>取 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow></math>，截椭圆的中心变为 <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>,</mo><mi>n</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>,</mo><mi>h</mi><mo stretchy="false">)</mo></mrow></math>，两个半轴不变。</p><p>若 <math><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>，方程中没有 <math><mrow><mi>z</mi></mrow></math>，母线的方向平行于 <math><mrow><mi>z</mi></mrow></math> 轴。</p><details><summary>空间曲线与射影柱面</summary><p>设曲线为 <math><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>,</mo><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math>。沿 <math><mrow><mi>z</mi></mrow></math> 方向投射得到柱面 <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>，它与 <math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 的交线就是原曲线在 <i>xOy</i> 面上的正射影。</p></details></article></div>
+    <div class="grid two theory-grid"><article class="card compact"><h3>用坐标差表示母线方向</h3><p>取柱面上一点 <math><mrow><mi>M</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>，沿母线与准线相交于 <math><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>。若母线方向为 <math><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math>，则高度差 <math><mrow><mi>z</mi><mo>−</mo><mi>c</mi></mrow></math> 决定另外两个坐标的差。</p><div class="formula"><math display="block"><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mi>m</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>,</mo><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mi>n</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math></div><p>椭圆准线位于 <math><mrow><mi>z</mi><mo>=</mo><mi>c</mi></mrow></math> 平面，其上的点 <math><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math> 满足</p><div class="formula"><math display="block"><mrow><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>²</mo></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>²</mo></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math></div><p>其中 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。</p></article><article class="card compact"><h3>把准线条件写成柱面方程</h3><div class="formula"><math display="block"><mrow><mfrac><mrow><mo stretchy="false">[</mo><mi>x</mi><mo>−</mo><mi>m</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>²</mo></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false">[</mo><mi>y</mi><mo>−</mo><mi>n</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>²</mo></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math></div><p>取水平面 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow></math>，截椭圆只发生平移，两个半轴保持为 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></math>。当 <math><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>，方程缺少 <i class="math">z</i>，母线平行于 <i class="math">z</i> 轴。</p><details><summary>空间曲线与射影柱面</summary><p>设空间曲线由 <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math> 和 <math><mrow><mi>z</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi></mrow></math> 联立确定。沿 <i class="math">z</i> 轴投射可得柱面 <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>。再联立 <math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math>，得到这条空间曲线在 <i>xOy</i> 面上的正射影。</p></details></article></div>
     <div class="callout rule-callout"><div><strong>课堂观察</strong><p>先猜测平行移动截平面会不会改变椭圆大小，再切换斜柱面和沿轴柱面。</p></div><button type="button" data-go="generate" data-gen="cylinder">演示柱面</button></div>
   </section>
   <section id="cones" class="slide theory-slide" aria-labelledby="title-cones" hidden>
     <header class="slide-head"><p class="eyebrow">§4.2　/　锥面</p><h2 id="title-cones">共顶点的母线带来比例伸缩</h2></header>
-    <div class="grid two theory-grid"><article class="card compact"><h3>顶点、准线和比例系数</h3><p>取同一条椭圆准线 <math><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>b</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>，其中 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。现在把每个准线点与固定顶点 <math><mrow><mi>O</mi></mrow></math> 连成直线。</p><div class="formula"><math display="block"><mrow><mi>M</mi><mo>=</mo><mi>t</mi><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>t</mi><mi>a</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>t</mi><mi>b</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>t</mi><mi>c</mi><mo stretchy="false">)</mo></mrow></math></div><p><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math> 给出顶点，<math><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></math> 回到准线，<math><mrow><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow></math> 得到另一叶。</p><p>当 <math><mrow><mi>z</mi><mo>≠</mo><mn>0</mn></mrow></math> 时，取 <math><mrow><mi>t</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>c</mi></mrow></math>，沿母线缩回原准线。消去参数后，再单独检验 <math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 的情形。</p></article><article class="card compact second"><h3>同一个比例控制两个半轴</h3><div class="formula"><math display="block"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>+</mo></mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mrow><mo>=</mo></mrow><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></math></div><p><math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 时，两个平方项只可能同时为零，因此截痕只有顶点。取 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>，两半轴分别为 <math><mfrac><mrow><mi>a</mi><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo></mrow><mrow><mi>c</mi></mrow></mfrac></math>、<math><mfrac><mrow><mi>b</mi><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo></mrow><mrow><mi>c</mi></mrow></mfrac></math>。</p><p>若 <math><mrow><mi>F</mi></mrow></math> 是 <math><mrow><mi>k</mi></mrow></math> 次齐次多项式，则 <math><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mi>P</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>t</mi><mi>k</mi></msup><mi>F</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo></mrow></math>，实零点沿过原点的直线伸缩。</p><details><summary>齐次方程可能有哪些退化？</summary><p><math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math> 的实零点只有原点。<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math> 的解是两个相交平面。实的非退化二次锥面要求二次型非退化且不定。</p></details></article></div>
+    <div class="grid two theory-grid"><article class="card compact"><h3>用共线关系找回准线点</h3><p>设顶点是原点，准线与柱面一页采用同一椭圆。取锥面上一点 <math><mrow><mi>M</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>。当 <math><mrow><mi>z</mi><mo>≠</mo><mn>0</mn></mrow></math>，过原点与 <i class="math">M</i> 的母线交平面 <math><mrow><mi>z</mi><mo>=</mo><mi>c</mi></mrow></math> 于 <math><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></math>。由共线及坐标成比例，得到</p><div class="formula"><math display="block"><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>c</mi><mi>x</mi></mrow><mrow><mi>z</mi></mrow></mfrac><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>c</mi><mi>y</mi></mrow><mrow><mi>z</mi></mrow></mfrac></mrow></math></div><p>把这两式代回准线条件 <math><mrow><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>²</mo></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msub><mi>y</mi><mn>0</mn></msub><mo>²</mo></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math>。</p></article><article class="card compact"><h3>二次锥面与截椭圆</h3><div class="formula"><math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div><p>当 <math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math>，两个平方项同时为零，截痕只有顶点。对 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi><mo>≠</mo><mn>0</mn></mrow></math>，截椭圆的半轴为 <math><mrow><mfrac><mrow><mi>a</mi><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math> 和 <math><mrow><mfrac><mrow><mi>b</mi><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math>。负高度处得到另一叶。</p><details><summary>齐次方程与实锥面</summary><p>同次数各项在坐标同比例缩放时，同乘一个因子，所以原来满足方程的点仍满足方程。例如 <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math> 只有原点，<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math> 是一对平面。实的非退化二次锥面要求二次型非退化且不定。</p></details></article></div>
     <div class="callout rule-callout"><div><strong>联系柱面</strong><p>柱面各水平截椭圆同形同大。这里的两个半轴都随离顶点的高度成比例变化。</p></div><button type="button" data-go="generate" data-gen="cone">演示锥面</button></div>
   </section>
   <section id="generate" class="slide" aria-labelledby="title-generate" hidden>
@@ -264,15 +269,15 @@ td math{font-size:1em}
         </div>
       </div>
       <div class="lesson">
-        <div class="card compact"><h3 id="gen-name"></h3><div class="equation" id="gen-eq"></div><p id="gen-desc"></p></div>
+        <div class="card compact"><h3 id="gen-name"></h3><div id="gen-eq"></div><p id="gen-desc"></p></div>
         <div class="prompt-card"><strong>观察</strong><p>切换曲面，比较金线在不同角度下的方向和位置。锥面中，把母线延过顶点会出现什么？</p></div>
-        <details><summary>缺元与齐次各说明什么？</summary><p>若 <span class="math">F(x,y)=0</span> 在 <span class="math">xOy</span> 面内是一条曲线，则沿 <span class="math">z</span> 方向平移得到柱面。准线为椭圆、双曲线或抛物线时，分别得到椭圆柱面、双曲柱面或抛物柱面。</p><p>正次数齐次方程满足 <span class="math">F(tP)=t<sup>k</sup>F(P)</span>。实零点沿过原点的整条直线伸缩。正定二次型的零点只有原点，实的非退化二次锥面还要求二次型不定。</p></details>
+        <details><summary>缺元与齐次各说明什么？</summary><p>若 <math><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math> 在 <i>xOy</i> 面内是一条曲线，则沿 <i class="math">z</i> 方向平移得到柱面。准线为椭圆、双曲线或抛物线时，分别得到椭圆柱面、双曲柱面或抛物柱面。</p><p>正次数齐次方程的实零点沿过原点的整条直线伸缩。若要得到非退化的实二次锥面，其二次型应非退化且不定。</p></details>
       </div>
     </div>
   </section>
   <section id="rotation-theory" class="slide theory-slide" aria-labelledby="title-rotation-theory" hidden>
     <header class="slide-head"><p class="eyebrow">§4.3　/　旋转曲面</p><h2 id="title-rotation-theory">用轴向位置和到轴距离定纬圆</h2></header>
-    <div class="grid two theory-grid"><article class="card compact"><h3>从一个母线点到一条纬圆</h3><p>母线上的点绕定轴转一周。轴向位置不变，点到轴的距离也不变。当半径为零时，点留在轴上。</p><p>以 <math><mrow><mi>z</mi></mrow></math> 轴为转轴，取半平面 <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>≥</mo><mn>0</mn></mrow></math> 中的点 <math><mrow><mo stretchy="false">(</mo><mi>ρ</mi><mo>,</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math>。转过 <math><mrow><mi>θ</mi></mrow></math> 后，点变为</p><div class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><mi>ρ</mi><mspace width=".15em"/><mi mathvariant="normal">cos</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>ρ</mi><mspace width=".15em"/><mi mathvariant="normal">sin</mi><mo>&#x2061;</mo><mi>θ</mi><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></math></div><p>固定母线上的一点，转出一条纬圆。同一高度若对应多个正半径，会得到多个同心纬圆。过轴半平面与曲面的交线是经线。</p></article><article class="card compact second"><h3>从母线关系得到曲面方程</h3><p>后页动画取 <math><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math>，且 <math><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math>。转动后可消去角度。</p><div class="formula"><math display="block"><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt><mrow><mo>=</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math></div><p>高度仍须满足 <math><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math>。若改用斜轴，取轴上一点 <math><mrow><mi>A</mi></mrow></math> 和单位方向 <math><mover accent="true"><mrow><mi>e</mi></mrow><mo>→</mo></mover></math>，两个不变量分别为</p><div class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><mi>M</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo><mo>·</mo></mrow><mover accent="true"><mrow><mi>e</mi></mrow><mo>→</mo></mover><mrow><mo>,</mo><mo stretchy="false">‖</mo><mo stretchy="false">(</mo><mi>M</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo><mo>×</mo></mrow><mover accent="true"><mrow><mi>e</mi></mrow><mo>→</mo></mover><mrow><mo stretchy="false">‖</mo></mrow></math></div><p>可以据此检验候选点与母线上的点是否在同一纬圆上。</p></article></div>
+    <div class="grid two theory-grid"><article class="card compact"><h3>纬圆的直角坐标方程</h3><p>母线上一点绕 <i class="math">z</i> 轴转动时，高度不变，到轴距离也不变。若点为 <math><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mn>0</mn><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math>，则纬圆由这两个条件联立确定。</p><div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>²</mo><mo>,</mo><mi>z</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub></mrow></math></div><p>一个高度若对应多个正的到轴距离，该截面便有多个同心纬圆。过轴半平面与曲面的交线称为经线。</p></article><article class="card compact"><h3>把母线关系代入</h3><p>动画中的母线满足 <math><mrow><mi>x</mi><mo>=</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math>，位于 <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> 平面且 <math><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math>。旋转后，每个高度对应的纬圆半径仍为 <math><mrow><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math>。</p><div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi><mo stretchy="false">)</mo><mo>²</mo><mo>,</mo><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math></div><p>绕斜轴时也可以先比较沿轴的投影位置与到轴的距离，再用点的直角坐标表达它们。</p></article></div>
     <div class="callout rule-callout"><div><strong>课堂观察</strong><p>固定取点高度，只改旋转角。记录半径，再移动取点高度，比较两个读数。</p></div><button type="button" data-go="rotate" >打开旋转实验</button></div>
   </section>
   <section id="rotate" class="slide" aria-labelledby="title-rotate" hidden>
@@ -288,9 +293,9 @@ td math{font-size:1em}
         </div>
       </div>
       <div class="lesson">
-        <div class="card compact"><h3>纬圆由高度与半径决定</h3><div class="formula"><math display="block"><mrow><mi>ρ</mi><mo>=</mo></mrow><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt></math></div><p>先固定母线上的一点，再转动它。<span class="math">z</span> 给出纬圆所在的平面，<span class="math">ρ</span> 给出半径。</p><div id="rot-read" class="readout"></div></div>
-        <div class="prompt-card"><strong>换一种表示</strong><p>图中母线给出 <math><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi></mrow></math>，适用于 <math><mrow><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math>。保持高度不变时，转过的每个位置都在同一纬圆上。</p></div>
-        <details><summary>绕斜轴怎样写这两个量？</summary><p>设轴过 <span class="math">A</span>，单位方向为 <span class="math">e</span>。用 <span class="math">(M−A)·e</span> 表示轴向位置，用 <span class="math">‖(M−A)×e‖</span> 表示到轴距离。轴置为 <span class="math">z</span> 轴时，若母线方程关于横坐标是偶式，可直接以 <span class="math">x²+y²</span> 替换横向坐标的平方。</p><p>垂直于轴截得纬圆，经过轴的半平面截得经线。</p></details>
+        <div class="card compact"><h3>纬圆由高度与半径决定</h3><div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo>,</mo><mi>z</mi><mo>=</mo><mi>h</mi></mrow></math></div><p>固定母线上的一个点再转动。<i class="math">h</i> 给出纬圆所在的平面，<i class="math">ρ</i> 给出半径。</p><div id="rot-read" class="readout"></div></div>
+        <div class="prompt-card"><strong>图中曲面的方程</strong><div class="formula"><math display="block"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mn>0.6</mn><mo>+</mo><mn>0.28</mn><mi>z</mi><mo stretchy="false">)</mo><mo>²</mo><mo>,</mo><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mn>2</mn></mrow></math></div></div>
+        <details><summary>绕坐标轴的判读</summary><p>绕 <i class="math">z</i> 轴时保留高度，若母线方程只含横坐标的平方，就可用 <math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></math> 替代该平方。垂直于轴的截面由纬圆组成，经过轴的半平面给出经线。</p></details>
       </div>
     </div>
   </section>
@@ -301,12 +306,12 @@ td math{font-size:1em}
   </section>
   <section id="hyperboloids" class="slide theory-slide" aria-labelledby="title-hyperboloids" hidden>
     <header class="slide-head"><p class="eyebrow">§4.5　/　双曲面</p><h2 id="title-hyperboloids">同一个二次式为何能分出两种形状</h2></header>
-    <div class="grid two theory-grid"><article class="card compact"><h3>把右端统一后比较符号</h3><p>取 <math><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mo>/</mo><mi>a</mi><mo>,</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo>/</mo><mi>b</mi><mo>,</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>c</mi></mrow></math>，其中 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。先看同一个二次式。</p><div class="formula"><math display="block"><mrow><mi>Q</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup></mrow></math></div><p><math><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow></math> 为单叶双曲面。<math><mrow><mi>Q</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> 等价于 <math><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math>，是双叶双曲面。<math><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow></math> 是二次锥面。</p><p>把右端统一为 <math><mrow><mn>1</mn></mrow></math> 后，两正一负对应单叶，一正两负对应双叶。这两式中，<math><mrow><msup><mi>Z</mi><mn>2</mn></msup></mrow></math> 的系数与另外两项的系数异号。</p></article><article class="card compact second"><h3>用水平截面解释腰部和空隙</h3><dl class="derive"><div><dt>单叶</dt><dd><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></math>，每个高度都有椭圆，腰部在 <math><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow></math>。</dd></div><div><dt>双叶</dt><dd><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></math>，只有 <math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>≥</mo><mn>1</mn></mrow></math> 才有实截痕。两个边界截面各有一个点。</dd></div><div><dt>二次锥面</dt><dd><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></math>，截椭圆在顶点处收缩为一点。</dd></div></dl><p>以上均取截平面 <math><mrow><mi>Z</mi><mo>=</mo><mi>h</mi></mrow></math>。三者的水平截面差别来自右端能否为正。</p></article></div>
-    <div class="callout rule-callout"><div><strong>课堂观察</strong><p>用同一高度比较三张曲面。再把双叶双曲面的高度移到 Z=0、1 和 1.4。</p></div><button type="button" data-go="sections" data-shape="two">验证双叶截痕</button></div>
+    <div class="grid two theory-grid"><article class="card compact"><h3>统一右端，比较平方项的符号</h3><p>取 <math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>，比较同一个二次式取不同常数。</p><div class="formula"><math display="block"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div><p><math><mrow><mi>Q</mi><mo>=</mo><mn>1</mn></mrow></math> 为单叶双曲面，<math><mrow><mi>Q</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math> 为双叶双曲面，<math><mrow><mi>Q</mi><mo>=</mo><mn>0</mn></mrow></math> 为二次锥面。</p><p>双叶式两边同乘负一后，<math><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow></math> 的系数为正，<math><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></math> 和 <math><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></math> 的系数均为负。</p></article><article class="card compact"><h3>固定 z = h，再看右端的符号</h3><dl class="derive"><div><dt>单叶</dt><dd><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>，腰部在 <math><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow></math>。</dd></div><div><dt>双叶</dt><dd><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mn>1</mn></mrow></math>。当 <math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>&lt;</mo><mi>c</mi></mrow></math> 时无截痕，等于 <i class="math">c</i> 时各为一个点，大于 <i class="math">c</i> 时为椭圆。</dd></div><div><dt>二次锥面</dt><dd><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>，在顶点处收缩为一点。</dd></div></dl></article></div>
+    <div class="callout rule-callout"><div><strong>课堂观察</strong><p>用同一高度比较三张曲面。实验中取 c=1。试把双叶双曲面的截面高度依次设成 0、1、1.4。</p></div><button type="button" data-go="sections" data-shape="two">验证双叶截痕</button></div>
   </section>
   <section id="paraboloids" class="slide theory-slide" aria-labelledby="title-paraboloids" hidden>
     <header class="slide-head"><p class="eyebrow">§4.6　/　抛物面</p><h2 id="title-paraboloids">比较两个竖直主截面的开口</h2></header>
-    <div class="grid two theory-grid"><article class="card compact"><h3>椭圆抛物面</h3><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>在 <math><mrow><mi>Y</mi><mo>=</mo><mn>0</mn></mrow></math> 和 <math><mrow><mi>X</mi><mo>=</mo><mn>0</mn></mrow></math> 两个主截面内分别得到</p><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><mrow><mo>,</mo><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>两条抛物线都向 <math><mrow><mo>+</mo><mi>Z</mi></mrow></math> 方向开口。水平截面上，<math><mrow><mi>Z</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 有椭圆，<math><mrow><mi>Z</mi><mo>=</mo><mn>0</mn></mrow></math> 只有顶点，<math><mrow><mi>Z</mi><mo>&lt;</mo><mn>0</mn></mrow></math> 为空集。</p></article><article class="card compact second"><h3>双曲抛物面</h3><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>在 <math><mrow><mi>Y</mi><mo>=</mo><mn>0</mn></mrow></math> 与 <math><mrow><mi>X</mi><mo>=</mo><mn>0</mn></mrow></math> 两个主截面内分别得到</p><div class="formula"><math display="block"><mrow><mn>2</mn><mi>Z</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><mrow><mo>,</mo><mn>2</mn><mi>Z</mi><mo>=</mo><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup></mrow></math></div><p>开口方向相反，形成鞍形。<math><mrow><mi>Z</mi><mo>=</mo><mn>0</mn></mrow></math> 时可因式分解，截痕为 <math><mrow><mi>Y</mi><mo>=</mo><mi>X</mi></mrow></math> 和 <math><mrow><mi>Y</mi><mo>=</mo><mo>−</mo><mi>X</mi></mrow></math>。其他水平截面为双曲线。</p></article></div>
+    <div class="grid two theory-grid"><article class="card compact"><h3>椭圆抛物面</h3><div class="formula"><math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></div><p>在两个主截面 <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>、<math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> 内，分别得到：</p><div class="formula"><math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mo>,</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></div><p>两条抛物线都向 <i class="math">z</i> 轴正方向开口。水平截面上方得到椭圆，零高度处只有顶点，下方为空集。</p></article><article class="card compact"><h3>双曲抛物面</h3><div class="formula"><math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></div><p>在两个主截面 <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>、<math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> 内，分别得到：</p><div class="formula"><math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mo>,</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></div><p>两条抛物线的开口方向相反。<math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 时得到两条相交直线 <math><mrow><mfrac><mrow><mi>y</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mo>±</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math>。其他水平截面为双曲线。</p></article></div>
     <div class="callout rule-callout"><div><strong>课堂观察</strong><p>先比较两条主截线的开口，再切回水平截面观察零高度。</p></div><button type="button" data-go="sections" data-shape="saddle" data-plane="y0">验证鞍面主截线</button></div>
   </section>
   <section id="sections" class="slide" aria-labelledby="title-sections" hidden>
@@ -317,7 +322,7 @@ td math{font-size:1em}
         <canvas id="cut" tabindex="0" aria-label="空间曲面与随高度移动的水平截平面，可拖动旋转"></canvas>
         <div class="controls">
           <label>曲面 <select id="shape"><option value="ellipsoid">椭球面</option><option value="one" selected>单叶双曲面</option><option value="two">双叶双曲面</option><option value="cone">二次锥面</option><option value="bowl">椭圆抛物面</option><option value="saddle">双曲抛物面</option></select></label>
-          <label>截平面 <select id="cut-plane"><option value="horizontal">水平 Z = h</option><option value="x0">主截面 X = 0</option><option value="y0">主截面 Y = 0</option></select></label>
+          <label>截平面 <select id="cut-plane"><option value="horizontal">水平 z = h</option><option value="x0">主截面 x = 0</option><option value="y0">主截面 y = 0</option></select></label>
           <label id="cut-height-control">截面高度 <output id="height-out"></output><input type="range" min="-2" max="2" step=".05" value=".55" id="height"></label>
           <button type="button" class="play" data-play="cut" aria-pressed="false">扫掠</button>
         </div>
@@ -326,37 +331,38 @@ td math{font-size:1em}
         <div class="card compact cut-card">
           <h3>平面内的截线 <span id="cut-kind"></span></h3>
           <canvas id="trace" aria-label="截线在平面 x、y 坐标中的图形"></canvas>
-          <div id="section-eq" class="equation"></div><p id="cut-note"></p>
+          <div id="section-eq" class="formula"></div>
+          <p id="active-cut-plane" class="small-note"></p><p id="cut-note"></p>
         </div>
-        <div id="height-presets" class="checkpoints" aria-label="高度预设"><button type="button" data-height="-1">Z = −1</button><button type="button" data-height="0">Z = 0</button><button type="button" data-height="1">Z = 1</button></div>
-        <p class="small-note">立体图与平面图按坐标轴方向分别缩放。方程用 <math><mrow><mi>X</mi><mo>=</mo><mi>x</mi><mo>/</mo><mi>a</mi><mo>,</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo>/</mo><mi>b</mi><mo>,</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>c</mi></mrow></math>。写空间截线时，保留当前的截平面方程。</p>
+        <div id="height-presets" class="checkpoints" aria-label="高度预设"><button type="button" data-height="-1">z = −1</button><button type="button" data-height="0">z = 0</button><button type="button" data-height="1">z = 1</button></div>
+        <p class="small-note">实验取 <math><mrow><mi>a</mi><mo>=</mo><mn>1.22</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>0.83</mn><mo>,</mo><mi>c</mi><mo>=</mo><mn>1</mn></mrow></math>。空间截线须同时满足截平面方程与曲面方程。</p>
       </div>
     </div>
   </section>
   <section id="compare" class="slide" aria-labelledby="title-compare" hidden>
     <header class="slide-head"><p class="eyebrow">标准方程　/　集中对照</p><h2 id="title-compare">先看幂次和右端，再数符号</h2></header>
     <div class="table-wrap"><table>
-      <caption>以 <span class="math">X=x/a，Y=y/b，Z=z/c</span> 表示，<span class="math">a,b,c&gt;0</span>。点击曲面名称可查看截线。</caption>
+      <caption><math><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>。点击曲面名称可进入互动模型。</caption>
       <thead><tr><th scope="col">曲面</th><th scope="col">标准式</th><th scope="col">水平截痕</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><button type="button" data-go="generate" data-gen="axis-cylinder">沿 z 轴方向的柱面</button></th><td class="math"><math><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>X</mi><mo>,</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math></td><td>每个水平截面重现同形同大的准线</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="ellipsoid">椭球面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math></td><td>随 <span class="math">|Z|</span> 增大，椭圆 → 点 → 空集</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="one">单叶双曲面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math></td><td>总有椭圆，在 <span class="math">Z=0</span> 处最小</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="two">双叶双曲面</button></th><td class="math"><math><mrow><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math></td><td><span class="math">|Z|&lt;1</span> 为空，边界为点，外侧为椭圆</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="cone">二次锥面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow></math></td><td>过顶点处为点，其余为椭圆</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="bowl">椭圆抛物面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>Z</mi></mrow></math></td><td><span class="math">Z</span> 由负到正，空集 → 点 → 椭圆</td></tr>
-        <tr><th scope="row"><button type="button" data-go="sections" data-shape="saddle">双曲抛物面</button></th><td class="math"><math><mrow><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Y</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>Z</mi></mrow></math></td><td>零高度是相交直线，其余是双曲线</td></tr>
+        <tr><th scope="row"><button type="button" data-go="generate" data-gen="axis-cylinder">沿 z 轴方向的柱面</button></th><td class="math"><math><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow></math></td><td>每个水平截面重现同形同大的准线</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="ellipsoid">椭球面</button></th><td class="math"><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math></td><td>随 <math><mrow><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo></mrow></math> 增大，椭圆 → 点 → 空集</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="one">单叶双曲面</button></th><td class="math"><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math></td><td>总有椭圆，在 <math><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow></math> 处最小</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="two">双叶双曲面</button></th><td class="math"><math><mrow><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math></td><td><math><mrow><mo stretchy="false">|</mo><mi>z</mi><mo stretchy="false">|</mo><mo>&lt;</mo><mi>c</mi></mrow></math> 为空，边界为点，外侧为椭圆</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="cone">二次锥面</button></th><td class="math"><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math></td><td>过顶点处为点，其余为椭圆</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="bowl">椭圆抛物面</button></th><td class="math"><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></td><td><i class="math">z</i> 由负到正，空集 → 点 → 椭圆</td></tr>
+        <tr><th scope="row"><button type="button" data-go="sections" data-shape="saddle">双曲抛物面</button></th><td class="math"><math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>z</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math></td><td>零高度是相交直线，其余是双曲线</td></tr>
       </tbody>
     </table></div>
-    <div class="callout"><strong>截痕判读</strong><p>以 <span class="math">Z=h</span> 看截线大小和空隙，再用 <span class="math">X=0</span> 与 <span class="math">Y=0</span> 看开口。两种抛物面的主截线都是抛物线，鞍形的两个主截面开口相反。</p></div>
+    <div class="callout"><strong>截痕判读</strong><p>以 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow></math> 看截线大小和空隙，再用 <math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> 与 <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> 看开口。两种抛物面的主截线都是抛物线，鞍形的两个主截面开口相反。</p></div>
   </section>
   <section id="models" class="slide" aria-labelledby="title-models" hidden>
     <header class="slide-head"><p class="eyebrow">建模归纳　/　从几何条件到方程</p><h2 id="title-models">设点、列不变量、消元、检验</h2></header>
     <div class="grid two methods">
       <article class="card compact"><h3>柱面与射影</h3><p>过 <span class="math">M</span> 沿母线方向回到准线。若准线位于一个平面，且母线与该平面横交，可先求交点，再代入准线方程。沿坐标轴投射所得的射影柱面与对应坐标面相交，得到射影曲线。</p></article>
-      <article class="card compact"><h3>锥面与圆锥</h3><p>过 <span class="math">M</span> 和顶点 <span class="math">V</span> 找准线上的点，按共线关系消参。若给定圆锥的轴和半顶角，令 <span class="math">q=M−V</span>，单位轴向量为 <span class="math">e</span>，用 <math><mrow><mo stretchy="false">(</mo><mi>q</mi><mo>·</mo><mi>e</mi><mo stretchy="false">)</mo><mo>²</mo><mo>=</mo><mo stretchy="false">‖</mo><mi>q</mi><mo stretchy="false">‖</mo><mo>²</mo><mspace width=".15em"/><msup><mi mathvariant="normal">cos</mi><mn>2</mn></msup><mo>&#x2061;</mo><mi>α</mi></mrow></math>。</p></article>
+      <article class="card compact"><h3>锥面与圆锥</h3><p>借助顶点与准线点的共线关系写出坐标等式。若顶点为 <math><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></math>，轴平行于 <i class="math">z</i> 轴，半顶角为 <i class="math">α</i>，圆锥面满足</p><div class="formula"><math display="block"><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>²</mo><mo>+</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msub><mi>y</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>²</mo><mo>=</mo><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>²</mo><msup><mi mathvariant="normal">tan</mi><mn>2</mn></msup><mo>&#x2061;</mo><mi>α</mi></mrow></math></div></article>
       <article class="card compact"><h3>旋转曲面与圆柱</h3><p>用轴向位置和到轴距离配对。平行于转轴且与轴有正距离的直线旋转后，径向距离固定，轴向位置遍历实数。</p></article>
-      <article class="card compact"><h3>截痕与回代</h3><p>联立曲面和截平面。平方、除以变量或参数后，回查符号条件、零值和退化情形。若方程不在标准位置，先做适当的坐标整理。</p></article>
+      <article class="card compact"><h3>截痕与回代</h3><p>联立曲面和截平面。平方或除以含坐标的式子后，回查符号条件、零值和退化情形。若方程不在标准位置，先做适当的坐标整理。</p></article>
     </div>
     <div class="callout"><strong>切触条件</strong><p>对正半径球面与圆锥面，若球心在圆锥轴上，可在过轴截面内利用球心到母线所在直线的距离等于半径。应用时还要确认接触位置和所讨论的锥叶。</p></div>
   </section>
@@ -371,12 +377,12 @@ td math{font-size:1em}
       </article>
       <article class="card compact">
         <h3>从观察到修正</h3>
-        <ol class="steps"><li>把 <span class="math">Z=h</span> 代入，写出右端。</li><li>比较 <span class="math">h=0，h=1，h=1.2</span> 时的截线。</li><li>用带范围的结论改写上面的说法。</li></ol>
-        <details><summary>查看数学依据</summary><p><span class="math">X²+Y²=1−h²</span>。当 <span class="math">|h|&lt;1</span> 有非退化椭圆，等于 1 时是点，大于 1 时为空集。</p></details>
+        <ol class="steps"><li>把 <math><mrow><mi>z</mi><mo>=</mo><mi>h</mi></mrow></math> 代入椭球面的标准方程。</li><li>实验取 <math><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow></math>。比较 <math><mrow><mi>h</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1.2</mn></mrow></math> 时的截痕。</li><li>用带范围的结论改写上面的说法。</li></ol>
+        <details><summary>查看数学依据</summary><div class="formula"><math display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div><p>当 <math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>&lt;</mo><mi>c</mi></mrow></math> 时为椭圆，<math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>=</mo><mi>c</mi></mrow></math> 时为点，<math><mrow><mo stretchy="false">|</mo><mi>h</mi><mo stretchy="false">|</mo><mo>&gt;</mo><mi>c</mi></mrow></math> 时为空集。</p></details>
         <button id="copy-prompt" type="button">复制 AI 追问</button><span id="copy-status" role="status"></span>
       </article>
     </div>
-    <details class="ai-text"><summary>查看可复制的 AI 追问</summary><p id="prompt-text">请当我的解析几何学习伙伴。讨论用 Z=h 截取椭球面 X²+Y²+Z²=1。每次只提示一步，引导我按 1−h² 的正、零、负分情况。等我给出结论后，再检查能否通过原方程验证临界高度，并提醒我写出截平面。</p></details>
+    <details class="ai-text"><summary>查看可复制的 AI 追问</summary><p id="prompt-text">请当我的解析几何学习伙伴。讨论用 z=h 截取椭球面 x²/a²+y²/b²+z²/c²=1，其中 a、b、c 都是正数。每次只提示一步，引导我按 1−h²/c² 的正、零、负分情况。等我给出结论后，请提醒我同时写出截平面方程。</p></details>
   </section>
   <section id="recap" class="slide" aria-labelledby="title-recap" hidden>
     <header class="slide-head"><p class="eyebrow">复习总结</p><h2 id="title-recap">用三句话说明一种曲面</h2></header>
@@ -826,7 +832,7 @@ td math{font-size:1em}
   function mesh(g, fn, ur, vr, name, color=colors.mesh, nu=28, nv=12) {
     g.surface(fn, ur, vr, name, color, nu, nv);
   }
-  const cutScale = ([x,y,z]) => [1.22*x,.83*y,1.14*z];
+  const cutScale = ([x,y,z]) => [1.22*x,.83*y,z];
   const ring = (radius, z, t) => [radius*Math.cos(t),radius*Math.sin(t),z];
   function shapeSurface(g, key) {
     const surface = (fn, ur, vr, name, nu=28, nv=13) =>
@@ -860,16 +866,17 @@ td math{font-size:1em}
     g.tag("水平截线","水平截线",cutScale(ring(Math.hypot(1,1.3),1.3,1.6)));
     paint("hero",g,[[-2.8,-2.15,-2.3],[2.8,2.15,2.3]]);
   }
+  const genFormulas={"cylinder":"<div class=\"formula\"><math display=\"block\"><mrow><mfrac><mrow><mo stretchy=\"false\">[</mo><mi>x</mi><mo>−</mo><mn>0.5</mn><mo stretchy=\"false\">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>²</mo></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mo stretchy=\"false\">[</mo><mi>y</mi><mo>+</mo><mn>0.25</mn><mo stretchy=\"false\">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo><mo>²</mo></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math></div>","axis-cylinder":"<div class=\"formula\"><math display=\"block\"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow></math></div>","cone":"<div class=\"formula\"><math display=\"block\"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><msup><mi>z</mi><mn>2</mn></msup></mrow></math></div>"};
   let generation = "cylinder";
   function drawGen() {
     const angle = numeric("g-angle");
     const u = angle*degree;
     $("g-angle-out").textContent = angle+"°";
     const g = new Geometry();
-    const directrix = t => [.98*Math.cos(t),.68*Math.sin(t),1.05];
+    const directrix = t => [Math.cos(t),.75*Math.sin(t),1];
     const isCylinder = generation !== "cone";
     const parallelZ = generation === "axis-cylinder";
-    const direction = parallelZ ? [0,0,1] : [.48,-.24,1];
+    const direction = parallelZ ? [0,0,1] : [.5,-.25,1];
     const along = isCylinder
       ? (t,v) => directrix(t).map((value,k) => value+v*direction[k])
       : (t,v) => directrix(t).map(value => value*v);
@@ -881,12 +888,11 @@ td math{font-size:1em}
     g.point(directrix(u),"P",colors.gold);
     paint("gen",g,[[-1.88,-1.45,-1.55],[1.85,1.45,1.55]]);
     $("gen-name").textContent = isCylinder ? "柱面 · 母线平行于固定方向" : "锥面 · 母线都经过固定点";
-    $("gen-eq").textContent = parallelZ ? "M = P + t(0, 0, 1)" : isCylinder ? "M = P + t d" : "M = V + t(P − V)";
-    $("gen-desc").textContent = parallelZ
-      ? "沿金色母线移动，x 和 y 保持，只有 z 改变。方程只需约束 x 和 y。"
-      : isCylinder
-      ? "P 沿蓝色准线移动。每条母线的方向 d 始终相同。"
-      : "P 沿准线移动。令 t=0 得顶点 V，t=1 到准线，t<0 进入另一叶。";
+    $("gen-eq").innerHTML = genFormulas[generation];
+    const desc = parallelZ ? "沿金色母线移动，x 和 y 保持不变，方程只需约束 x 和 y。"
+      : isCylinder ? "z−1 是相对于准线平面的高度差，方括号内是准线点的坐标。"
+      : "当 z=0 时只有顶点。同一高度上的截椭圆随 |z| 缩放。";
+    $("gen-desc").textContent = desc+" 图中 a=1，b=0.75。";
   }
   function drawRot() {
     const angle = numeric("r-angle"), h = numeric("r-height"), u = angle*degree;
@@ -909,50 +915,51 @@ td math{font-size:1em}
     ellipsoid:"椭球面",one:"单叶双曲面",two:"双叶双曲面",
     cone:"二次锥面",bowl:"椭圆抛物面",saddle:"双曲抛物面"
   };
+  const cutFormulas={"horizontal":{"ellipsoid":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup></mrow>","one":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow>","two":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow>","cone":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup></mrow>","bowl":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>2</mn><mi>h</mi></mrow>","saddle":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>2</mn><mi>h</mi></mrow>"},"x0":{"ellipsoid":"<mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow>","one":"<mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow>","two":"<mrow><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow>","cone":"<mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow>","bowl":"<mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>2</mn><mi>z</mi></mrow>","saddle":"<mrow><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn><mi>z</mi></mrow>"},"y0":{"ellipsoid":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow>","one":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow>","two":"<mrow><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn></mrow>","cone":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></mrow>","bowl":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>2</mn><mi>z</mi></mrow>","saddle":"<mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>2</mn><mi>z</mi></mrow>"}};
   function getSection(key,h) {
     if (key==="saddle") {
-      if (h===0) return {kind:"两条相交直线",eq:"X² − Y² = 0",note:"分解后得到 Y = ±X。",paths:[-1,1].map(sign=>t=>[t,sign*t,h]),range:[-2.4,2.4]};
+      if (h===0) return {kind:"两条相交直线",rhs:0,note:"分解后得到两条过原点的相交直线。",paths:[-1,1].map(sign=>t=>[t,sign*t,h]),range:[-2.4,2.4]};
       const radius=Math.sqrt(2*Math.abs(h));
       const paths=[-1,1].map(sign=>t=>{
         const f=sign*radius*Math.cosh(t),g=radius*Math.sinh(t);
         return h>0?[f,g,h]:[g,f,h];
       });
-      return {kind:"双曲线",eq:"X² − Y² = "+fmt(2*h),note:h>0?"双曲线沿 X 方向张开。":"双曲线沿 Y 方向张开。",paths,range:[-1.18,1.18]};
+      return {kind:"双曲线",rhs:2*h,note:h>0?"双曲线沿 x 方向张开。":"双曲线沿 y 方向张开。",paths,range:[-1.18,1.18]};
     }
     const settings={
-      ellipsoid:[1-h*h,"1 − h²","比较 |h| 与 1。"],
-      one:[1+h*h,"1 + h²","h=0 时得到最小的截椭圆，即腰部。"],
-      two:[h*h-1,"h² − 1","只有 |h| ≥ 1 才能截到曲面。"],
-      cone:[h*h,"h²","截椭圆的半轴随 |h| 成比例变化。"],
-      bowl:[2*h,"2h","h>0 时截椭圆逐渐变大。"]
+      ellipsoid:[1-h*h,"比较 |h| 与 1。"],
+      one:[1+h*h,"h=0 时得到最小的截椭圆，即腰部。"],
+      two:[h*h-1,"只有 |h| ≥ 1 才能截到曲面。"],
+      cone:[h*h,"截椭圆的半轴随 |h| 成比例变化。"],
+      bowl:[2*h,"h>0 时截椭圆逐渐变大。"]
     };
-    const [r2,formula,note]=settings[key],eq="X² + Y² = "+formula+" = "+fmt(r2,4);
-    if (r2<0) return {kind:"空集",eq,note:"左端非负，右端为负。",paths:[]};
-    if (r2===0) return {kind:"一个点",eq,note:"两个平方项同时为零。",paths:[],point:[0,0,h]};
-    return {kind:"椭圆",eq,note,paths:[t=>ring(Math.sqrt(r2),h,t)],range:[0,full]};
+    const [r2,note]=settings[key];
+    if (r2<0) return {kind:"空集",rhs:r2,note:"左端非负，右端为负。",paths:[]};
+    if (r2===0) return {kind:"一个点",rhs:r2,note:"两个平方项同时为零。",paths:[],point:[0,0,h]};
+    return {kind:"椭圆",rhs:r2,note,paths:[t=>ring(Math.sqrt(r2),h,t)],range:[0,full]};
   }
 
   function getPrincipalSection(key,plane) {
-    const inXZ=plane==="y0", name=inXZ?"X":"Y";
+    const inXZ=plane==="y0", name=inXZ?"x":"y";
     const along=(u,z)=>inXZ?[u,0,z]:[0,u,z];
     const paired=(fn)=>[-1,1].map(sign=>t=>fn(t,sign));
     switch(key) {
       case "ellipsoid":
-        return {kind:"椭圆",eq:name+"² + Z² = 1",paths:[t=>along(Math.cos(t),Math.sin(t))],range:[0,full],
+        return {kind:"椭圆",paths:[t=>along(Math.cos(t),Math.sin(t))],range:[0,full],
           note:"这是经过中心和两条主轴的主截面。"};
       case "one":
-        return {kind:"双曲线",eq:name+"² − Z² = 1",paths:paired((t,s)=>along(s*Math.cosh(t),Math.sinh(t))),range:[-Math.asinh(2),Math.asinh(2)],
+        return {kind:"双曲线",paths:paired((t,s)=>along(s*Math.cosh(t),Math.sinh(t))),range:[-Math.asinh(2),Math.asinh(2)],
           note:"双曲线沿 "+name+" 方向张开，与水平腰部相交。"};
       case "two":
-        return {kind:"双曲线",eq:"Z² − "+name+"² = 1",paths:paired((t,s)=>along(Math.sinh(t),s*Math.cosh(t))),range:[-Math.acosh(2),Math.acosh(2)],
-          note:"双曲线沿 Z 方向张开，−1 < Z < 1 内无截痕。"};
+        return {kind:"双曲线",paths:paired((t,s)=>along(Math.sinh(t),s*Math.cosh(t))),range:[-Math.acosh(2),Math.acosh(2)],
+          note:"双曲线沿 z 方向张开，−1 < z < 1 内无截痕。"};
       case "cone":
-        return {kind:"两条相交直线",eq:name+"² − Z² = 0",paths:paired((t,s)=>along(t,s*t)),range:[-2,2],
+        return {kind:"两条相交直线",paths:paired((t,s)=>along(t,s*t)),range:[-2,2],
           note:"两条截线都是通过顶点的母线。"};
       default: {
         const sign=key==="saddle"&&!inXZ?-1:1;
-        return {kind:"抛物线",eq:"2Z = "+(sign<0?"−":"")+name+"²",paths:[t=>along(t,sign*t*t/2)],range:[-2,2],
-          note:sign<0?"这条主截线向 −Z 方向开口。":"这条主截线向 +Z 方向开口。"};
+        return {kind:"抛物线",paths:[t=>along(t,sign*t*t/2)],range:[-2,2],
+          note:sign<0?"这条主截线向 z 轴负方向开口。":"这条主截线向 z 轴正方向开口。"};
       }
     }
   }
@@ -1018,15 +1025,18 @@ td math{font-size:1em}
     $("cut-height-control").hidden=!horizontal;
     $("height-presets").hidden=!horizontal;
     document.querySelector('[data-play="cut"]').hidden=!horizontal;
-    $("height-out").textContent="Z = "+fmt(h);
+    $("height-out").textContent="z = "+fmt(h);
     const faceMode=plane==="x0"?"yz":"xz";
     $("cut-face-view").dataset.view="cut:"+faceMode;
     $("cut-face-view").textContent=plane==="x0"?"正视 yOz":"正视 xOz";
     if (cutOrthographic&&lastSection?.plane!==plane) setView("cut",faceMode);
     $("cut-kind").textContent=section.kind;
-    $("section-eq").textContent=section.eq;
+    const rhs = horizontal ? "<mo>=</mo><mn>"+fmt(section.rhs,4)+"</mn>" : "";
+    $("section-eq").innerHTML = '<math display="block"><mrow>'+cutFormulas[plane][key]+rhs+"</mrow></math>";
+    const planeText=horizontal?"z = "+fmt(h):plane==="x0"?"x = 0":"y = 0";
+    $("active-cut-plane").textContent="截平面 "+planeText;
     $("cut-note").textContent=section.note;
-    const planeName=horizontal?"Z="+fmt(h):plane==="x0"?"X=0":"Y=0";
+    const planeName=horizontal?"z="+fmt(h):plane==="x0"?"x=0":"y=0";
     $("cut").setAttribute("aria-label",names[key]+"与截平面 "+planeName+"，截线为"+section.kind);
     $("trace").setAttribute("aria-label",planeName+" 内的平面图形："+section.kind);
     lastSection={section,plane};
