@@ -68,6 +68,12 @@
 .lesson-head .chapter-review{max-width:38rem}
 @media(max-width:650px){.section-heading{align-items:center}}
 .lesson-example-link{display:block;width:fit-content;margin-top:.65rem;color:var(--ink);font-size:.93rem;text-decoration:underline;text-underline-offset:.2em}
+.conic-placement{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:7px 12px;border-top:1px solid var(--edge)}
+.conic-placement label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.conic-placement select{max-width:100%;padding:4px 6px;border:1px solid var(--edge);border-radius:5px;background:var(--sheet);color:var(--ink)}
+.conic-equations{margin-top:14px}
+.conic-equations>span{display:block;color:var(--muted);font-size:13px}
+.conic-equations .math-display{margin:4px 0 14px}
 </style>
 <script>window.GEO_PORTABLE=true;</script></head><body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -166,9 +172,10 @@
     return tip?{tip,ux:dx/length,uy:dy/length,endOn:0}:null;
   }
   class Viewer {
-    constructor(canvas,{dark=false,onPick=()=>{},onReset=null,labels=true,spaceAngles=[.76,.42]}={}){
+    constructor(canvas,{dark=false,onPick=()=>{},onReset=null,labels=true,spaceAngles=[.76,.42],planar=false}={}){
       this.canvas=canvas;this.ctx=canvas.getContext('2d');this.dark=dark;this.onPick=onPick;this.labels=labels;
       this.onReset=onReset;
+      this.planar=planar;this.pan=[0,0];
       this.captionSlots=new Map();
       this.spaceAngles=spaceAngles;[this.az,this.el]=spaceAngles;this.zoom=1;this.axes=true;this.selected=-1;this.geometry=new Geometry();this.center=O;this.span=4;
       this.events=new AbortController();const on=(ev,fn,opts={})=>canvas.addEventListener(ev,fn,{signal:this.events.signal,...opts});
@@ -189,7 +196,12 @@
         if(pts.size>1){const d=this.pinch(pts);if(lastPinch>2)this.scale(d/lastPinch);lastPinch=d;return}
         if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>3)moved=true;
         if(moved&&this.handleDrag){this.dragAlongPath(this.canvasPoint(e),Math.hypot(e.clientX-prev[0],e.clientY-prev[1]));return}
-        if(moved){this.az-=(e.clientX-prev[0])*.009;this.el=clamp(this.el+(e.clientY-prev[1])*.009,-Math.PI/2,Math.PI/2);this.draw()}
+        if(moved){
+          const dx=e.clientX-prev[0],dy=e.clientY-prev[1];
+          if(this.planar){this.pan[0]+=dx;this.pan[1]+=dy}
+          else{this.az-=dx*.009;this.el=clamp(this.el+dy*.009,-Math.PI/2,Math.PI/2)}
+          this.draw();
+        }
       });
       const end=e=>{
         if(!pts.has(e.pointerId))return;
@@ -205,7 +217,9 @@
       on('keydown',e=>{
         const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','0'].includes(k))return;e.preventDefault();
         if(k==='+'||k==='=')this.scale(1.2);else if(k==='-')this.scale(1/1.2);else if(k==='0'){if(this.onReset)this.onReset();else this.view('iso');}else{
-          this.az+=(k==='ArrowLeft'?.12:k==='ArrowRight'?-.12:0);this.el=clamp(this.el+(k==='ArrowUp'?.12:k==='ArrowDown'?-.12:0),-Math.PI/2,Math.PI/2);this.draw();}
+          if(this.planar){this.pan[0]+=k==='ArrowLeft'?-18:k==='ArrowRight'?18:0;this.pan[1]+=k==='ArrowUp'?-18:k==='ArrowDown'?18:0}
+          else{this.az+=(k==='ArrowLeft'?.12:k==='ArrowRight'?-.12:0);this.el=clamp(this.el+(k==='ArrowUp'?.12:k==='ArrowDown'?-.12:0),-Math.PI/2,Math.PI/2)}
+          this.draw();}
       });
       this.ro=new ResizeObserver(()=>this.draw());this.ro.observe(canvas);
     }
@@ -240,6 +254,7 @@
     dispose(){this.ro.disconnect();this.events.abort();if(this.frame)cancelAnimationFrame(this.frame);}
     scale(k){this.zoom=clamp(this.zoom*k,.16,12);this.draw()}
     view(mode){
+      if(this.planar){mode='xy';this.pan=[0,0]}
       [this.az,this.el]=mode==='xy'?[-Math.PI/2,Math.PI/2]:mode==='xz'?[ -Math.PI/2,0]:mode==='yz'?[0,0]:this.spaceAngles;
       // For the XY view, x points right and y points up.
       this.fitAngles=[this.az,this.el];this.measureFit();
@@ -287,7 +302,7 @@
     }
     get inspectHidden(){return !this.labels&&!this.dark}
     objectAt(i){
-      if(i<=-2&&i>=-4&&this.axes)return {type:'axis',label:'xyz'[-2-i]+' 坐标轴'};
+      if(i<=-2&&i>=(this.planar?-3:-4)&&this.axes)return {type:'axis',label:'xyz'[-2-i]+' 坐标轴'};
       return this.geometry.objects[i];
     }
     select(i,notify=true){this.selected=i;this.draw();if(notify)this.onPick(i,this.objectAt(i))}
@@ -300,7 +315,7 @@
       const fittedScale=this.fitSize?Math.min(w*.44/this.fitSize[0],Math.max(16,(h-68)/2)/this.fitSize[1]):Math.min(w*.44,h*.43)/this.span;
       const sc=fittedScale*this.zoom;
       const centerY=this.dark?h/2:h/2+12;
-      const project=p=>{const x=p[0]-this.center[0],y=p[1]-this.center[1],z=p[2]-this.center[2],a=x*ca+y*sa;return[w/2+sc*(-x*sa+y*ca),centerY-sc*(z*ce-a*se),a*ce+z*se]};
+      const project=p=>{const x=p[0]-this.center[0],y=p[1]-this.center[1],z=p[2]-this.center[2],a=x*ca+y*sa;return[w/2+this.pan[0]+sc*(-x*sa+y*ca),centerY+this.pan[1]-sc*(z*ce-a*se),a*ce+z*se]};
       this.project=project;
       const stroke=(ps,col,lw=1,close=false,alpha=1)=>{if(!ps.length)return;ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);if(close)ctx.closePath();ctx.stroke();ctx.globalAlpha=1};
       const fill=(ps,col,a)=>{ctx.fillStyle=col;ctx.globalAlpha=a;ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);ctx.closePath();ctx.fill();ctx.globalAlpha=1};
@@ -318,7 +333,7 @@
         const axisColor=this.dark?'#a4c6bc':'#78928f',reach=this.span*1.17;
         let ctr=this.center,origin=O;
         // Draw axes through the real origin, keeping their visible extent local to the model.
-        for(let k=0;k<3;k++){
+        for(let k=0;k<(this.planar?2:3);k++){
           let a=[...origin],b=[...origin];a[k]=ctr[k]-reach;b[k]=ctr[k]+reach;const p=project(a),q=project(b);
           const marker=axisMarker(p,q,w,h,toolbar);if(!marker)continue;
           const index=-2-k,ps=[p,marker.tip];
@@ -3256,68 +3271,121 @@ translatedHyperbola.handle={object:"双曲线上动点",path:t=>p(1+2*t+1/t,2+t+
 const singularTangent=addSectionExample(2,"补充演示　奇异点与教材的切线约定","135","在 $xy=0$ 的交叉点 $O$ 观察过点直线。教材允许两种切线情形：二重交点，或整条组成直线。",angle,(g,t,s)=>{segment(g,O,p(1,0),"组成直线 x 轴",2,ink);segment(g,O,p(0,1),"组成直线 y 轴",2,ink);const d=dir(th(t));g.point(O,"奇点 O",warm);segment(g,O,d,"过原点的测试直线",2.2,blue);g.point(mul(d,1.6),"测试线上的点",blue);if(s)g.reading=Math.abs(d[0]*d[1])<1e-8?"整条测试直线同时是曲线的一支。":"代入后 u² 的系数为 "+fnum(d[0]*d[1])+"；u=0 是二重根。";},[["点击 O，检查曲线上两坐标偏导都等于零。对方向 $(X,Y)$，沿直线的代入式只有二次项。","F(uX,uY)=u^2XY"],["转动直线。当 $XY\\ne0$，根 $u=0$ 为二重根；与坐标轴重合时方程恒等为零。按本书定义，每一条过奇点的直线都属于切线。","XY=0\\quad\\Longrightarrow\\quad F(uX,uY)\\equiv0"]]);
 singularTangent.handle={object:"测试线上的点",path:t=>mul(dir(th(t)),1.6)};singularTangent.interactiveReading=true;
 
-// Keep the overview and §5.6 tied to the same nine standard forms.
-const introCircle="circle",introRadius=1.35;
+// The classified forms use local (u,v); the drawing and expanded equation use fixed (x,y).
+const introCircle="circle",sqrt3=rt(3),sqrt2=rt(2);
 const overviewAngle=ctl("取点角度",0,360,40,1,"°"),overviewPosition=ctl("取点位置",-1,1,.55,.05);
-function overviewPoint(kind,t){
- if(kind===introCircle)return mul(dir(th(t)),introRadius);
- if(hasTrial(kind))return p(t,t);
- return formPoint(kind,kind===0?t/180:t);
+const defaultPlacement=[45,0],places=[null,O,p(1,1),p(-1,1),p(1,-1)];
+const sampleCenters=[p(1,1),p(-1,1),p(-1,-1),p(1,-1),p(-1,1),p(1,-1),p(1,1),p(1,-1),p(-1,-1)];
+const placementChoices=[
+ {label:"图形位置",component:1,options:[["各图示例位置",0],["移到原点",1],["移到 (1, 1)",2],["移到 (−1, 1)",3],["移到 (1, −1)",4]]},
+ {label:"图形转角",component:0,options:[["−45°",-45],["0°（对齐坐标轴）",0],["45°",45],["90°",90]]}
+];
+// Coefficients of Uu²+Vv²+F, with an additional −2u for the parabola.
+const localQuadratics=[[1,3,-3],[1,3,3],[1,-3,-3],[1,3,0],[1,-3,0],[0,1,0],[0,1,-1],[0,1,1],[0,1,0]];
+function overviewCenter(kind,place){
+ return places[place]||(kind===introCircle?p(-1,1):sampleCenters[kind]);
 }
-function drawOverview(g,kind,t){
- if(kind===introCircle){
-  const P=overviewPoint(kind,t);
-  g.circle(O,p(introRadius,0),p(0,introRadius),"圆",ink);
-  g.point(O,"圆心 O",blue);g.line(O,P,"半径 OP",blue);
-  g.point(P,"曲线上动点",warm);g.tag("半径 OP","R",mul(P,.5));
-  return;
+function polynomial(coefficients,terms){
+ let result="";
+ coefficients.forEach((a,i)=>{
+  if(!a)return;
+  const sign=a<0?"-":result?"+":"",m=Math.abs(a),term=terms[i];
+  result+=sign+(m===1&&term?"":String(m))+term;
+ });
+ return result||"0";
+}
+function overviewEquation(kind,deg,[h,k]){
+ const [U,V,F]=kind===introCircle?[1,1,-2]:localQuadratics[kind];
+ // At the offered angles the squares and double products of the direction cosines are exact halves or integers.
+ const c2=deg===0?1:deg===90?0:.5,s2=1-c2,cs2=Math.abs(deg)===45?Math.sign(deg):0;
+ const A=U*c2+V*s2,B=(U-V)*cs2,C=U*s2+V*c2;
+ const q=[A,B,C,-2*A*h-B*k,-B*h-2*C*k,A*h*h+B*h*k+C*k*k+F];
+ const terms=["x^2","xy","y^2","x","y",""];
+ if(kind===5&&cs2){
+  const line=polynomial([1,cs2,-h-cs2*k],["x","y",""]);
+  return polynomial(q.map(a=>2*a),terms)+"=2\\sqrt{2}\\left("+line+"\\right)";
  }
- // In the empty and single-point cases P is a test point, not a second locus.
- form(g,kind,kind===0?t/180:t,hasTrial(kind)?0:1,[t,t]);
- if(kind===0){
-  g.line(O,p(1.6,0),"水平半轴 a",blue);g.line(O,p(0,1),"竖直半轴 b",blue);
+ if(kind===5){
+  if(deg===0){q[3]-=2;q[5]+=2*h}else{q[4]-=2;q[5]+=2*k}
+ }
+ return polynomial(q,terms)+"=0";
+}
+function localOverviewPoint(kind,t){
+ if(kind===0||kind===introCircle){
+  const angle=th(t),a=kind===0?sqrt3:sqrt2,b=kind===0?1:sqrt2;
+  return p(a*Math.cos(angle),b*Math.sin(angle));
+ }
+ if(kind===2)return p(sqrt3*Math.cosh(t),Math.sinh(t));
+ if(kind===4)return p(t,t/sqrt3);
+ if(hasTrial(kind))return p(t,t);
+ return formPoint(kind,t);
+}
+function overviewPoint(kind,t,params=defaultPlacement){
+ const toWorld=frame(overviewCenter(kind,params[1]),th(params[0]));
+ const [u,v]=localOverviewPoint(kind,t);return toWorld(u,v);
+}
+function drawOverview(g,kind,t,params){
+ const [deg,place]=params,base=overviewCenter(kind,place),alpha=th(deg),world=frame(base,alpha);
+ const P=overviewPoint(kind,t,params),caption="("+base.slice(0,2).join(", ")+")";
+ const baseName=kind===5?"顶点 V":kind===3?"唯一实点":kind===4?"交点 S":hasTrial(kind)||kind===6||kind===8?"局部原点 H":"中心 C";
+ if(base[0]||base[1])g.point(O,"坐标原点 O",gray,{note:{caption:"O",anchor:O}});
+ g.point(base,baseName,blue,{coordinates:caption,note:{caption:baseName+" "+caption,anchor:base}});
+ if(kind===0||kind===introCircle){
+  const a=kind===0?sqrt3:sqrt2,b=kind===0?1:sqrt2;
+  g.circle(base,mul(dir(alpha),a),mul(normal(dir(alpha)),b),kind===0?"椭圆":"圆",ink);
+  if(kind===0){g.line(base,world(a,0),"长半轴 a",blue);g.line(base,world(0,b),"短半轴 b",blue)}
+  else g.line(base,P,"半径 CP",blue);
+ }else if(kind===2){
+  hyper(g,base,sqrt3,1,alpha,1.2);
+  const [u,v]=localOverviewPoint(kind,t);g.point(world(-u,v),"左支对应点",blue);
  }else if(kind===5){
-  g.point(O,"顶点 O",blue);
- }else if(hasTrial(kind)){
-  g.tag("检验点 P",kind===3&&t===0?"P 与 O 重合":"检验点 P",p(t,t));
- }
+  para(g,base,alpha,.5,1.9);segment(g,base,dir(alpha),"对称轴",1.6,gray);
+ }else if(kind===4){
+  for(const sign of [-1,1])g.line(world(-1.7,-sign*1.7/sqrt3),world(1.7,sign*1.7/sqrt3),sign>0?"直线 1":"直线 2",sign>0?ink:blue);
+ }else if(kind===6){
+  for(const sign of [-1,1])g.line(world(-1.6,sign),world(1.6,sign),sign>0?"直线 1":"直线 2",sign>0?ink:blue);
+ }else if(kind===8)g.line(world(-1.7,0),world(1.7,0),"二重直线",ink);
+ const name=hasTrial(kind)?"检验点 P":"曲线上动点";
+ g.point(P,name,warm,{coordinates:"("+P.slice(0,2).map(fnum).join(", ")+")"});
+ if(hasTrial(kind))g.tag(name,kind===3&&t===0?"P 与唯一实点重合":"检验点 P",P);
+ else g.tag(name,"P",P);
+ g.equation=overviewEquation(kind,deg,base);
 }
 function overviewItem(title,text,cases){
- return {type:"导读",title,text,sourcePage:159,symbolicModel:true,interactiveReading:true,
-  control:overviewPosition,modeTitle:"选择图形",
+ return {type:"导读",title,text,sourcePage:159,interactiveReading:true,
+  control:overviewPosition,modeTitle:"选择图形",initialParameters:defaultPlacement,selectParameters:placementChoices,
   steps:cases.map(([kind,instruction])=>{
-   const circle=kind===introCircle,eq=circle?"x^2+y^2=R^2":forms[kind][1];
+   const circle=kind===introCircle,eq=circle?"u^2+v^2=R^2":forms[kind][1].replaceAll("x","u").replaceAll("y","v");
    return {modeLabel:circle?"圆":forms[kind][0],text:instruction,
-    math:eq.replaceAll("x^2/a^2","\\frac{x^2}{a^2}").replaceAll("y^2/b^2","\\frac{y^2}{b^2}"),
+    math:eq.replaceAll("u^2/a^2","\\frac{u^2}{a^2}").replaceAll("v^2/b^2","\\frac{v^2}{b^2}"),
     control:circle||kind===0?overviewAngle:overviewPosition,
-    handle:{object:hasTrial(kind)?"检验点 P":"曲线上动点",path:t=>overviewPoint(kind,t)}};
+    handle:{object:hasTrial(kind)?"检验点 P":"曲线上动点",path:(t,params)=>overviewPoint(kind,t,params)}};
   }),
-  scene(g,t,s){
-   const [kind,,reading]=cases[s];drawOverview(g,kind,t);
-   const family=kind===introCircle||[0,1,3].includes(kind)?"椭圆型":[2,4].includes(kind)?"双曲型":"抛物型";
-   g.reading=family+"　·　"+reading;
+  scene(g,t,s,params=defaultPlacement){
+   const [kind,,reading]=cases[s];drawOverview(g,kind,t,params);
+   g.reading=reading+(kind===introCircle?" 转动圆不会产生 xy 项。":Math.abs(params[0])===45?" 当前方程含 xy 项。":" 当前方程的 xy 项系数为零。");
   }
  };
 }
 const preface={
  id:"5.intro",title:"二次曲线的分类",pages:"128–159",
- intro:"一条闭合曲线、两条分开的支、一条张开的弧，分别让人想到椭圆、双曲线和抛物线。二次方程还可能只给出一个点、直线，甚至没有实点。下面按图形对照教材的九种标准形。",
+ intro:"平面二次曲线的一般方程为 $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$，其中 $A,B,C$ 不全为零。固定图中的 x、y 轴，移动或转动曲线：图形的类别保持不变，方程的系数会怎样变化？",
  items:[
-  overviewItem("椭圆、双曲线与抛物线","以下用标准方程比较图形，其中 $a,b,p,R$ 均为正。原方程若含 $xy$ 项，可先转轴消去混合项，再观察哪些坐标被平方、平方项的符号是否相同。",[
-   [0,"沿椭圆拖动 P 一周，再点选两个半轴。方程中两个平方项相加，和固定为 1，所以两个坐标的取值都有限。","椭圆闭合；横、纵方向的半轴长分别是 a 和 b。"],
-   [introCircle,"圆是椭圆的特例。令两条半轴都等于 R，就得到下式。拖动 P，观察半径 OP 只改变方向，长度始终相同。","圆的两个平方项系数相等，圆周上各点到圆心等距。"],
-   [2,"把椭圆方程中间的加号改成减号。由式子可得 $x^2/a^2=1+y^2/b^2$，所以 $|x|\\ge a$。拖动右支上的点，观察左支同一高度的对称点。","双曲线分成两支；这个标准式的两支分别向左、向右开口。"],
-   [5,"点选顶点 O，再沿曲线拖动 P。这里只有 y 被平方，x 以一次项出现。把 y 换成 −y，x 保持不变。","抛物线只有一支；在这个标准式中，顶点为 O，对称轴为 x 轴，开口朝正 x 方向。"]
+  overviewItem("椭圆、双曲线与抛物线","每幅图同时给出当前示例在 x、y 坐标下的方程，以及它在局部坐标 u、v 下的标准形。局部原点放在中心或顶点，u 轴沿图形的主方向。",[
+   [0,"点选中心 C 和长半轴。保持位置不变，把转角从 45° 调到 0°，看长轴与 x 轴对齐时，展开式中的混合项怎样消失。再平移椭圆，比较一次项和常数项。","椭圆闭合，两条半轴的长度不随平移或旋转改变。"],
+   [introCircle,"沿圆周拖动 P，观察半径 CP。移动圆心会改变一次项；保持圆心不动再改变转角，比较当前方程。","圆的两个平方项系数相同，半径在各个方向上相等。"],
+   [2,"点选两支和中心 C。拖动右支上的点，观察它在左支的对应点；转动图形，观察两支的开口随主方向转动。局部标准式的两个平方项异号。","双曲线有两支，中心位于两支之间。"],
+   [5,"点选顶点 V 和对称轴。局部方程中 v 被平方，u 以一次项出现。转动对称轴，再看固定坐标下同时出现的平方项和混合项。","抛物线有顶点和一条对称轴，没有对称中心。"]
   ]),
-  overviewItem("一个点与三种直线图形","观察等号右端及方程的因子。两个平方项相加等于零、两个平方项相减等于零，会得到完全不同的图形。",[
-   [3,"把椭圆标准式的右端改成零。两个非负项必须同时为零。把橙色检验点拖到原点，再移开，观察哪个位置满足方程。","一个点：唯一的实点是 O(0,0)。"],
-   [4,"利用平方差分解。两因子分别为零，得到 $y=(b/a)x$ 或 $y=-(b/a)x$。点选两条线，找到它们的公共点。","两条相交直线：两个不同的一次因子给出两个不同方向。"],
-   [6,"对两边开平方，得到 $y=a$ 或 $y=-a$。沿一条线拖动 P，观察 x 可以自由改变，而纵坐标只能取两个值。","两条平行直线：两个不同的一次因子给出同一方向。"],
-   [8,"因子 y 出现两次。只画 $y=0$ 就已包含所有实点；沿横轴拖动 P，可以检查每一点都满足方程。","两条重合直线：平面上只看见一条线，代数重数为二。"]
+  overviewItem("一个点与三种直线图形","观察局部方程的平方项和因子，再对照同一图形在固定 x、y 轴下的展开式。",[
+   [3,"两个非负平方项同时为零时，只有局部原点满足方程。拖动橙色检验点到这个点，再改变图形位置，观察唯一实解怎样移动。","一个点：唯一的实解在局部原点。"],
+   [4,"把局部方程分解为两个一次因子，分别得到 $v=(b/a)u$ 和 $v=-(b/a)u$。点击公共点 S，再转动两条线。","两条相交直线：交点是它们的对称中心。"],
+   [6,"局部方程给出 $v=a$ 或 $v=-a$。沿一条直线拖动点，再转动图形，两条直线的间距始终相同。","两条平行直线：中线上的每个点都是对称中心。"],
+   [8,"局部方程中的因子 v 出现两次。沿直线拖动 P，再旋转直线，展开后的方程仍是一个一次式的平方等于零。","两条重合直线：只有一条可见的直线，代数重数为二。"]
   ]),
-  overviewItem("实平面上没有点的两种情形","图中的橙点用来检验方程。能否取到右端的值，可以直接由实数平方的符号判断。",[
-   [1,"比较椭圆与虚椭圆的方程。即使把检验点 P 拖到原点，左端也只能降到零；对任意实点，两个平方项之和都达不到 −1。","虚椭圆：两个非负平方项之和等于负数，实点集为空。"],
-   [7,"拖动 P 改变纵坐标。实数 y 的平方总是非负，而右端为负。在复数范围内，方程分解为 $y=ia$ 和 $y=-ia$。","两平行共轭虚直线：实平面上没有满足方程的点。"]
+  overviewItem("实平面上没有点的两种情形","橙点用来检验方程，H 用来定位局部坐标系。移动 H 或改变图形朝向后，仍可用平方的非负性判断有没有实解。",[
+   [1,"把检验点拖到 H，两个平方项之和在这里取到最小值零。它对任意实点均不能等于 −1，所以实平面上画不出满足方程的点。","虚椭圆：非负平方和达不到负的目标值。"],
+   [7,"在局部坐标中，实数 v 的平方不能等于负数。在复数范围内，方程给出 $v=ia$ 和 $v=-ia$。","两平行共轭虚直线：在实平面中没有实点。"]
   ])
  ]
 };
@@ -4396,7 +4464,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
     dialog('教材目录',book.map(ch=>'<details class="dialog-chapter" '+(ch===active.ch?'open':'')+'><summary>'+chapterName(ch)+'　'+esc(ch.title)+'</summary>'+chapterEntries(ch).map(sec=>'<a href="'+url(sec)+'">'+esc(displayId(sec))+'　'+esc(sec.title)+'</a>').join('')+reviewLink(ch)+'</details>').join(''));
   };
   dialogBody.addEventListener('click',e=>{if(e.target.closest('a[href^="#s/"]'))modal.close()});
-  $('helpBtn').onclick=()=>dialog('操作指南','<ol class="help-list"><li>从教材目录选择一节，在「本节条目」中选择定义、定理或例题。</li><li>拖拽空白处转动视角，滚轮或双指捏合缩放。有圆环的动点可直接沿轨迹拖动，图下参数会同步变化。用视图菜单切换俯视、正视或侧视，按「复位」恢复初始视角。</li><li>单击几何对象，或从图下列表选择对象以高亮并读取标签。点与箭头还会显示坐标。</li><li>依照「分步推演」前进。有播放按钮的步骤可以暂停、调速或回到起点，拖动滑块也能直接查看中间状态。隐藏图注后，坐标轴名称和正向箭头继续显示。点击一个对象可单独查看它的图注，点空白清除。正对轴端时，圆点表示正向朝向观察者，叉号表示背向观察者。</li><li>标有「可练」的条目在最后一步提供动手验证。按提示选取对象或调节参数，再选择与你观察一致的解释。完成情况保存在当前浏览器。</li><li>使用「课堂展示」放大模型和步骤。键盘聚焦绘图区后，方向键旋转，＋/－缩放，0 复位。Esc 退出展示或关闭对话框。</li></ol>');
+  $('helpBtn').onclick=()=>dialog('操作指南','<ol class="help-list"><li>从教材目录选择一节，在「本节条目」中选择定义、定理或例题。</li><li>拖动空白处可转动空间模型，或平移平面图的视野。滚轮或双指捏合可缩放。有圆环的动点可直接沿轨迹拖动，图下参数会同步变化。用视图菜单切换俯视、正视或侧视，按「复位」恢复初始视角。</li><li>单击几何对象，或从图下列表选择对象以高亮并读取标签。点与箭头还会显示坐标。</li><li>依照「分步推演」前进。有播放按钮的步骤可以暂停、调速或回到起点，拖动滑块也能直接查看中间状态。隐藏图注后，坐标轴名称和正向箭头继续显示。点击一个对象可单独查看它的图注，点空白清除。正对轴端时，圆点表示正向朝向观察者，叉号表示背向观察者。</li><li>标有「可练」的条目在最后一步提供动手验证。按提示选取对象或调节参数，再选择与你观察一致的解释。完成情况保存在当前浏览器。</li><li>使用「课堂展示」放大模型和步骤。键盘聚焦绘图区后，方向键转动空间模型或平移平面图，＋/－缩放，0 复位。Esc 退出展示或关闭对话框。</li></ol>');
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&document.body.classList.contains('focus-view'))toggleFocus();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}});
   function search(){
     dialog('搜索教材','<input id="q" class="search" placeholder="输入节号、知识点或例题名称" aria-label="搜索教材"><div class="search-results" id="results"></div>');
@@ -4476,12 +4544,31 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
         models.push(modelAt(item,value,s,params));
       }
     }
-    viewer=new GeometryViewer($('modelCanvas'),{spaceAngles:item.spaceAngles,labels:read('geometry:captions')!=='hidden',onPick:(i,obj)=>{
+    const planar=active.ch.n===5,defaultView=planar||item.view==='xy'?'xy':'iso';
+    viewer=new GeometryViewer($('modelCanvas'),{spaceAngles:item.spaceAngles,planar,labels:read('geometry:captions')!=='hidden',onPick:(i,obj)=>{
       selectObject(i,obj);practice?.observe('pick',obj);
     },onReset:()=>$('reset').click()});
-    viewer.fit(models);if(active.ch.n===5||item.view==='xy')viewer.view('xy');
+    viewer.fit(models);if(defaultView==='xy')viewer.view('xy');
     bench={control:c,value:t,models};$('parameter').min=c.min;$('parameter').max=c.max;$('parameter').step=c.step||.01;$('parameter').value=t;
     if(item.initialParameters)bench.parameters=[...item.initialParameters];
+    if(item.selectParameters){
+      const group=document.createElement('div');group.className='conic-placement';
+      for(const {label,component,options} of item.selectParameters){
+        const field=document.createElement('label'),input=document.createElement('select');
+        field.append(label,input);
+        for(const [caption,v] of options)input.add(new Option(caption,v));
+        input.value=String(bench.parameters[component]);
+        input.onchange=()=>{
+          bench.player.pause();bench.parameters[component]=Number(input.value);
+          configureHandle();updateScene();
+        };
+        group.append(field);
+      }
+      $('modelCanvas').parentElement.after(group);
+      const block=document.createElement('div');block.className='conic-equations';
+      block.innerHTML='<span>当前坐标下的方程</span><div class="math-display" id="currentEquation"></div><span>局部坐标下的标准方程</span>';
+      $('math').before(block);
+    }
     if(item.heightControl){
       const c=item.heightControl,el=document.createElement('div');el.className='control';el.hidden=true;
       const label=document.createElement('label');label.htmlFor='heightParameter';label.append(document.createTextNode(c.label));
@@ -4537,9 +4624,11 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
       save('geometry:captions',viewer.labels?'shown':'hidden');syncNotes();
       bench.optionsReady=false;updateScene();gestureHint();
     };
-    $('view').value=active.ch.n===5||item.view==='xy'?'xy':'iso';$('view').onchange=()=>viewer.view($('view').value);
+    $('view').hidden=planar;
+    if(planar)$('modelCanvas').setAttribute('aria-label','平面图，可点选对象、平移视野或缩放');
+    $('view').value=defaultView;$('view').onchange=()=>viewer.view($('view').value);
     $('zoomIn').onclick=()=>viewer.scale(1.24);$('zoomOut').onclick=()=>viewer.scale(1/1.24);
-    $('reset').onclick=()=>{viewer.fit([modelAt(item,bench.value,active.step,bench.parameters),...bench.models]);viewer.view(active.ch.n===5||item.view==='xy'?'xy':'iso');$('view').value=active.ch.n===5||item.view==='xy'?'xy':'iso'};
+    $('reset').onclick=()=>{viewer.fit([modelAt(item,bench.value,active.step,bench.parameters),...bench.models]);viewer.view(defaultView);$('view').value=defaultView};
     $('axes').onclick=()=>{viewer.axes=!viewer.axes;$('axes').setAttribute('aria-pressed',viewer.axes);$('axes').textContent=viewer.axes?'隐藏轴':'显示轴';bench.optionsReady=false;updateScene()};
     $('objectSelect').onpointerdown=()=>bench.player.pause();
     $('objectSelect').onchange=()=>viewer.select(Number($('objectSelect').value));$('focus').onclick=toggleFocus;
@@ -4550,7 +4639,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
   function selectObject(i,obj){
     const select=$('objectSelect');if(!select)return;if(select.value!==String(i))select.value=String(i);
     const s=$('objectInfo');s.setAttribute('aria-live',bench?.player?.running?'off':'polite');if(!obj){if(s.textContent)s.textContent='';return}
-    const fmt=p=>'('+p.map(x=>Number(x.toFixed(3))).join(', ')+')';
+    const fmt=p=>'('+p.slice(0,viewer.planar?2:3).map(x=>Number(x.toFixed(3))).join(', ')+')';
     const detail=obj.type==='axis'?'':active?.item.describe?.(obj,bench.value,active.step,bench.parameters);
     let coordinates=obj.coordinates;
     if(!coordinates&&!active.item.symbolicModel&&!viewer.geometry.symbolicModel){
@@ -4564,6 +4653,9 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
     const step=active.item.steps[active.step];
     if(step.component!=null)bench.parameters[step.component]=bench.value;
     const g=modelAt(active.item,bench.value,active.step,bench.parameters);
+    if(g.equation&&g.equation!==bench.equation){
+      $('currentEquation').innerHTML=math(g.equation,true);bench.equation=g.equation;
+    }
     if(bench.reading){bench.reading.textContent=g.reading||'';bench.reading.hidden=!g.reading}
     if(bench.height){
       const value=bench.parameters[active.item.heightControl.component];
@@ -4578,7 +4670,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
     viewer.selected=idx;viewer.set(g);
     if(!bench.optionsReady||previous.length!==g.objects.length||g.objects.some((o,i)=>o.label!==previous[i].label||o.coordinates!==previous[i].coordinates)){
       $('objectSelect').innerHTML='<option value="-1">选择图中对象</option>'+g.objects.map((o,i)=>o.axisSymbol&&!viewer.axes?'':'<option value="'+i+'">'+(i+1)+'. '+esc((o.label||'几何对象')+(o.coordinates?' '+o.coordinates:''))+'</option>').join('');
-      if(viewer.axes)for(const i of [-2,-3,-4])$('objectSelect').add(new Option(viewer.objectAt(i).label,String(i)));
+      if(viewer.axes)for(const i of (viewer.planar?[-2,-3]:[-2,-3,-4]))$('objectSelect').add(new Option(viewer.objectAt(i).label,String(i)));
       bench.optionsReady=true;
     }
     selectObject(idx,viewer.objectAt(idx));
@@ -4612,7 +4704,7 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
     if(window.matchMedia('(max-width:620px)').matches)requestAnimationFrame(()=>{if(practice)$('actionCue')?.scrollIntoView({block:'start',behavior:'instant'})});
   }
   function gestureHint(){
-    const parts=[viewer.handle?'拖圆环调参数':'', '拖空白旋转','滚轮或双指缩放',viewer.inspectHidden?'点选查看单个图注，点空白清除':'点击选取'];
+    const parts=[viewer.handle?'拖圆环调参数':'',viewer.planar?'拖空白平移视野':'拖空白旋转','滚轮或双指缩放',viewer.inspectHidden?'点选查看单个图注，点空白清除':'点击选取'];
     $('gestureHint').textContent=parts.filter(Boolean).join(' · ');
   }
   function updateStep(position){
@@ -4625,6 +4717,11 @@ closing(6,'204','二次曲面可从主径面或主方向入手化简。选取单
       const control=st.control||item.control,range=$('parameter');
       bench.control=control;range.min=control.min;range.max=control.max;range.step=control.step;
       range.value=bench.parameters?.[st.component]??control.value;bench.value=Number(range.value);
+    }
+    if(item.selectParameters&&bench.fittedStep!==s){
+      const c=st.control||item.control;
+      bench.models=[c.min,c.value,c.max].map(t=>modelAt(item,t,s,bench.parameters));
+      viewer.fit(bench.models);viewer.view('xy');bench.fittedStep=s;
     }
     if(bench.height)bench.height.el.hidden=st.component===item.heightControl.component;
     $('parameter').closest('.control').hidden=!!st.fixed;
